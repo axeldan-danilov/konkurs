@@ -1,0 +1,50 @@
+#block1{
+    position: absolute;
+    left: 8px;
+    top: 398px;
+    width: 1398px;
+    height: 300px;
+    background-image: url(img/table1.png);
+    text-align:center;
+}
+#block2{
+    position: absolute;
+    
+    left: 1160px;
+    top: 5px;
+    width: 251px;
+    height: 151px;
+    background-image: url(img/serdce.png);
+}
+
+#block3{
+    position: absolute;
+    color:#FFD700;
+    left: 1160px;
+    top:73px;
+    width: 251px;
+    height: 151px;
+    text-align:center;
+    font-size:25px;
+}
+#block4{
+    position: absolute;
+    color:#FFD700;
+    left: 1161px;
+    top: 30px;
+    width: 251px;
+    height: 151px;
+    text-align:center;
+    font-size:30px;
+}
+#block5{
+    position: absolute;
+    color:#ffffff;
+    left: 35px;
+    top: 450px;
+    width: 1340px;
+    height: 280px;
+    text-align:center;
+    font-size:20px;
+    text-align:center;
+}

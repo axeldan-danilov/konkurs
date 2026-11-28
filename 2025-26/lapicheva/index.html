@@ -1,0 +1,521 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Математический шутер</title>
+    <style>
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .preloader-content {
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            background: rgba(30, 30, 60, 0.9);
+            border-radius: 15px;
+            border: 3px solid #76ecf0;
+        }
+        h1 {
+            color: #72d8eb;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .level-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .level-buttons button {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: white;
+            border: 2px solid #73dce4;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 140px;
+        }
+        .level-buttons button:hover {
+            background: linear-gradient(135deg, #283593, #303F9F);
+            transform: scale(1.05);
+        }
+        .instruction {
+            background: rgba(30, 30, 60, 0.8);
+            border: 2px solid #75e6e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            color: white;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .instruction h3 {
+            color: #71d4e6;
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        .instruction ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instruction li {
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .instruction strong {
+            color: #FFD700;
+        }
+        .instruction::-webkit-scrollbar {
+            width: 8px;
+        }
+        .instruction::-webkit-scrollbar-track {
+            background: rgba(30, 30, 60, 0.5);
+            border-radius: 4px;
+        }
+        .instruction::-webkit-scrollbar-thumb {
+            background: #4CAF50;
+            border-radius: 4px;
+        }
+        .instruction::-webkit-scrollbar-thumb:hover {
+            background: #73d9e0;
+        }
+        .start-hint {
+            margin-top: 20px;
+            color: #FFD700;
+            font-size: 18px;
+        }
+        .loading {
+            display: none;
+            color: #7ce4e7;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="zadanie">Пример появится здесь</div>
+    <div id="scene1"></div>
+    <div id="schet" class="personaj">0</div>
+    <div id="preloader">
+        <div class="preloader-content">
+            <h1>🎯 Математический шутер</h1>
+            <p>Развитие математических навыков в увлекательной игре!</p>
+            <div class="level-buttons">
+                <button onclick="startGame(1)">Легкий<br></small></button>
+                <button onclick="startGame(2)">Средний<br></small></button>
+                <button onclick="startGame(3)">Сложный<br></small></button>
+            </div>
+            <div class="instruction">
+                <h3>📋 Как играть:</h3>
+                <ul>
+                    <li>🎯 <strong>Цель игры:</strong> Решай математические примеры и лови правильные ответы</li>
+                    <li>🖱️ <strong>Управление:</strong> 
+                        <br>• Двигай мышью по экрану - царевна следует за курсором
+                        <br>• Нажми левую кнопку мыши - выстрел 
+                    </li>
+                    <li>🔢 <strong>Игровой процесс:</strong>
+                        <br>• Вверху появляется пример 
+                        <br>• На экране 4 разноцветных шарика с разными ответами
+                        <br>• Только один шарик содержит правильный ответ
+                        <br>• Стреляй в шарик с правильным ответом
+                    </li>
+                    <li>⭐ <strong>Бонусная звезда:</strong>
+                        <br>• Иногда появляется золотая звезда
+                        <br>• Попади в неё - получишь подсказку
+                        <br>• Правильный ответ будет подсвечен 3 секунды
+                    </li>
+                    <li>📊 <strong>Очки:</strong>
+                        <br>• +2 очка за правильный ответ
+                        <br>• -1 очко за неправильный ответ
+                        <br>• ⭐ Звезда не дает очков, только подсказку
+                    </li>
+                    <li>🎮 <strong>Уровни сложности:</strong> 
+                        <br>• <strong>Легкий:</strong> только сложение 
+                        <br>• <strong>Средний:</strong> сложение и вычитание 
+                        <br>• <strong>Сложный:</strong> сложение, вычитание и умножение 
+                    </li>
+                    <li>🏆 <strong>Победа:</strong> Набери 30 очков</li>
+                    <li>💀 <strong>Поражение:</strong> Если опустишься до -5 очков</li>
+                    <li>✨ <strong>Совет:</strong> С каждыми 10 набранными очками уровень сложности повышается!</li>
+                </ul>
+            </div>
+            
+            <p class="start-hint">Выберите уровень сложности и нажмите кнопку, чтобы начать игру!</p>
+            <div class="loading" id="loading">Загрузка игры...</div>
+        </div>
+    </div>
+    <script>
+        var obj = [];
+        var count = 0;
+        var time = 0;
+        var ball = 0;
+        var pause = true;
+        var date1 = Date.now();
+        var obj_move = {};
+        var isBonusRound = false;
+        var bonusStartTime = 0;
+        var ballBeforeBonusRound = 0;
+        var BONUS_ROUND_DURATION = 5000;
+        var currentExample = '';
+        var currentCorrectAnswer = 0;
+        var currentAnswers = [];
+        var exampleLevel = 1;
+        var isHintActive = false;
+        var hintEndTime = 0;
+        var currentHighlightedAnswer = null;
+        var lastBonusTime = 0;
+        var BONUS_INTERVAL = 25000; 
+        var shotCheckInterval = null;
+        var scene1, schet, zadanie;
+        console.log('Глобальные переменные объявлены');
+    </script>
+    <script src="js/class0.js"></script>
+    <script src="js/class_answer.js"></script>
+    <script src="js/class_ally.js"></script>
+    <script src="js/class_bonus.js"></script>
+    <script src="js/default_function.js"></script>
+    <script>
+        function hasActiveShots() {
+            for(let key in obj) {
+                if(obj[key] && obj[key].picture && obj[key].picture.classList.contains('ally')) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        function stopShotCheck() {
+            if (shotCheckInterval) {
+                clearInterval(shotCheckInterval);
+                shotCheckInterval = null;
+            }
+        }
+        function startGame(level) {
+            console.log('Запуск игры, уровень:', level);
+            document.getElementById('loading').style.display = 'block';
+            exampleLevel = level;
+            setTimeout(function() {
+                document.getElementById('preloader').style.display = 'none';
+                scene1 = document.getElementById('scene1');
+                schet = document.getElementById('schet');
+                zadanie = document.getElementById('zadanie');
+                f_preloader();
+            }, 500);
+        }
+        function f_preloader() {
+            console.log('Запуск игры f_preloader()');
+            pause = true;
+            obj = [];
+            count = 0;
+            time = 0;
+            ball = 0;
+            currentAnswers = [];
+            isBonusRound = false;
+            isHintActive = false; 
+            hintEndTime = 0;
+            currentHighlightedAnswer = null;
+            lastBonusTime = Date.now(); 
+            stopShotCheck();
+            if (scene1) {
+                scene1.innerHTML = '';
+            }
+            f_creat_obj('c0', 0, ['weapon'], window.innerWidth/2, window.innerHeight*0.9, 
+                {dw: 5, dh: 5, alpha: 180});
+            obj_move = obj['id'+(count-1)];
+            generateNewExample();
+            pause = false;
+            drow();
+            console.log('Игра успешно запущена!');
+        }
+        function generateNewExample() {
+            let a, b, operation;
+            if (exampleLevel === 1) {
+                operation = '+';
+                a = Math.floor(Math.random() * 10) + 1;
+                b = Math.floor(Math.random() * 10) + 1;
+                currentCorrectAnswer = a + b;
+            } else if (exampleLevel === 2) {
+                const operations = ['+', '-'];
+                operation = operations[Math.floor(Math.random() * operations.length)];
+                a = Math.floor(Math.random() * 15) + 1;
+                b = Math.floor(Math.random() * 15) + 1;
+                if (operation === '+') {
+                    currentCorrectAnswer = a + b;
+                } else {
+                    if (a < b) [a, b] = [b, a];
+                    currentCorrectAnswer = a - b;
+                }
+            } else {
+                const operations = ['+', '-', '×'];
+                operation = operations[Math.floor(Math.random() * operations.length)];
+                if (operation === '×') {
+                    a = Math.floor(Math.random() * 5) + 1;
+                    b = Math.floor(Math.random() * 5) + 1;
+                    currentCorrectAnswer = a * b;
+                } else if (operation === '+') {
+                    a = Math.floor(Math.random() * 20) + 1;
+                    b = Math.floor(Math.random() * 20) + 1;
+                    currentCorrectAnswer = a + b;
+                } else {
+                    a = Math.floor(Math.random() * 20) + 1;
+                    b = Math.floor(Math.random() * 10) + 1;
+                    if (a < b) [a, b] = [b, a];
+                    currentCorrectAnswer = a - b;
+                }
+            }
+            currentExample = `${a} ${operation} ${b} = ?`;
+            if (zadanie) {
+                zadanie.innerHTML = currentExample;
+                zadanie.style.cssText = `
+                    position: absolute;
+                    top: 10%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    color: white;
+                    font-size: 28px;
+                    background: linear-gradient(135deg, #1a237e, #283593);
+                    padding: 15px 30px;
+                    border-radius: 15px;
+                    border: 2px solid #4CAF50;
+                    font-weight: bold;
+                    z-index: 100;
+                    text-align: center;
+                `;
+            }
+            generateAnswers();
+        }
+        function generateAnswers() {
+            currentAnswers = [];
+            currentAnswers.push(currentCorrectAnswer);
+            for (let i = 0; i < 3; i++) {
+                let wrongAnswer;
+                do {
+                    const offset = Math.floor(Math.random() * 7) - 3;
+                    wrongAnswer = currentCorrectAnswer + offset;
+                } while (currentAnswers.includes(wrongAnswer) || wrongAnswer < 0 || wrongAnswer > 50);
+                currentAnswers.push(wrongAnswer);
+            }
+            currentAnswers.sort(() => Math.random() - 0.5);
+            createAnswerObjects();
+        }
+        function createAnswerObjects() {
+            for (let key in obj) {
+                if (obj[key] && obj[key].picture && obj[key].picture.classList.contains('answer')) {
+                    obj[key].удалить_объект();
+                }
+            }
+            setTimeout(() => {
+                const spacing = window.innerWidth / 5;
+                const colors = ['color1', 'color2', 'color3', 'color4'];
+                for (let i = colors.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [colors[i], colors[j]] = [colors[j], colors[i]];
+                }
+                for (let i = 0; i < 4; i++) {
+                    const isCorrect = currentAnswers[i] === currentCorrectAnswer;
+                    f_creat_obj(
+                        'c_answer',
+                        30000,
+                        ['answer'],
+                        spacing * (i + 1),
+                        100,
+                        {
+                            dw: 2.2,
+                            dh: 2.2,
+                            txt: currentAnswers[i],
+                            value: currentAnswers[i],
+                            isCorrect: isCorrect,
+                            fontSize: '24px',
+                            colorClass: colors[i]
+                        }
+                    );
+                }
+            }, 50);
+        }
+        function createBonusStar() {
+            const x = Math.random() * (window.innerWidth - 150) + 75;
+            f_creat_obj('c_bonus', 0, ['bonusbum'], x, -100, {
+                dw: 1.7,
+                dh: 1.7
+            });
+            console.log('⭐ Вечная звезда-бонус создана!');
+        }
+        function activateHint() {
+            if (isHintActive) return;
+            isHintActive = true;
+            hintEndTime = Date.now() + 3000; 
+            console.log('💡 Подсказка активирована на 3 секунды!');
+            for (let key in obj) {
+                if (obj[key] && obj[key].picture && 
+                    obj[key].picture.classList.contains('answer') && 
+                    obj[key].isCorrect) {
+                    obj[key].picture.classList.add('highlighted');
+                    currentHighlightedAnswer = obj[key];
+                    break;
+                }
+            }
+        }
+        function deactivateHint() {
+            isHintActive = false;
+            if (currentHighlightedAnswer && currentHighlightedAnswer.picture) {
+                currentHighlightedAnswer.picture.classList.remove('highlighted');
+            }
+            currentHighlightedAnswer = null;
+            console.log('💡 Подсказка деактивирована');
+        }
+        function drow() {
+            if (pause) return;
+            if (!isHintActive && Date.now() - lastBonusTime > BONUS_INTERVAL && Math.random() < 0.02) {
+                createBonusStar();
+                lastBonusTime = Date.now();
+            }
+            if (isHintActive && Date.now() > hintEndTime) {
+                deactivateHint();
+            }
+            for(let key in obj) {
+                if (obj[key]) {
+                    if (obj[key].f0) obj[key].f0();
+                    if (obj[key].f1) obj[key].f1();
+                }
+            }
+            for(let key in obj) {
+                if(obj[key] && obj[key].picture && obj[key].picture.classList.contains('ally')) {
+                    const ally = obj[key];
+                    for(let key2 in obj) {
+                        if(obj[key2] && obj[key2].picture) {
+                            const target = obj[key2];
+                            
+                            const distance = Math.sqrt(
+                                Math.pow(ally.x - target.x, 2) + 
+                                Math.pow(ally.y - target.y, 2)
+                            );
+                            if(distance < (ally.w/2 + target.w/2)) {
+                                if(target.picture.classList.contains('answer')) {
+                                    if(target.isCorrect) {
+                                        ball += 2;
+                                        f_creat_obj('c0', 500, ['bang1'], target.x, target.y, {dw: 3, dh: 3});
+                                        if (ball % 10 === 0 && exampleLevel < 3) {
+                                            exampleLevel++;
+                                        }
+                                        generateNewExample();
+                                    } else {
+                                        ball--;
+                                        f_creat_obj('c0', 500, ['bang2'], target.x, target.y, {dw: 3, dh: 3});
+                                    }
+                                    target.удалить_объект();
+                                    ally.удалить_объект();
+                                    if (schet) {
+                                        schet.innerHTML = ball;
+                                    }
+                                    
+                                    checkGameOver();
+                                    break;
+                                }
+                                else if(target.picture.classList.contains('bonusbum')) {
+                                    activateHint();
+                                    f_creat_obj('c0', 500, ['bang1'], target.x, target.y, {
+                                        dw: 2.5, 
+                                        dh: 2.5
+                                    });
+                                    target.удалить_объект();
+                                    ally.удалить_объект();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            time++;
+            requestAnimationFrame(drow);
+        }
+        function checkGameOver() {
+            if (ball >= 30) {
+                pause = true;
+                deactivateHint(); 
+                stopShotCheck(); 
+                if (obj_move && obj_move.picture) {
+                    obj_move.picture.classList.remove('shooting');
+                }
+                date1 = Date.now() - date1;
+                const minutes = Math.floor(date1 / 60000);
+                const seconds = Math.floor((date1 % 60000) / 1000);
+                setTimeout(() => {
+                    alert(`🎉 ПОБЕДА!\nОчки: ${ball}\nВремя: ${minutes}:${seconds.toString().padStart(2, '0')}`);
+                    location.reload();
+                }, 500);
+            } else if (ball <= -5) {
+                pause = true;
+                deactivateHint(); 
+                stopShotCheck(); 
+                if (obj_move && obj_move.picture) {
+                    obj_move.picture.classList.remove('shooting');
+                }
+                setTimeout(() => {
+                    alert('💀 Игра окончена. Вы набрали -5 баллов.');
+                    location.reload();
+                }, 500);
+            }
+        }
+        document.onmousemove = function(event) {
+            if(!pause && obj_move && obj_move.picture) {
+                obj_move.x = event.clientX;
+                obj_move.x = Math.max(obj_move.w/2, Math.min(obj_move.x, window.innerWidth - obj_move.w/2));
+            }
+        };
+        document.onmousedown = function(event) {
+            if(!pause && obj_move && obj_move.picture) {
+                stopShotCheck();
+                obj_move.picture.classList.add('shooting');
+                obj_move.picture.classList.add('muzzle-flash');
+                f_creat_obj('c_ally', 1500, ['ally'], obj_move.x, obj_move.y,
+                    {alpha: obj_move.alpha, сместить: obj_move.h/2, dw: 0.8, dh: 0.8});
+                setTimeout(() => {
+                    if (obj_move && obj_move.picture) {
+                        obj_move.picture.classList.remove('muzzle-flash');
+                    }
+                }, 150);
+                shotCheckInterval = setInterval(() => {
+                    if (!hasActiveShots()) {
+                        if (obj_move && obj_move.picture) {
+                            obj_move.picture.classList.remove('shooting');
+                        }
+                        stopShotCheck();
+                    }
+                }, 100); 
+                setTimeout(() => {
+                    stopShotCheck();
+                    if (obj_move && obj_move.picture) {
+                        obj_move.picture.classList.remove('shooting');
+                    }
+                }, 2000);
+            }     
+        };
+        function f_click(event) {
+            let id = event.currentTarget.getAttribute('id');
+            let c_name = event.currentTarget.className;
+        }
+        console.log('Основные функции игры загружены');
+    </script>
+</body>
+</html>

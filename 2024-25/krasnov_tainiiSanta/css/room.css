@@ -1,0 +1,501 @@
+html,
+body,
+div,
+span,
+object,
+iframe,
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+code,
+em,
+img,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+b,
+u,
+i,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+main,
+canvas,
+embed,
+footer,
+header,
+nav,
+section,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+  text-rendering: optimizeLegibility;
+  list-style-type: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+     -moz-text-size-adjust: none;
+      -ms-text-size-adjust: none;
+          text-size-adjust: none;
+}
+
+.header {
+  background: -webkit-gradient(linear, left top, right top, from(#2e2e2e), color-stop(#3b2f2f), to(#4a3a3a));
+  background: linear-gradient(90deg, #2e2e2e, #3b2f2f, #4a3a3a);
+  color: #ffffff;
+}
+.header .container {
+  margin: 0px 40px;
+}
+.header .container .wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  max-width: 1920px;
+  padding: 10px 0px;
+}
+.header .container .wrapper .header-logo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.header .container .wrapper .header-logo a {
+  color: #f5f1e9;
+  text-decoration: none;
+}
+.header .container .wrapper .header-logo:hover {
+  -webkit-transform: translateY(-5%);
+      -ms-transform: translateY(-5%);
+          transform: translateY(-5%);
+  -webkit-transition: 0.4s ease-in-out;
+  transition: 0.4s ease-in-out;
+  cursor: pointer;
+}
+.header .container .wrapper .header-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-column-gap: 45px;
+     -moz-column-gap: 45px;
+          column-gap: 45px;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  row-gap: 15px;
+}
+.header .container .wrapper .header-wrapper .btn-connect {
+  padding: 0px 30px;
+  border-radius: 35px;
+  height: 60%;
+  outline: none;
+  border: 1px solid #f5f1e9;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-transition: all 0.3s ease-in;
+  transition: all 0.3s ease-in;
+}
+.header .container .wrapper .header-wrapper .btn-connect:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}
+.header .container .wrapper .header-wrapper .btn-create {
+  padding: 20px 30px;
+  border-radius: 35px;
+  outline: none;
+  border: none;
+  background-color: #d32f2f;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-transition: all 0.3s ease-in;
+  transition: all 0.3s ease-in;
+}
+.header .container .wrapper .header-wrapper .btn-create:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}
+.header .container .wrapper .header-wrapper .header-container {
+  position: relative;
+  text-align: center;
+}
+.header .container .wrapper .header-wrapper .header-container .header-popup {
+  display: none;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 10px;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  background-color: #f5f1e9;
+  padding: 5px;
+}
+.header .container .wrapper .header-wrapper .header-container .header-popup button {
+  background-color: #4a3a3a;
+  color: #ffffff;
+}
+.header .container .wrapper .header-wrapper .header-container .header-popup button:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+  cursor: pointer;
+}
+.header .container .wrapper .header-wrapper .header-container .btn-login {
+  background-color: #f5f1e9;
+  color: #000000;
+  padding: 5px 20px;
+  border-radius: 25px;
+  border: none;
+  -webkit-transition: all 0.3s ease-in;
+  transition: all 0.3s ease-in;
+  cursor: pointer;
+}
+.header .container .wrapper .header-wrapper .header-container .btn-login:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}
+.header .container .wrapper .header-wrapper .header-container .header-alt {
+  margin: 10px 0px;
+}
+.header .container .wrapper .header-wrapper .header-container .header-alt a {
+  text-decoration: none;
+  color: #f5f1e9;
+}
+.header .container .wrapper .header-wrapper .header-container .header-alt a:hover {
+  color: #000000;
+  -webkit-transition: 0.4s ease-in-out;
+  transition: 0.4s ease-in-out;
+}
+.header .container .wrapper .header-wrapper .header-container .header-container-from-avatar {
+  background-color: #ffffff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  text-align: center;
+  cursor: pointer;
+}
+.header .container .wrapper .header-wrapper .header-container .header-container-from-avatar .header-avatar {
+  max-width: 100%;
+  border-radius: 50%;
+}
+.header .container .wrapper .header-wrapper .header-container .header-container-from-avatar:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+  -webkit-transition: 0.4s ease-in-out;
+  transition: 0.4s ease-in-out;
+}
+
+.main {
+  position: relative;
+}
+.main .main-popup {
+  display: none;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  row-gap: 20px;
+  width: 20%;
+  min-height: 50%;
+  position: absolute;
+  left: 40%;
+  top: 20%;
+  border: 1px solid #000000;
+  border-radius: 15px;
+  background-color: #c1baf5;
+  color: #000000;
+  text-align: center;
+  z-index: 100;
+}
+.main .main-popup h2 {
+  margin-top: 10px;
+  font-size: 18px;
+}
+.main .main-popup input {
+  width: 80%;
+  min-height: 30%;
+  padding: 10px 0px;
+  margin-top: 30px;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+}
+.main .main-popup .main-popup__output {
+  color: #d32f2f;
+  font-size: 18px;
+}
+.main .main-popup button {
+  padding: 15px 30px;
+  border-radius: 35px;
+  margin-bottom: 10px;
+  outline: none;
+  border: none;
+  background-color: #d32f2f;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-transition: all 0.3s ease-in;
+  transition: all 0.3s ease-in;
+}
+.main .main-popup button:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}
+
+.main {
+  position: relative;
+}
+.main .main-popup-rasp {
+  display: none;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: absolute;
+  left: 38%;
+  top: 15%;
+  z-index: 100;
+  width: 25%;
+  height: 35%;
+  border: 5px solid #000000;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+.main .main-popup-rasp .main-who-rasp {
+  font-size: 20px;
+}
+.main .main-popup-rasp a {
+  text-align: center;
+  width: 100%;
+  height: 20%;
+}
+.main .main-popup-rasp a button {
+  width: 80%;
+  height: 100%;
+  background: transparent;
+  border: 2px solid #000000;
+  border-radius: 35px;
+}
+.main .main-popup-rasp a button:hover {
+  cursor: pointer;
+  -webkit-transition: 0.4s ease-in-out;
+  transition: 0.4s ease-in-out;
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}
+.main .container {
+  margin: 0px 100px;
+}
+.main .container .wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin-top: 40px;
+  min-height: 20em;
+}
+.main .container .wrapper .main-list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  row-gap: 20px;
+  margin-top: 30px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
+.main .container .wrapper .main-list .main-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-column-gap: 20px;
+     -moz-column-gap: 20px;
+          column-gap: 20px;
+  row-gap: 15px;
+  padding: 8px;
+  border-radius: 20px;
+  background-color: #f5f1e9;
+}
+.main .container .wrapper .main-list .main-wrapper .main-container-for-avatar {
+  background-color: #ffffff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  text-align: center;
+}
+.main .container .wrapper .main-list .main-wrapper .main-container-for-avatar .main-avatar {
+  max-width: 100%;
+  border-radius: 50%;
+}
+.main .container .wrapper .main-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  row-gap: 30px;
+  -webkit-box-flex: 3;
+      -ms-flex: 3;
+          flex: 3;
+}
+.main .container .wrapper .main-container .main-roulette {
+  -webkit-box-flex: 2;
+      -ms-flex: 2;
+          flex: 2;
+}
+.main .container .wrapper .main-container .main-roulette .main-pointer img {
+  position: relative;
+  z-index: 1;
+  left: 50%;
+  -webkit-transform: translate(-50%, 25px);
+      -ms-transform: translate(-50%, 25px);
+          transform: translate(-50%, 25px);
+}
+.main .container .wrapper .main-container .main-roulette .scopeHidden {
+  border: 1px solid #000000;
+  overflow: hidden;
+  max-width: 800px;
+  height: 150px;
+  font-size: 20px;
+  border-radius: 15px;
+}
+.main .container .wrapper .main-container .main-roulette .scopeHidden ul {
+  position: relative;
+  left: 0;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  height: 100%;
+  -webkit-transition: 3s ease;
+  transition: 3s ease;
+}
+.main .container .wrapper .main-container .main-roulette .scopeHidden ul li {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  min-width: 150px;
+  height: 150px;
+}
+.main .container .wrapper .main-container .main-roulette .scopeHidden ul .middle {
+  background-color: #f5f1e9;
+}
+.main .container .wrapper .main-container .main-wheel {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  position: relative;
+}
+.main .container .wrapper .main-container .main-wheel .center-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 60px;
+  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+          transform: translateY(-50%);
+}
+.main .container .wrapper .main-container .main-wheel .triangle {
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 30px solid white;
+  position: absolute;
+  top: 50%;
+  right: -220%;
+  -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+          transform: translateY(-50%);
+}
+.main .container .wrapper .main-container .btn-play {
+  padding: 20px 40px;
+  border-radius: 35px;
+  outline: none;
+  border: none;
+  background-color: #d32f2f;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-transition: all 0.3s ease-in;
+  transition: all 0.3s ease-in;
+}
+.main .container .wrapper .main-container .btn-play:hover {
+  -webkit-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+}

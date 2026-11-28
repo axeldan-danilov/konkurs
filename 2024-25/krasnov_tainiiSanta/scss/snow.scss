@@ -1,0 +1,98 @@
+.snow {
+	aspect-ratio: 1;
+	position: fixed;
+	background: url(../assets/snow.png) no-repeat center/cover;
+	animation-name: snow;
+	animation-duration: 25s;
+	animation-iteration-count: infinite;
+	animation-timing-function: linear;
+}
+
+@keyframes snow {
+	0% {
+		top: -100px;
+		transform: rotate(0deg);
+		margin-left: 0px;
+		opacity: 1;
+	}
+	5% {
+		margin-left: 10px;
+	}
+	10% {
+		margin-left: 0px;
+	}
+	15% {
+		margin-left: -10px;
+	}
+	20% {
+		transform: rotate(20deg);
+		margin-left: 0px;
+	}
+	25% {
+		margin-left: 10px;
+	}
+	30% {
+		margin-left: 0px;
+	}
+	35% {
+		transform: rotate(0deg);
+		margin-left: -10px;
+	}
+	40% {
+		margin-left: 0px;
+	}
+	45% {
+		margin-left: 10px;
+	}
+	50% {
+		transform: rotate(50deg);
+		margin-left: 0px;
+	}
+	55% {
+		margin-left: -10px;
+	}
+	60% {
+		margin-left: 0px;
+	}
+	65% {
+		margin-left: 10px;
+	}
+	70% {
+		margin-left: 0px;
+	}
+	75% {
+		margin-left: -10px;
+	}
+	80% {
+		margin-left: 0px;
+	}
+	85% {
+		margin-left: 10px;
+	}
+	90% {
+		margin-left: 0px;
+	}
+	95% {
+		margin-left: -10px;
+	}
+	100% {
+		top: 120%;
+		transform: rotate(0deg);
+		margin-left: 0px;
+		opacity: 0;
+	}
+}
+
+.snow_hide {
+	animation-name: snow_hide;
+	animation-duration: 2s;
+}
+
+@keyframes snow_hide {
+	from {
+		scale: 1;
+	}
+	to {
+		scale: 0;
+	}
+}

@@ -1,0 +1,193 @@
+body {
+    background: url(image/fon.png) no-repeat center/cover fixed;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#start_screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    text-align: center;
+    padding-top: 100px;
+    z-index: 1000;
+}
+
+#start_screen button {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 40px;
+    font-size: 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+#start_screen button:hover {
+    background: #45a049;
+}
+
+#total_score {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 30px;
+}
+
+#back_button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px 20px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+
+#zadanie{
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: yellow;
+    font-size: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: large;
+    border: 3px solid;
+    border-color: black;
+    background: radial-gradient(white, #87CEEB);
+    border-radius: 50%;
+}
+
+.opponent {
+    background: linear-gradient(135deg, #ffffff, #e6e6e6) !important;
+    border: 3px solid #333 !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    color: #000 !important;
+    font-size: 14px !important;
+    font-weight: bold;
+}
+
+
+.weapon {
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 20px solid transparent !important;
+    border-right: 20px solid transparent !important;
+    border-bottom: 40px solid #f3521d !important;
+    background: none !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weapon {
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 40px solid transparent !important; 
+    border-right: 40px solid transparent !important; 
+    border-bottom: 80px solid #f3ef08 !important; 
+    background: none !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transform-origin: center center;
+}
+.weapon::after {
+    content: '';
+    position: absolute;
+    top: 5px; 
+    left: -35px; 
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent !important;
+    border-right: 35px solid transparent !important;
+    border-bottom: 70px solid #45a049 !important; 
+    z-index: -1;
+}
+
+.weapon::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -45px;
+    width: 0;
+    height: 0;
+    border-left: 45px solid transparent;
+    border-right: 45px solid transparent;
+    border-bottom: 90px solid rgba(76, 175, 80, 0.3);
+    z-index: -2;
+}
+
+.ally{
+    background: url(image/a.jpg) no-repeat center/cover;
+    border-radius: 50% !important;
+}
+
+.bang{
+    background: url(image/iskra.gif) no-repeat center/cover;
+    border-radius: 50% !important;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+@keyframes correctAnimation {
+    0% { transform: scale(1); background: green; }
+    50% { transform: scale(1.5); background: lightgreen; }
+    100% { transform: scale(1); background: green; }
+}
+
+@keyframes wrongAnimation {
+    0% { transform: scale(1); background: red; }
+    50% { transform: scale(1.2); background: pink; }
+    100% { transform: scale(1); background: red; }
+}
+
+.bang.correct {
+    animation: correctAnimation 0.5s ease-in-out;
+}
+
+.bang.wrong {
+    animation: wrongAnimation 0.5s ease-in-out;
+}

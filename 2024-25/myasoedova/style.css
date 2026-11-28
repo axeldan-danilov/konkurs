@@ -1,0 +1,64 @@
+body{
+    background: url(image/fon1.jpeg) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background-image: url(image/sneg.png);
+    background-size: 100%;
+    width: 60px;
+    font-size: 50pt;
+    color: rgb(26, 67, 8);
+}
+.weapon{
+    background: url(image/meshok1.png) no-repeat center/cover;
+    text-align: center;
+    background-size: 100%;
+    font-size: 100%;
+    color: white;
+}
+.opponent{
+    background: url(image/gnom11.png) no-repeat center/cover;
+    background-size: 300%;
+    color: white;
+}
+.ally{
+    background: url(image/snar.png) no-repeat center/cover;
+    background-size: 100%;
+}
+.bang_t{
+    background: url(image/vzr.png) no-repeat center/cover;
+    background-size: 50%;
+}
+.bang_f{
+    background: url(image/fulse.png) no-repeat center/cover;
+    background-size: 25%;
+}

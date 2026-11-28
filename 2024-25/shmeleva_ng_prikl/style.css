@@ -1,0 +1,166 @@
+body{
+    background: url(image/фон.png) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+body {
+    background: url(image/фон.png) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie {
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+
+.personaj {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+.opponent {
+    background: url(image/Подарки.png) no-repeat center/cover;
+    font-size: 16pt; /* Уменьшаем размер шрифта */
+    color: white; /* Белый цвет текста */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Тень для лучшей читаемости */
+    display: flex;
+    align-items: center; /* Центрируем текст по вертикали */
+    justify-content: center; /* Центрируем текст по горизонтали */
+}
+@keyframes correctAnswer {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.correct-animation {
+    animation: correctAnswer 1s ease-out forwards;
+}
+
+.ally {
+    background: url(image/Снежок.png) no-repeat center/cover;
+}
+
+.bang {
+    background: url(image/фе.png) no-repeat center/cover;
+}
+
+.bonus {
+    background: url(image/звезда.png) no-repeat center/cover;
+}
+/* Стиль для пушки */
+
+.weapon {
+    background: url(image/Снежки.png) no-repeat center/cover;
+    width: 1px; /* Уменьшенный размер */
+    height: 1px; /* Уменьшенный размер */
+    background-size: contain; /* Масштабирование изображения */
+}
+/* Стиль для Деда Мороза */
+#ded-moroz {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 250px;
+    height: 250px;
+    background: url(image/Дед_мор.png) no-repeat center/cover;
+    z-index: 1000;
+    animation: jerk 1s infinite; /* Применяем анимацию */
+}
+
+/* Анимация "дёргания" */
+@keyframes jerk {
+    0% {
+        transform: translate(0, 0); /* Начальное положение */
+    }
+    25% {
+        transform: translate(-5px, -5px); /* Смещение влево и вверх */
+    }
+    50% {
+        transform: translate(5px, 5px); /* Смещение вправо и вниз */
+    }
+    75% {
+        transform: translate(-5px, 5px); /* Смещение влево и вниз */
+    }
+    100% {
+        transform: translate(5px, -5px); /* Смещение вправо и вверх */
+    }
+}
+
+/* Стиль для саней с подарками в левом нижнем углу */
+#sani-podarki {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 260px; /* Настройте размер */
+    height: 200px; /* Настройте размер */
+    background: url(image/Сани.png)no-repeat center/cover; 
+    z-index: 10; 
+}
+#sani-podarki {
+    position: fixed;
+    left: 0; /* Прижимаем к левому краю */
+    bottom: 0; /* Прижимаем к нижнему краю */
+    width: 260px;
+    height: 200px;
+    background: url(image/Сани.png) no-repeat center/cover;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px; /* Размер текста */
+    color: white; /* Цвет текста */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Тень для текста */
+}
+
+#sani-score {
+    margin-top: 50px; /* Позиционируем счет внутри саней */
+}

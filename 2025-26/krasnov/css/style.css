@@ -1,0 +1,362 @@
+html,
+body,
+div,
+span,
+object,
+iframe,
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+code,
+em,
+img,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+b,
+u,
+i,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+main,
+canvas,
+embed,
+footer,
+header,
+nav,
+section,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+  text-rendering: optimizeLegibility;
+  list-style-type: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+     -moz-text-size-adjust: none;
+      -ms-text-size-adjust: none;
+          text-size-adjust: none;
+}
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("fonts/GreatVibes-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+}
+@media (max-width: 768px) {
+  .header .logo {
+    font-size: 6rem;
+  }
+  .header .nav-menu {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 20px;
+    font-size: 1.8rem;
+  }
+  .preview-card {
+    min-height: 320px;
+    padding: 30px 20px;
+  }
+  .card-thanks {
+    font-size: 5rem;
+  }
+}
+body {
+  background-color: #fffacd;
+  font-family: system-ui, sans-serif;
+  color: #4a2c0b;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  background-color: #ff8c42;
+  border-radius: 0 0 80px 80px;
+  padding: 20px 0 60px;
+}
+.header .logo {
+  text-align: center;
+  font-family: "Great Vibes", cursive;
+  font-size: 9rem;
+  color: #ffffff;
+  line-height: 0.9;
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.25);
+}
+.header .nav-menu {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 80px;
+  font-size: 2.2rem;
+  color: #ffffff;
+}
+.header .nav-menu div {
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 8px;
+}
+.header .nav-menu div a {
+  text-decoration: none;
+  color: #4a2c0b;
+}
+.header .nav-menu div:hover::before {
+  -webkit-transform: scaleX(1);
+      -ms-transform: scaleX(1);
+          transform: scaleX(1);
+  -webkit-transform-origin: left;
+      -ms-transform-origin: left;
+          transform-origin: left;
+}
+.header .nav-menu div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: #ffffff;
+  -webkit-transform: scaleX(0);
+      -ms-transform: scaleX(0);
+          transform: scaleX(0);
+  -webkit-transform-origin: right;
+      -ms-transform-origin: right;
+          transform-origin: right;
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+
+.main {
+  padding: 60px 0;
+}
+.main .info-block {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 60px;
+  padding: 30px 20px;
+  background: rgba(255, 248, 225, 0.7);
+  border-radius: 20px;
+  -webkit-box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 140, 66, 0.15);
+}
+.main .info-block h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 4.2rem;
+  color: #ff8c42;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.main .info-block p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: #4a2c0b;
+  margin: 0 0 16px;
+}
+.main .info-block p:last-child {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-top: 12px;
+}
+.main .info-block p strong {
+  color: #ff8c42;
+}
+.main .block-gen {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 40px;
+}
+.main .preview-card {
+  width: 100%;
+  max-width: 520px;
+  min-height: 380px;
+  background: #fff8e1;
+  border-radius: 24px;
+  -webkit-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 30px;
+  margin-left: 30px;
+  text-align: center;
+}
+.main .preview-card .card-content {
+  position: relative;
+  z-index: 2;
+}
+.main .preview-card .card-thanks {
+  font-family: "Great Vibes", cursive;
+  font-size: 6.5rem;
+  color: #4a2c0b;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.main .preview-card .card-message {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  min-height: 80px;
+  color: #4a2c0b;
+}
+.main .card-flowers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.main .block-name,
+.main .block-mess {
+  width: 100%;
+  max-width: 520px;
+}
+.main .block-name > div,
+.main .block-mess > div {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.main .block-name input,
+.main .block-name textarea,
+.main .block-mess input,
+.main .block-mess textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #ff8c42;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  background: #ffffff;
+  color: #4a2c0b;
+}
+.main .block-name input::-webkit-input-placeholder, .main .block-name textarea::-webkit-input-placeholder, .main .block-mess input::-webkit-input-placeholder, .main .block-mess textarea::-webkit-input-placeholder {
+  color: #757575;
+}
+.main .block-name input::-moz-placeholder, .main .block-name textarea::-moz-placeholder, .main .block-mess input::-moz-placeholder, .main .block-mess textarea::-moz-placeholder {
+  color: #757575;
+}
+.main .block-name input:-ms-input-placeholder, .main .block-name textarea:-ms-input-placeholder, .main .block-mess input:-ms-input-placeholder, .main .block-mess textarea:-ms-input-placeholder {
+  color: #757575;
+}
+.main .block-name input::-ms-input-placeholder, .main .block-name textarea::-ms-input-placeholder, .main .block-mess input::-ms-input-placeholder, .main .block-mess textarea::-ms-input-placeholder {
+  color: #757575;
+}
+.main .block-name input::placeholder,
+.main .block-name textarea::placeholder,
+.main .block-mess input::placeholder,
+.main .block-mess textarea::placeholder {
+  color: #757575;
+}
+.main .block-name input:focus,
+.main .block-name textarea:focus,
+.main .block-mess input:focus,
+.main .block-mess textarea:focus {
+  outline: none;
+  border-color: #e65100;
+  -webkit-box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.3);
+          box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.3);
+}
+.main .block-name textarea,
+.main .block-mess textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.main .btn-gen {
+  background: #ff8c42;
+  color: #ffffff;
+  border: none;
+  padding: 18px 60px;
+  font-size: 1.8rem;
+  border-radius: 50px;
+  cursor: pointer;
+  -webkit-transition: all 0.25s;
+  transition: all 0.25s;
+}
+.main .btn-gen:hover {
+  background: #e65100;
+  -webkit-transform: translateY(-2px);
+      -ms-transform: translateY(-2px);
+          transform: translateY(-2px);
+  -webkit-box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+          box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+}
+.main .btn-gen:active {
+  -webkit-transform: translateY(1px);
+      -ms-transform: translateY(1px);
+          transform: translateY(1px);
+}
+
+.footer {
+  background: #ff8c42;
+  color: #ffffff;
+  padding: 30px 0;
+  font-size: 1.2rem;
+}
+.footer .block-foo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.footer .block-right {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 20px;
+}
+.footer .block-right img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}

@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шутер</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        canvas {
+            border: 2px solid #000;
+            background-color: #f0f0f0;
+        }
+        /* Стиль для экрана предзагрузки */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingScreen">Уничтожь столько врагов, сколько сможешь</div>
+    <canvas id="gameCanvas" width="700" height="700" style="display:none;"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const ctx = canvas.getContext('2d');
+        
+        let player = { x: canvas.width / 2, y: canvas.height / 2, width: 20, height: 20 };
+        let targets = [];
+        let bullets = [];
+        let score = 0;
+
+        function createTarget() {
+            const target = { x: Math.random() * canvas.width, y: 0, width: 20, height: 20, speed: 2 };
+            targets.push(target);
+        }
+
+        function shootBullet() {
+            const bullet = { x: player.x + player.width / 2, y: player.y, width: 5, height: 5, speed: -5 };
+            bullets.push(bullet);
+        }
+
+        function update() {
+            // Обновляем позиции целей
+            for (let target of targets) {
+                target.y += target.speed;
+                if (target.y + target.height > player.y && target.x < player.x + player.width && target.x + target.width > player.x) {
+                    alert("Game Over! Ваш счет: " + score);
+                    document.location.reload();
+                }
+            }
+
+            // Обновляем позиции пуль
+            for (let bullet of bullets) {
+                bullet.y += bullet.speed;
+            }
+
+            // Проверка на столкновения
+            bullets.forEach((bullet, bulletIndex) => {
+                targets.forEach((target, targetIndex) => {
+                    if (bullet.x < target.x + target.width && bullet.x + bullet.width > target.x &&
+                        bullet.y < target.y + target.height && bullet.y + bullet.height > target.y) {
+                        bullets.splice(bulletIndex, 1);
+                        targets.splice(targetIndex, 1);
+                        score++;
+                    }
+                });
+            });
+
+            // Удаляем цели и пули, которые вышли за пределы экрана
+            targets = targets.filter(target => target.y < canvas.height);
+            bullets = bullets.filter(bullet => bullet.y > 0);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            ctx.fillStyle = 'red';
+            for (let target of targets) {
+                ctx.fillRect(target.x, target.y, target.width, target.height);
+            }
+            ctx.fillStyle = 'gold';
+            for (let bullet of bullets) {
+                ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+            }
+            ctx.fillStyle = 'black';
+            ctx.fillText('Счет: ' + score, 10, 20);
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        document.addEventListener('mousemove', (event) => {
+            player.x = Math.max(0, Math.min(canvas.width - player.width, event.clientX - player.width / 2));
+        });
+
+        document.addEventListener('mousedown', () => {
+            shootBullet();
+        });
+
+        setInterval(createTarget, 1000); // Создание цели каждую секунду
+
+        // Симуляция предзагрузки
+        setTimeout(() => {
+            loadingScreen.style.display = 'none'; // Скрываем экран загрузки
+            canvas.style.display = 'block'; // Показываем игровое поле
+            gameLoop(); // Запускаем игровой цикл
+        }, 4000); // Условие для "загрузки" (4 секунды)
+
+    </script>
+</body>
+</html>
+

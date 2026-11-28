@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Котик Защитник</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="zadanie"></div>
+    <div id="scene1"></div>
+<div id="score-container">
+    <img src="image/вкусняшка.jpg" alt="Вкусняшка" id="vkusnyashka" onerror="this.style.display='none'">
+    <div id="schet">0</div>
+</div>
+    
+    <div id="preloader">
+        <div class="decorations">
+            <div class="decoration" style="left:10%; animation-delay: 0s;">🐱</div>
+            <div class="decoration" style="left:20%; animation-delay: 2s;">🌟</div>
+            <div class="decoration" style="left:30%; animation-delay: 4s;">🎯</div>
+            <div class="decoration" style="left:40%; animation-delay: 6s;">⚡</div>
+            <div class="decoration" style="left:50%; animation-delay: 8s;">✨</div>
+            <div class="decoration" style="left:60%; animation-delay: 1s;">🎮</div>
+            <div class="decoration" style="left:70%; animation-delay: 3s;">❤️</div>
+            <div class="decoration" style="left:80%; animation-delay: 5s;">⭐</div>
+            <div class="decoration" style="left:90%; animation-delay: 7s;">🔥</div>
+        </div>
+        
+        <div id="preloader-content">
+            <h1>🐱 КОТИК ЗАЩИТНИК 🐱</h1>
+            <p>Защити котика от врагов и собери как можно больше очков!</p>
+            
+            <div class="instructions">
+                <div class="instruction-item">
+                    <div class="instruction-icon">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </div>
+                    <div class="instruction-text">Двигай котика</div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-icon">
+                        <i class="fas fa-mouse"></i>
+                    </div>
+                    <div class="instruction-text">Стреляй сферами</div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="instruction-text">Собирай очки</div>
+                </div>
+            </div>
+            
+            <button class="start-button" onclick="f_preloader()">
+                <i class="fas fa-play-circle"></i> НАЧАТЬ ИГРУ
+            </button>
+            
+            <div style="margin-top: 20px; font-size: 16px; color: #ccc;">
+                <i class="fas fa-volume-up"></i> Для лучшего опыта включите звук
+            </div>
+        </div>
+    </div>
+<script src="js/globals.js"></script>
+<script src="js/class0.js"></script>
+<script src="js/class_move.js"></script>
+<script src="js/class_opponent.js"></script>
+<script src="js/class_opponent_fly.js"></script>
+<script src="js/class_ally.js"></script>
+<script src="js/default_function.js"></script>
+<script src="js/prog.js"></script>
+<script src="js/class_bonus.js"></script> 
+<script src="js/levels.js"></script>
+<script src="js/math_quiz.js"></script>
+<script src="js/class_opponent_demon.js"></script>
+    <script>
+    console.log('Все скрипты загружены');
+    window.addEventListener('load', function() {
+        console.log('window.onload сработал');
+        console.log('f_preloader defined:', typeof f_preloader);
+        console.log('f_creat_obj defined:', typeof f_creat_obj);
+        console.log('c0 defined:', typeof c0);
+    });
+</script>
+<div id="game-over-modal" class="game-over-modal" style="display: none;">
+    <div class="game-over-content">
+        <div class="game-over-header">
+            <h2 class="game-over-title">😿 ИГРА ОКОНЧЕНА! 😿</h2>
+            <div class="game-over-fireworks">
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+            </div>
+        </div>
+        
+        <div class="game-over-body">
+            <div class="score-display">
+                <div class="score-label">ВАШ СЧЕТ:</div>
+                <div class="score-value" id="final-score">0</div>
+                <div class="score-icon">🏆</div>
+            </div>
+            
+            <div class="achievement">
+                <div class="achievement-icon">⭐</div>
+                <div class="achievement-text" id="achievement-text">Начинающий защитник!</div>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Уничтожено врагов:</span>
+                    <span class="stat-value" id="enemies-killed">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🕒</span>
+                    <span class="stat-label">Время выживания:</span>
+                    <span class="stat-value" id="survival-time">0 сек</span>
+                </div>
+            </div>
+            
+            <div class="game-over-message">
+                <p>Котик нуждается в твоей защите!</p>
+                <p>Попробуй снова и стань лучшим защитником!</p>
+            </div>
+        </div>
+        
+        <div class="game-over-footer">
+            <button id="restart-button" class="restart-button">
+                <span class="button-icon">🔄</span>
+                <span class="button-text">ИГРАТЬ СНОВА</span>
+            </button>
+            <button id="menu-button" class="menu-button">
+                <span class="button-icon">🏠</span>
+                <span class="button-text">ВЕРНУТЬСЯ В МЕНЮ</span>
+            </button>
+        </div>
+        
+        <div class="cat-message">
+            <div class="cat-icon">😿</div>
+            <div class="message-bubble">Мяу! Я верю, что в следующий раз ты защитишь меня лучше!</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

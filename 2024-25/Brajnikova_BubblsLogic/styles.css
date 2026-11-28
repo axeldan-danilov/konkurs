@@ -1,0 +1,120 @@
+body {
+  font-family: Arial, sans-serif;
+  background-image: url('image/fon.jpg'); /* Фон с зимним мотивом */
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+h1 {
+  font-size: 48px; /* Большой шрифт */
+  color: white;
+  margin-bottom: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#gameBoard {
+  position: relative;
+  width: 550px;
+  height: 550px;
+  background-color: rgba(255, 255, 255, 0.8); /* Полупрозрачный фон */
+  border: 2px solid #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.snowflake {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-image: url('image/iseball.png'); /* Изображение снежинки */
+  background-size: cover;
+  color: rgb(200, 95, 236);
+  text-align: center;
+  line-height: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.snowflake.hint {
+  background-color: yellow;
+  color: black;
+}
+
+.snowflake:hover {
+  transform: scale(1.1);
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+#score {
+  font-size: 20px;
+  margin: 10px 0;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Рейтинг */
+#rating {
+  width: 250px;
+  background-color: rgba(255, 255, 255, 0.8); /* Полупрозрачный фон */
+  border: 2px solid #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  margin: 20px 0;
+  height: 550px;
+  overflow-y: auto;
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+}
+
+#rating h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: center;
+}
+
+#rating div {
+  margin: 5px 0;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Контейнер для кнопок */
+#controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}

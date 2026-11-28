@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #0c0032, #190061, #240090);
+    color: white;
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 800px;
+    text-align: center;
+}
+
+.header {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+    border-bottom: 3px solid #00d4ff;
+}
+
+h1 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00d4ff;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    font-size: 18px;
+}
+
+.stat {
+    background: rgba(0, 212, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.stat span {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#game {
+    width: 800px;
+    height: 400px;
+    background: #000033;
+    position: relative;
+    overflow: hidden;
+    border-left: 3px solid #00d4ff;
+    border-right: 3px solid #00d4ff;
+}
+
+.controls {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+    border-top: 3px solid #00d4ff;
+}
+
+.jump-btn {
+    background: linear-gradient(45deg, #ff0080, #ff8c00);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.jump-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0080;
+}
+
+.instructions {
+    color: #aaa;
+    font-size: 14px;
+}
+
+@keyframes jump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-100px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes run {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(0.9); }
+    100% { transform: scaleY(1); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

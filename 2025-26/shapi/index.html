@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочный магазин "Виолла" | Главная</title>
+   <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Бегущая строка с акцией -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-text">🎉 Специальное предложение! Скидка 20% на все букеты при заказе онлайн! 🎉</span>
+            <span class="marquee-text">🎉 Специальное предложение! Скидка 20% на все букеты при заказе онлайн! 🎉</span>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-spa logo-icon"></i>
+                        <span class="logo-text">Виолла</span>
+                    </a>
+                </div>
+                <div class="tagline">Цветы, которые говорят о любви</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="catalog.html" class="nav-link"><i class="fas fa-bouquet"></i> Каталог</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="fas fa-address-book"></i> Контакты</a></li>
+                <li><a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Волшебство в каждом лепестке</h1>
+                <p class="hero-text">Создаем уникальные букеты, которые расскажут о ваших чувствах лучше любых слов.</p>
+                <p class="hero-text">Каждый цветок в нашем магазине отобран с особой тщательностью, чтобы подарить вам настоящее удовольствие.</p>
+                <a href="catalog.html" class="btn btn-primary btn-large"><i class="fas fa-bouquet"></i> Выбрать букет</a>
+                <a href="#features" class="btn btn-secondary"><i class="fas fa-arrow-down"></i> Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Особенности -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="feature-title">Свежие цветы</h3>
+                    <p class="feature-text">Только свежие цветы от проверенных поставщиков. Гарантируем свежесть на 7 дней.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="feature-title">Бесплатная доставка</h3>
+                    <p class="feature-text">Бесплатная доставка по городу в день заказа. Аккуратно и в указанное время.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="feature-title">Индивидуальный подход</h3>
+                    <p class="feature-text">Создаем букеты по вашему желанию. Учитываем все пожелания и бюджет.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="feature-title">Опытные флористы</h3>
+                    <p class="feature-text">Наши флористы с опытом более 5 лет создадут идеальную композицию для вас.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гарантии и этапы работы -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card guarantees">
+                    <h2 class="info-title">Наши гарантии</h2>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Свежесть цветов на 7 дней</li>
+                        <li><i class="fas fa-check-circle"></i> Бесплатная доставка по городу</li>
+                        <li><i class="fas fa-check-circle"></i> Индивидуальный подход к каждому клиенту</li>
+                        <li><i class="fas fa-check-circle"></i> 100% возврат денег при недовольстве</li>
+                        <li><i class="fas fa-check-circle"></i> Конфиденциальность вашего заказа</li>
+                    </ul>
+                </div>
+                <div class="info-card steps">
+                    <h2 class="info-title">Этапы работы</h2>
+                    <ol class="numbered-list">
+                        <li>Консультация с флористом</li>
+                        <li>Подбор цветов и стиля</li>
+                        <li>Согласование и подтверждение</li>
+                        <li>Создание букета</li>
+                        <li>Доставка или самовывоз</li>
+                        <li>Ваша улыбка и благодарность</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные букеты -->
+    <section class="products-section" id="popular">
+        <div class="container">
+            <h2 class="section-title">Популярные букеты</h2>
+            <p class="section-subtitle">Самые любимые композиции наших клиентов</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Романтический букет">
+                        <span class="product-badge">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Романтический букет</h3>
+                        <p class="product-description">Композиция из роз и лилий для особенных моментов. Идеально подходит для признаний в любви и важных свиданий.</p>
+                        <div class="product-meta">
+                            <span class="product-category"><i class="fas fa-tag"></i> Для романтики</span>
+                            <span class="product-size"><i class="fas fa-ruler-combined"></i> 40 см</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="price">2 500 ₽</div>
+                            <button class="btn btn-primary btn-small add-to-cart" data-id="1" data-name="Романтический букет" data-price="2500"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Весеннее настроение">
+                        <span class="product-badge new">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Весеннее настроение</h3>
+                        <p class="product-description">Свежие тюльпаны и герберы в нежном оформлении. Подарит ощущение весны в любое время года.</p>
+                        <div class="product-meta">
+                            <span class="product-category"><i class="fas fa-tag"></i> Для настроения</span>
+                            <span class="product-size"><i class="fas fa-ruler-combined"></i> 35 см</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="price">1 800 ₽</div>
+                            <button class="btn btn-primary btn-small add-to-cart" data-id="2" data-name="Весеннее настроение" data-price="1800"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Элегантность">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Элегантность</h3>
+                        <p class="product-description">Орхидеи и гортензии в стильной композиции. Для тех, кто ценит изысканность и утонченность.</p>
+                        <div class="product-meta">
+                            <span class="product-category"><i class="fas fa-tag"></i> Для подарка</span>
+                            <span class="product-size"><i class="fas fa-ruler-combined"></i> 45 см</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="price">3 200 ₽</div>
+                            <button class="btn btn-primary btn-small add-to-cart" data-id="3" data-name="Элегантность" data-price="3200"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-actions">
+                <a href="catalog.html" class="btn btn-secondary"><i class="fas fa-eye"></i> Смотреть весь каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title"><i class="fas fa-spa"></i> Виолла</h3>
+                    <p class="footer-text">Цветочный магазин с душой. Дарим эмоции через цветы с 2015 года.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Меню</h3>
+                    <ul class="footer-menu">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                        <li><a href="catalog.html"><i class="fas fa-chevron-right"></i> Каталог букетов</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> О компании</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Доставка и оплата</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> г. Сургут, ул. Цветочная, 15</p>
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> info@violla.ru</p>
+                        <p><i class="fas fa-clock"></i> Ежедневно 9:00 - 21:00</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Подписка</h3>
+                    <p class="footer-text">Подпишитесь на новости и получите скидку 10% на первый заказ!</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш email" class="subscribe-input" required>
+                        <button type="submit" class="btn btn-primary btn-small"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 Цветочный магазин "Виолла". Все права защищены.</p>
+                <p class="footer-links">
+                    <a href="#">Политика конфиденциальности</a> | 
+                    <a href="#">Пользовательское соглашение</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

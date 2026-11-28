@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/png" href="image/favicon.png">
+    <script src="js/class0.js"></script>
+    <script src="js/class_answer.js"></script>
+    <script src="js/class_opponent.js"></script>
+    <script src="js/class_ally.js"></script>
+    <script src="js/default_function.js"></script>
+    <script src="js/class_multGenerator.js"></script>
+    <title>AstroMath</title>
+</head>
+<body>
+    
+    <div id = "bgFar" class = "back"></div>
+    <div id = "bgMid" class = "back"></div>
+    <div id = "bgNear" class = "back"></div>    
+    
+    <div id = "scene1"></div>
+    
+    <div id = "preloader" class = "personaj">
+        
+        <div id = "logo" class = "startScreen">
+            <img src = "image/logo.png" alt = "AstroMath">
+        </div>     
+        
+        <div id = "menu" class = "startScreen">
+            
+            <div id = "mainMenu">
+                <div class = "key" onclick = "openModeMenu()">Начать игру</div>
+                <div class = "key" onclick = "openInstructions()">Инструкция ?</div>
+            </div>
+            
+            <div id = "modeMenu" hidden>
+                <div class = "key" onclick = "startGame('time')">На время ⏲️</div>
+                <div class = "key" onclick = "startGame('lives')">3 жизни ❤️</div>
+                <div class = "key" onclick = "back()">Назад ⬅</div>
+            </div>
+            
+            <div id = "instructionsScreen" hidden>
+                <div id = 'instructionsBox'>
+                    <h1>Как играть</h1>
+                    <p>🎯 Решай примеры на умножение</p>
+                    <p>🖱️ Веди корабль мышью</p>
+                    <p>🚀 Клик — выстрел</p>
+                    <p>💥 Попади в правильный ответ</p>
+                    <p>❌ Ошибка — штраф</p>
+                    <div class = "key" onclick = "back()">Понятно</div>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+    <script src = "js/menu.js"></script>
+    <script src = "js/prog.js"></script>
+</body>
+</html>

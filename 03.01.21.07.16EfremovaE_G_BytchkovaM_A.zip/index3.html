@@ -1,0 +1,63 @@
+﻿<!DOCTYPE HTML>
+<html>
+ <head>
+<body>
+ <body bgcolor="teal" text="#ffffff">
+<body class="Body" text="#0000a0" bgcolor="#ffffff">
+<script language = 'javascript'>
+  document.write( <p align=justify> <h2>"Свойства алгоритмов"</h2><br>);
+<div class="Separator"> <img src="Blurulr6.gif" > </div>
+var timerID = 0;
+var timerRunning = false;
+var charNo = 0;
+var charMax = 0;
+var textLine = "Подробнее"; 
+var urlLine = "file:///D:/Users/User/Desktop/index.html"; 
+function startShow() {
+  stopShow();
+  showLine();
+  timerRunning = true;
+}
+function stopShow() {
+  if (timerRunning) {
+    clearTimeout(timerID);
+    timerRunning = false;
+  }
+}
+function showLine() {
+  charMax = textLine.length;
+  if (charNo <= charMax) {
+    document.animationbutton.but.value = textLine.substring(0, charNo);
+    document.animationbutton.but.style.color = "red";
+    charNo++;
+    timerID = setTimeout("showLine()", 100);
+  }
+  else {
+    charNo = 0;
+    timerID = setTimeout("showLine()", 3000);
+  }
+}
+function gotoURL() {
+  location.href = urlLine;
+}
+</script>
+
+ <p align=justify> <h2>Свойства алгоритмов </h2><br>
+
+<h4>Основными свойствами алгоритмов являются:</h4>
+<ol>
+<li>Универсальность (массовость) - применимость алгоритма к различным наборам исходных данных.</li>
+<li>Однозначность - правила и порядок выполнения действий алгоритма имеют единственное толкование.</li>
+<li>Дискретность - процесс решения задачи по алгоритму разбит на отдельные действия.</li>
+<li>Конечность - каждое из действий и весь алгоритм в целом обязательно завершаются.</li>
+<li>Результативность - по завершении выполнения алгоритма обязательно получается конечный результат.</li>
+<li>Выполнимость - результата алгоритма достигается за конечное число шагов</li>
+</ol>
+
+<div class="NavBarGroup"> <span class="NavBarPages"> <a href="index2.html"><img src="ar2.jpg" alt="Вперед
+Сайт про алгоритмы" border="0" width="29" height="26" /></a>&nbsp;&nbsp;<a href="index4.html"><img src="ar1.jpg" alt="Назад
+Способы записи алгоритмов" border="0" width="29" height="26" /></a></span> 
+<div class="IndexesGroup"> <span class="IndexToc"><a href="index.html">Содержание</a> 
+  </span> </div>
+ </body>
+</html>

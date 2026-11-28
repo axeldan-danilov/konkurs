@@ -1,0 +1,87 @@
+/* Основной стиль страницы */
+body{ /* Установка фона с изображением, повторов нет, выравнивание по центру, заполнение контейнера и фиксированное положение фона */
+    background: url(image/fon.PNG) no-repeat center/cover fixed;
+    /* Запрет на выделение текста */
+    user-select: none;
+    
+}
+#preloader{ /* Положение в верхнем левом углу, с отступами */
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: rgb(255, 255, 255); /* Цвет текста - белый */
+    background: rgba(255, 0, 0, 0.7); /* Полупрозрачный красный фон */
+    border-radius: 0px; /* Углы не скруглены */
+    /* Установка фона с изображением */
+    background: url(image/fon2.jpg) no-repeat center/cover fixed;
+}
+#zadanie{
+    position: absolute; /* Абсолютное позиционирование */
+    margin: 10% auto; /* Отступы */
+    left: 50%; /* Сдвиг в центр */
+    color: rgb(110, 14, 200); /* Цвет текста */
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center; /* Вертикальное центрирование */
+    justify-content: center; /* Горизонтальное центрирование */
+    font-size: xx-large; /* Размер шрифта */
+    border: 5px solid; /* Граница */
+    border-color: black black red black; /* Цвета границы */
+    text-shadow: 
+        -1px -1px 0 black,  
+         1px -1px 0 black,
+        -1px  1px 0 black,
+         1px  1px 0 black; /* Черный контур */
+    background: radial-gradient(white,lightblue); /* Радиальный градиент фона */
+    border-radius: 50%; /* Круглая форма */
+}
+#schet{
+    position: absolute;
+    right: 5%; /* Сдвиг вправо */
+    top: 5%; /* Сдвиг вниз */
+    background-size: 0%; /* Непрозрачность фона */
+    width: 80px; /* Ширина */
+    font-size: 20pt; /* Размер шрифта */
+    color: rgb(255, 255, 255); /* Цвет текста - белый */
+    /* Тень текста */
+    text-shadow: 2px 2px 2px rgb(0, 0, 0), -1px -1px 0px rgb(0, 0, 0), 1px -1px 0px rgb(0, 0, 0), -1px 1px 0px rgb(0, 0, 0), 1px 1px 0px rgb(0, 0, 0);
+}
+#schet1{
+    position: absolute;
+    left: 5%; /* Сдвиг влево */
+    top: 5%; /* Сдвиг вниз */
+    background-image: url(image/герб.PNG);
+    background-size: 100%; /* Полное заполнение */
+    width: 60px; /* Ширина */
+    font-size: 20pt; /* Размер шрифта */
+    color: rgb(255, 255, 255); /* Цвет текста - белый */
+    /* Тень текста */
+    text-shadow: 2px 2px 2px rgb(0, 0, 0), -1px -1px 0px rgb(0, 0, 0), 1px -1px 0px rgb(0, 0, 0), -1px 1px 0px rgb(0, 0, 0), 1px 1px 0px rgb(0, 0, 0);
+
+}
+.weapon{
+    background: url(image/руль.jpg) no-repeat center/cover;
+}
+.op0{
+    background: url(image/грей3.jpg) no-repeat center/cover;
+    color: rgb(255, 0, 0);
+}
+.op1{
+    background: url(image/зереф.jpg) no-repeat center/cover;
+    color: rgb(255, 0, 0);
+}
+.ally{
+    background: url(image/снаряд.PNG) no-repeat center/cover;
+}
+.bang{
+    background: url(image/победа.png) no-repeat center/cover;
+}
+.nay{
+    background: url(image/надзо1.png) no-repeat center/cover;
+}

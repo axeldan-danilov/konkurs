@@ -1,0 +1,71 @@
+body{
+    background: url(image/pirat_math/fon_more.jpg) no-repeat center center fixed;
+    background-size: cover;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 35%;
+    padding-right: 35%;
+    text-align: center;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+}
+#zadanie{
+    position: relative;
+    margin: 5% auto;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    font-size: 30pt;
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+.weapon{
+    background-image: url(image/pirat_math/pushka1.gif);
+    background-size: 100%;
+    
+}
+.bang{
+    background-image: url(image/pirat_math/vzriv.gif);
+    background-size: 100%;
+}
+.bullet{
+    background-image: url(image/pirat_math/bullet.png);
+    background-size: 100%;
+}
+.opponent1{
+    background-image: url(image/pirat_math/opponent.gif);
+    background-size: 100%;
+}
+.opponent{
+    background-image: url(image/pirat_math/opponent1.gif);
+    background-size: 105%;
+
+}
+.bomb{
+    background-image: url(image/pirat_math/bomb.png);
+    background-size: 100%;
+}
+.money{
+    background-image: url(image/pirat_math/money.gif);
+    background-size: 100%;
+}
+#schet{
+    right: 0%;
+    top: 0%;
+    background-image: url(image/pirat_math/bomb.png);
+    background-size: 100%;
+    width: 15%;
+    color: rgb(0, 0, 0);
+    height: 30%;
+    
+
+    aspect-ratio: 1.38;
+}

@@ -1,0 +1,360 @@
+/* Общие стили */
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #0a3d62;
+  background-image: url('image/fon.png'); /* Путь к вашей фоновой картинке */
+  background-size: cover; /* Растягиваем изображение на весь экран */
+  background-position: center; /* Центрируем изображение */
+  background-repeat: no-repeat; /* Запрещаем повторение изображения */
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Главное меню */
+#main-menu {
+  text-align: center;
+}
+
+#main-menu h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+/* Экран с историей */
+#story-screen {
+  background-color: rgba(255, 255, 255, 0.9); /* Белый полупрозрачный фон */
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px; /* Уменьшаем максимальную ширину */
+  width: 80%; /* Ширина контейнера */
+  margin: 0 auto;
+  color: #0a3d62; /* Синий цвет текста */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Тень */
+  position: absolute; /* Абсолютное позиционирование */
+  top: 50%; /* Сдвигаем вниз на 50% */
+  left: 50%; /* Сдвигаем вправо на 50% */
+  transform: translate(-50%, -50%); /* Центрируем */
+  max-height: 80vh; /* Максимальная высота */
+  overflow-y: auto; /* Добавляем прокрутку, если текст не помещается */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центрируем содержимое по горизонтали */
+  justify-content: center; /* Центрируем содержимое по вертикали */
+  text-align: center; /* Центрируем текст */
+}
+
+#story-screen h2 {
+  font-size: 2.5em; /* Уменьшаем размер заголовка */
+  margin-bottom: 20px;
+  color: #0a3d62; /* Синий цвет заголовка */
+}
+
+#story-screen p {
+  font-size: 1.2em; /* Уменьшаем размер текста */
+  margin: 20px auto;
+  max-width: 500px; /* Уменьшаем максимальную ширину текста */
+  color: #0a3d62; /* Синий цвет текста */
+}
+
+/* Кнопка в истории */
+#story-screen button {
+  margin-top: 20px; /* Отступ сверху */
+  padding: 10px 20px;
+  font-size: 1.2em;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background-color: white; /* Белый фон */
+  color: #0a3d62; /* Синий цвет текста */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавные переходы */
+}
+
+#story-screen button:hover {
+  background-color: #f0f0f0; /* Светло-серый фон при наведении */
+  color: #0a3d62; /* Синий цвет текста при наведении */
+}
+
+/* Финальная история */
+#final-story-screen {
+  position: absolute; /* Абсолютное позиционирование */
+  top: 50%; /* Центрирование по вертикали */
+  left: 50%; /* Центрирование по горизонтали */
+  transform: translate(-50%, -50%); /* Точное центрирование */
+  background-color: white; /* Белый цвет фона (непрозрачный) */
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  width: 80%;
+  color: #0a3d62; /* Синий цвет текста */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Тень для красоты */
+  z-index: 1000; /* Высокий z-index, чтобы быть поверх других элементов */
+  display: none; /* Скрыт по умолчанию */
+  text-align: center; /* Центрируем текст */
+}
+
+#final-story-screen h2 {
+  font-size: 2.5em; /* Уменьшаем размер заголовка */
+  margin-bottom: 20px;
+  color: #0a3d62; /* Синий цвет заголовка */
+}
+
+#final-story-screen p {
+  font-size: 1.2em; /* Уменьшаем размер текста */
+  margin: 20px auto;
+  max-width: 500px; /* Уменьшаем максимальную ширину текста */
+  color: #0a3d62; /* Синий цвет текста */
+}
+
+/* Кнопка в финальной истории */
+#final-story-screen button {
+  margin-top: 20px; /* Отступ сверху */
+  padding: 10px 20px;
+  font-size: 1.2em;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background-color: white; /* Белый фон */
+  color: #0a3d62; /* Синий цвет текста */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавные переходы */
+}
+
+#final-story-screen button:hover {
+  background-color: #f0f0f0; /* Светло-серый фон при наведении */
+  color: #0a3d62; /* Синий цвет текста при наведении */
+}
+
+/* Стили для картинки в финальном экране */
+#final-image-container {
+  margin-top: 20px; /* Отступ сверху */
+  text-align: center; /* Центрирование картинки */
+}
+
+#final-image-container img {
+  width: 300px; /* Размер картинки */
+  height: auto; /* Сохранение пропорций */
+  border-radius: 10px; /* Скругленные углы */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Тень для красоты */
+}
+
+/* Кнопки */
+button {
+  padding: 10px 20px;
+  font-size: 1.5em;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  background-color: white; /* Белый фон */
+  color: #0a3d62; /* Синий цвет текста */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавные переходы */
+}
+
+button:hover {
+  background-color: #f0f0f0; /* Светло-серый фон при наведении */
+  color: #0a3d62; /* Синий цвет текста при наведении */
+}
+
+/* Игровой экран */
+#game-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 4px solid white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Дед Мороз */
+#santa {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 80px; /* Ширина картинки */
+  height: 80px; /* Высота картинки */
+  transform: translateX(-50%);
+  transition: left 0.2s ease;
+  overflow: hidden; /* Чтобы картинка не выходила за границы */
+}
+
+#santa img {
+  width: 100%; /* Картинка заполняет весь блок */
+  height: 100%;
+  object-fit: cover; /* Сохраняет пропорции картинки */
+}
+
+/* Математическая задача */
+#math-problem {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Информация о игре */
+#game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Уровень */
+#level {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+/* Прогресс */
+#progress-container {
+  display: flex;
+  gap: 10px;
+}
+
+.progress-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border: 2px solid white;
+  border-radius: 8px;
+}
+
+.progress-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.progress-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); /* Тёмный фон */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); /* Изначально полностью закрывает картинку */
+  transition: clip-path 0.3s ease; /* Плавное изменение */
+}
+
+/* Здоровье */
+#health-container {
+  display: flex;
+  gap: 10px;
+  width: 220px; /* Фиксированная ширина для контейнера сердечек */
+  justify-content: center;
+}
+
+.health-image {
+  width: 40px;
+  height: 40px;
+}
+
+/* Картинка под сердцами */
+#life-image-container {
+  margin-top: 10px; /* Отступ сверху */
+  text-align: center; /* Центрирование картинки */
+  background-color: rgba(255, 255, 255, 0.8); /* Белый полупрозрачный фон */
+  border-radius: 10px; /* Скругленные углы */
+  text-align: center; /* Центрируем содержимое */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Тень для красоты */
+}
+
+.life-image {
+  width: 300px; /* Увеличиваем размер картинки */
+  height: auto; /* Сохранение пропорций */
+}
+
+/* Ответы (капли) */
+.answer {
+  position: absolute;
+  width: 50px; /* Размер картинки */
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white; /* Цвет текста на картинке */
+  cursor: pointer;
+  animation: fall linear 5s infinite;
+  overflow: hidden; /* Чтобы картинка не выходила за границы */
+  border-radius: 50%; /* Делаем круглую форму */
+}
+
+.answer img {
+  width: 100%; /* Картинка заполняет весь круг */
+  height: 100%;
+  object-fit: cover; /* Сохраняет пропорции картинки */
+  border-radius: 50%; /* Делаем картинку круглой */
+  position: absolute; /* Позиционируем картинку */
+  z-index: 1; /* Картинка ниже текста */
+}
+
+.answer span {
+  position: relative; /* Текст поверх картинки */
+  z-index: 2; /* Текст выше картинки */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); /* Тень для текста */
+}
+
+/* Анимация падения ответов */
+@keyframes fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(600px);
+  }
+}
+
+/* Сообщения о завершении уровня, проигрыше и завершении игры */
+#level-complete-message, #game-over-message, #game-complete-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.8); /* Белый полупрозрачный фон */
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  z-index: 1000; /* Высокий z-index, чтобы быть поверх других элементов */
+  display: none;
+  color: #0a3d62; /* Синий цвет текста */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Тень для красоты */
+}
+
+#level-complete-message h2, #game-over-message h2, #game-complete-message h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: #0a3d62; /* Синий цвет заголовка */
+}
+
+#level-complete-message button, #game-over-message button, #game-complete-message button {
+  font-size: 1.2em;
+  padding: 10px 20px;
+  background-color: white; /* Белый фон кнопки */
+  color: #0a3d62; /* Синий цвет текста кнопки */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавные переходы */
+}
+
+#level-complete-message button:hover, #game-over-message button:hover, #game-complete-message button:hover {
+  background-color: #f0f0f0; /* Светло-серый фон при наведении */
+  color: #0a3d62; /* Синий цвет текста при наведении */
+}

@@ -1,0 +1,119 @@
+body{
+    background: url(image/fon.jpg) no-repeat center/cover fixed;
+    user-select: none;
+}
+
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+
+#math_example {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url(image/tkan.png) no-repeat center/cover;
+    background-size: 100%;
+    width: 250px;
+    height: 80px;
+    font-size: 28pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(209, 21, 21);
+    font-weight: bold;
+    z-index: 1000;
+}
+
+#lives {
+    position: absolute;
+    left: 5%;
+    top: 5%;
+    background: url(image/tkan.png) no-repeat center/cover;
+    background-size: 100%;
+    width: 150px;
+    height: 80px;
+    font-size: 24pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    background: url(image/fon.jpg);
+    border-radius: 50%;
+}
+
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background: url(image/tkan.png) no-repeat center/cover;
+    background-size: 100%;
+    width: 120px;
+    height: 120px;
+    font-size: 40pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(209, 21, 21);
+}
+
+.weapon{
+    background: url(image/cen.gif) no-repeat center/cover;
+    transform: scaleY(-1);
+}
+
+.opponent{
+    background: url(image/pers.png) no-repeat center/cover;
+}
+
+.ally{
+    background: url(image/pul.png) no-repeat center/cover;
+    border-radius: 0;
+    border: none;
+}
+
+.bang{
+    background: url(image/vzr.png) no-repeat center/cover;
+}
+
+.princess{
+    background: url(image/cookie.png) no-repeat center/cover; /* Заменили на печенье */
+    border-radius: 50%;
+}
+
+.answer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px; 
+    font-weight: bold;
+    color: red !important; /* Красный по умолчанию */
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 1px 1px 2px white; /* Обводка для лучшей читаемости */
+}

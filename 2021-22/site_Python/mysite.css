@@ -1,0 +1,17 @@
+body{
+    background-image: url(https://i.morioh.com/200701/e45678ec.jpg);
+    background-attachment: fixed;
+}
+
+#blck{
+    background-color: rgba(255, 255, 255, 0.9);
+    width: 70%;
+    margin: 0 auto;
+    padding: 30px;
+}
+.c1{
+    text-align: center;
+}
+.c2{
+    cursor: pointer;
+}

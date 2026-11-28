@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+ <head>
+	<title>ИнтерАктивная страница</title>
+	<meta charset="utf-8">
+	<style>
+		BODY {
+			background: repeating-linear-gradient(
+			 135deg,
+			 #e6eaff,
+			 #e5e9ff 10px,
+			 #d0d7fc 10px,
+			 #d4dcff 20px
+			);
+			background-size: 10em 10em;
+		}
+		#div1 {
+			position: relative;
+			background: white;
+			padding: 10px;
+			width: 47%;
+			border-radius: 17px;
+			left: 50%;
+			margin-left: -300px;
+			margin-bottom: 20px;
+	        box-shadow: 0 0 5px 0.2px;
+		}
+		#div2 {
+			position: absolute;
+			background: white;
+			width: 23%;
+			left: 2%;
+	        box-shadow: 0 0 5px 0.2px;
+		}
+		#div3 {
+			position: relative;
+			background: linear-gradient(
+			 rgba(255,255,255, 0) .9em, rgba(0, 0, 0, .15) 1em)
+			 0 0,
+			 linear-gradient(90deg,
+			 rgba(255,255,255, 0) .9em, rgba(0, 0, 0, .15) 1em)
+			 0 0;
+			background-size: 1em 1em;
+			background-color: ivory;
+			padding: 10px;
+			width: 46%;
+			left: 50%;
+			margin-left: -293px;
+			margin-bottom: 10px;
+			box-shadow: 0 0 5px 0.2px;
+		}
+		#div1 H1, H2 { text-align: center; }
+		#div3 p { text-align: justify; }
+		.tx { position: relative;  left: 100px; bottom: 20px; }
+	/*Стили для анимации радио кнопок*/
+		.sprite {
+			display: block;
+			width: 25px;
+			height: 25px;
+			background: #A9A9A9;
+			-moz-border-radius: 17px;
+			-webkit-border-radius: 17px;
+			border-radius: 17px;
+		}
+		.animate {
+			margin-left: 65px;
+			transition-duration: 500ms;
+			background: green;
+			position: relative;
+		}
+		.animate5 {
+			margin-left: 65px;
+			background: green;
+			position: relative;
+		}
+		.d33 {
+			width: 90px; 
+			height: 25px; 
+			background: #C0C0C0;
+			position: relative;
+			border-radius: 10px;
+		}
+		.animate1 {
+			background: #B5DDD4;
+			transition-duration: 500ms;	  
+		}
+		.animate15 {
+			background: #B5DDD4;
+		}
+		.animate:active {
+			transition: off;
+		}
+		.animate1:active {
+			transition: off;
+		}
+		.animater {
+			margin-left: 0px;
+			background: #A9A9A9;
+			transition-duration: 500ms;
+			position: relative;
+		}
+		.animate1r {
+			background: #C0C0C0;
+			transition-duration: 500ms;
+		}
+		.chv { visibility: hidden; }
+	</style>
+	<script type="text/javascript" language="javascript"> /*Скрипт анимации радио кнопок*/
+		function trans(n) {
+			sprite1.classList.remove('animate5');
+			d01.classList.remove('animate15');
+			sprite1.classList.remove('animater');
+			sprite2.classList.remove('animater');
+			sprite3.classList.remove('animater');
+			sprite4.classList.remove('animater');
+			d01.classList.remove('animate1r');
+			d02.classList.remove('animate1r');
+			d03.classList.remove('animate1r');
+			d04.classList.remove('animate1r');
+			sprite1.classList.remove('animate');
+			sprite2.classList.remove('animate');
+			sprite3.classList.remove('animate');
+			sprite4.classList.remove('animate');
+			d01.classList.remove('animate1');
+			d02.classList.remove('animate1');
+			d03.classList.remove('animate1');
+			d04.classList.remove('animate1');
+		switch (n) {
+		case 0:
+			sprite1.classList.add('animate5');
+			d01.classList.add('animate15');
+		break;
+		
+		case 1:
+			 sprite1.classList.add('animate');
+			 sprite2.classList.add('animater');
+			 sprite3.classList.add('animater');
+			 sprite4.classList.add('animater');
+			 d01.classList.add('animate1');
+			 d02.classList.add('animate1r');
+			 d03.classList.add('animate1r');
+			 d04.classList.add('animate1r');
+		break;
+		
+		case 2:
+			 sprite1.classList.add('animater');
+			 sprite2.classList.add('animate');
+			 sprite3.classList.add('animater');
+			 sprite4.classList.add('animater');
+			 d01.classList.add('animate1r');
+			 d02.classList.add('animate1');
+			 d03.classList.add('animate1r');
+			 d04.classList.add('animate1r');
+		break;
+		
+		case 3:
+			 sprite1.classList.add('animater');
+			 sprite2.classList.add('animater');
+			 sprite3.classList.add('animate');
+			 sprite4.classList.add('animater');
+			 d01.classList.add('animate1r');
+			 d02.classList.add('animate1r');
+			 d03.classList.add('animate1');
+			 d04.classList.add('animate1r');
+		break;
+		
+		case 4:
+			 sprite1.classList.add('animater');
+			 sprite2.classList.add('animater');
+			 sprite3.classList.add('animater');
+			 sprite4.classList.add('animate');
+			 d01.classList.add('animate1r');
+			 d02.classList.add('animate1r');
+			 d03.classList.add('animate1r');
+			 d04.classList.add('animate1');
+		break;
+	}
+   };
+  </script>
+ </head>
+ <body onload="trans(0); start(0)">
+	<div id="div1"></div><div id="div2"><br>
+		<div id="d01" class="d33" onclick="trans(1); start(0)"><div id="sprite1" class="sprite" onclick="trans(1)"></div></div>
+		<div class="tx">Стартовый экран</div><b>Задания:</b>
+		<div id="d02" class="d33" onclick="trans(2); start(1)"><div id="sprite2" class="sprite" onclick="trans(2)"></div></div><div class="tx">Задание 1</div>
+		<div id="d03" class="d33" onclick="trans(3); start(2)"><div id="sprite3" class="sprite" onclick="trans(3)"></div></div><div class="tx">Задание 2</div>
+		<div id="d04" class="d33" onclick="trans(4); start(3)"><div id="sprite4" class="sprite" onclick="trans(4)"></div></div><div class="tx">Задание 3</div>
+	</div><div id="div3"></div>
+	<script type="text/javascript" language="javascript">
+		var selectdiv, newone, var1, var2, var3, k; //Иницилизируем переменные
+k=0;
+var contenttest0="<H2 text-align='center'> Инструкция </h2>Для проверки и последующего анализа своих знаний Вам предлагается пройти тестовые задания. На выполнение 3 тестовых заданий отводится 5 мин. Перед выполнением задания внимательно прочитайте его формулировку и предлагаемые варианты ответа. Отвечайте только после того, как Вы поняли вопрос и проанализировали все варианты ответа. Чтобы приступить к тестированию, нажмите кнопку 'Задание 1'. Выполняйте задания в том порядке, в котором они представлены в тестирующей системе. Выбор правильных ответов осуществляется путем выбора правильных ответов из списка. После выбора ответа нужно нажать кнопку 'Ответить'. Тестовые задания оцениваются в баллах. Все вопросы имеют свое балльное значение, что определяется, в первую очередь, сложностью самого вопроса. Постарайтесь выполнить как можно больше заданий и набрать наибольшее количество баллов. По завершении тестирования баллы суммируются. При правильном выполнении 3 тестовых заданий Вы получите отметку 5.<br><br><center><button type='submit' onclick='up0()'>Отметка за тест</button></center>";
+//var contenttest0="<tr><td text-align='center'>  Инструкция </td></tr><tr><td><button type='submit' onclick='up0()'>Отметка</button></td></tr>";
+		// содержимое переменных типа: contenttest№, желательно считывать из текстовых документов		
+
+var contenttest1="<tr><td> Расположите в порядке возрастания двоичные числа. </td></tr><tr><td><select id='select1'><option value='1'>10011001</option><option value='2'>10111001</option><option value='3'>10011101</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select2'><option value='1'>10011001</option><option value='2'>10111001</option><option value='3'>10011101</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select3'><option value='1'>10011001</option><option value='2'>10111001</option><option value='3'>10011101</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><button type='submit' onclick='up1()'>Ответить</button></td></tr>";
+		// содержимое переменных типа: contenttest№, желательно считывать из текстовых документов		
+var contenttest2="<tr><td> Расположите в порядке возрастания единицы измерения информации. </td></tr><tr><td><select id='select1'><option value='1'>Байт</option><option value='2'>Бит</option><option value='3'>Килобайт</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select2'><option value='1'>Байт</option><option value='2'>Бит</option><option value='3'>Килобайт</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select3'><option value='1'>Байт</option><option value='2'>Бит</option><option value='3'>Килобайт</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><button type='submit' onclick='up2()'>Ответить</button></td></tr>";
+		// содержимое переменных типа: contenttest№, желательно считывать из текстовых документов
+var contenttest3="<tr><td> Выразите 0,5 мегабайт в килобайтах, байтах, битах. </td></tr><tr><td><select id='select1'><option value='1'>256 килобайт</option><option value='2'>1024 килобайт</option><option value='3'>512 килобайт</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select2'><option value='1'>256000 байт</option><option value='2'>102488 байт</option><option value='3'>524288 байт</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr><tr><td><select id='select3'><option value='1'>8288628 бит</option><option value='2'>4194304 бит</option><option value='3'>5242882 бит</option></select></td><td><img id='img-ms' src='' alt='' /></td></tr>  <tr><td><button type='submit' onclick='up3()'>Ответить</button></td></tr>";
+		// содержимое переменных типа: contenttest№, желательно считывать из текстовых документов
+
+
+		function newtext(divid, element, value) { //Функция динамического изменения содержимого контейнеров
+			if ((divid == "div1")||(divid == "div3")) {
+				selectdiv = document.getElementById(divid); //Выбераем необходимый div по id
+				newone = document.createElement(element); //создаем новый тег
+				newone.innerHTML = value; //Записываем текст
+				selectdiv.appendChild(newone); } //Добавляем в документ
+
+		
+
+		}
+		function deltext(divid) {
+			if ((divid == "div1")||(divid == "div3")) //Функция удаления содержимого контейнеров
+				selectdiv = document.getElementById(divid).innerHTML = ""; //Выбераем необходимый div по id и очистим
+		}
+		function start(m) { //Функция заполняющая контейнеры текстом
+			deltext("div1"); //Очищаем текст 
+			deltext("div3");
+			switch (m) {
+				case 0:
+					newtext("div1", "H2", "Стартовый экран");
+					newtext("div3", "p", contenttest0);
+				break;
+				
+				case 1:
+					newtext("div1", "H2", "Задание 1");
+					newtext("div3", "table", contenttest1);
+				break;
+				
+				case 2:
+					newtext("div1", "H2", "Задание 2");
+					newtext("div3", "table", contenttest2);
+				break;
+				
+				case 3:
+					newtext("div1", "H2", "Задание 3");
+					newtext("div3", "table", contenttest3);
+				break;
+			}
+                }
+		function up0() { //Функция проверки задачи на установление соответствий
+		        if (k == 3) newtext("div3", "H2", "Отметка 5");
+                        if (k == 2) newtext("div3", "H2", "Отметка 4");
+                        if (k == 1) newtext("div3", "H2", "Отметка 3");
+                        if (k == 0) alert( 'Выполните работу!' );	
+                }
+		function up1() { //Функция проверки задачи на установление соответствий
+			var1 = document.getElementById("select1").value;
+			var2 = document.getElementById("select2").value;
+			var3 = document.getElementById("select3").value;
+			if((var1=="3")&&(var2=="1")&&(var3=="2")) {k = k + 1; /*deltext("div3");*/ newtext("div3", "H2", "Все верно!"); }
+			else alert("Ошибка, попробуй снова!");
+		}
+		function up2() { //Функция проверки задачи на установление соответствий
+			var1 = document.getElementById("select1").value;
+			var2 = document.getElementById("select2").value;
+			var3 = document.getElementById("select3").value;
+			if((var1=="2")&&(var2=="1")&&(var3=="3")) {k =k + 1; /*deltext("div3");*/ newtext("div3", "H2", "Все верно!"); }
+			else alert("Ошибка, попробуй снова!");
+                }
+                function up3() { //Функция проверки задачи на установление соответствий
+			var1 = document.getElementById("select1").value;
+			var2 = document.getElementById("select2").value;
+			var3 = document.getElementById("select3").value;
+			if((var1=="3")&&(var2=="3")&&(var3=="2")) {k = k + 1; /*deltext("div3");*/ newtext("div3", "H2", "Все верно!"); }
+			else alert("Ошибка, попробуй снова!");
+                        
+		}
+	</script>
+ </body>
+</html>

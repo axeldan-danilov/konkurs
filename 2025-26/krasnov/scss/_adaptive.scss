@@ -1,0 +1,17 @@
+@media (max-width: 768px) {
+	.header .logo {
+		font-size: 6rem;
+	}
+	.header .nav-menu {
+		flex-direction: column;
+		gap: 20px;
+		font-size: 1.8rem;
+	}
+	.preview-card {
+		min-height: 320px;
+		padding: 30px 20px;
+	}
+	.card-thanks {
+		font-size: 5rem;
+	}
+}

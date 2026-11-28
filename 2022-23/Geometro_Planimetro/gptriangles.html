@@ -1,0 +1,49 @@
+﻿<html>
+<head>
+<meta charset="UTF-8">
+	<title>Geometro-pedro</title>
+	<link rel="stylesheet" href="gpglav.css">
+	<link type="image/x-icon" href="logo.png" rel="shortcut icon">
+</head>
+<body>
+	<h1><a href="gpglav.html">Geometro-Planimetro</a></div>
+		<nav>
+			<div class="topnav" id="myTopnav">
+				<a href="gpglav.html">Главная</a>
+				<a href="gptriangles.html">Треугольник</a>
+				<a href="gpparalls.html">Параллелограмм</a>
+				<a href="gpkrugs.html">Круг</a>
+				<a href="gppryams.html">Прямоугольник</a>
+				<a href="gptraps.html">Трапеция</a>
+				<a href="#" id="menu" class="icon">&#9776;</a>
+			</div>
+		</nav>
+	</h1>
+	<h2>Площадь треугольника</h2>
+	<h2>Выберете, что хотите найти:</h2>
+	<a href="gptriangles.html"><div class="menu" id="one"><p align="center">Площадь</p></div></a>
+	<a href="gptrianglep.html"><div class="menu"><p align="center">Периметр</p></div></a>
+	<a href="gptrianglest.html"><div class="menu"><p align="center">Сторона</p></div></a>
+	<p id="photo"><img src="треугольник.png" width="300" height="300"></p>
+	<p><form oninput="result.value=(a.value*b.value/2*(Math.sin((1*c.value)*(Math.PI)/180)))">
+		Площадь по 2-м сторонам и углу между ними: <input type="number" id='a' placeholder="Первая сторона">
+		<input type="number" id="b" placeholder="Вторая сторона">
+		<input type="number" id="c" placeholder="Угол между ними"> Ответ:
+		<output type="number" name="result">0</output>
+	</form>
+</p>
+<p><form oninput="result.value=(Math.sqrt(((1*a.value+1*b.value+1*c.value)/2)*(((1*a.value+1*b.value+1*c.value)/2)-1*a.value)*(((1*a.value+1*b.value+1*c.value)/2)-1*b.value)*(((1*a.value+1*b.value+1*c.value)/2)-1*c.value)))">
+		Площадь по 3-м сторонам: <input type="number" id='a' placeholder="Первая сторона">
+		<input type="number" id="b" placeholder="Вторая сторона">
+		<input type="number" id="c" placeholder="Третья сторона"> Ответ:
+		<output type="number" name="result">0</output>
+	</form>
+</p>
+<p><form oninput="result.value=((1*a.value/2)*b.value)">
+		Площадь через сторону и высоту, проведённую к ней: <input type="number" id='a' placeholder="Сторона">
+		<input type="number" id="b" placeholder="Высота"> Ответ:
+		<output type="number" name="result">0</output>
+	</form>
+</p>
+	<script src="adap.js"></script>
+</html>

@@ -1,0 +1,55 @@
+body{
+    background-image: url( https://krot.info/uploads/posts/2020-03/1583937436_34-p-foni-na-temu-fiziki-78.jpg)
+
+}
+#d1{
+    background-color: rgb(248, 79, 211);
+    width: 50%;
+    text-align: center;
+    left: 25%;
+    position: relative;
+    padding: 5px;
+    font-size: 35pt;
+    margin: 1%;
+}
+#d2{
+    background-color: rgb(194, 223, 254);
+    width: 40%;
+    text-align: center;
+    left: 30%;
+    position: relative;
+    padding: 5px;
+    font-size: 25pt;
+    margin: 1%;
+}
+.b1{
+    background-color:rgb(252, 231, 173);
+    width: 96%;
+    text-align: center;
+    left: 1%;
+    position: relative;
+    padding: 5px;
+    font-size: 25pt;
+    margin: 1%;
+    cursor: pointer;
+}
+#s1{
+    background-color:rgb(219, 232, 241);
+    width: 40%;
+    text-align: center;
+    left: 30%;
+    position: relative;
+    padding: 5px;
+    font-size: 25pt;
+    margin: 1%;
+}
+#d3{
+    background-color: rgb(236, 243, 248);
+    width: 20%;
+    text-align: center;
+    left: 20%;
+    position: relative;
+    padding: 1px;
+    font-size: 25pt;
+    margin: 20%;
+}

@@ -1,0 +1,79 @@
+body{
+    background: url(image/ш.jpg) no-repeat center center fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0%;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background: url(image/sch.jpg) no-repeat center/cover;
+    width: 15%;
+    aspect-ratio: 1.5;
+    font-size: 20pt;
+    border-radius: 0%;
+    border: none;
+    color: rgb(0, 0, 0);
+    border-radius: 50%;
+}
+#right_sch{
+    right: 0px;
+}
+#false_sch{ 
+    left: 0px;
+}
+.mj{
+    background: url(image/=.png) no-repeat center/cover;
+    color: aliceblue;
+}
+.mj2{
+    background: url(image/1.png) no-repeat center/cover;
+}
+.mj1{
+    animation-name: mj1;
+    animation-duration: 1s;
+}
+@keyframes mj1 {
+    100%{
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+#rez{
+    position: relative;
+    background: url(image/f1.jpg) no-repeat center/cover;
+    width: 100%;
+    height: 100vh;
+    color: rgb(2, 145, 240);
+    font-size: 30pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

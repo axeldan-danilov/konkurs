@@ -1,0 +1,63 @@
+body{
+    background: url(image/фон.jpg) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    text-align: center;
+    margin: 10% auto;
+    left: 30%;
+    color: rgb(43, 5, 76);
+    
+    font-size: 30pt;
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background-image: url(image/счет.png);
+    background-size: 100%;
+    width: 80px;
+    font-size: 50pt;
+}
+.weapon{
+    background: url(image/гном.png) no-repeat center/cover;
+}
+.opponent{
+    background: url(image/снеговик.png) no-repeat center/cover;
+    color: rgb(2, 17, 84); /*  цвет текста */
+    font-family: Arial, sans-serif; /* Шрифт Arial */
+    font-size: 27px; /* Размер шрифта */
+    font-weight: bold; /* Жирный текст */
+    text-shadow: 
+        -1px -1px 0 rgb(0, 171, 239),  
+        1px -1px 0 rgb(0, 171, 239),
+        -1px 1px 0 rgb(0, 171, 239),
+        1px 1px 0 rgb(0, 171, 239); /*  контур вокруг текста */
+    
+}
+.ally{
+    background: url(image/снег.png) no-repeat center/cover;
+}
+.bang{
+    background: url(image/бум.png) no-repeat center/cover;
+}

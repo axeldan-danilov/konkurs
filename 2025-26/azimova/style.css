@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+/* ===== ОСНОВА ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+h1 {
+    margin-top: 20px;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #4aa3ff;
+}
+
+/* ===== ПАНЕЛЬ ===== */
+.panel {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 15px rgba(74, 163, 255, 0.4);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.panel span {
+    font-size: 16px;
+}
+
+/* Индикатор уровня */
+.level {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(74, 163, 255, 0.2);
+    border: 1px solid #4aa3ff;
+    font-weight: bold;
+}
+
+/* ===== ПОЛЕ ВВОДА ===== */
+input {
+    width: 90px;
+    padding: 6px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
+    outline: none;
+}
+
+/* ===== КНОПКА ===== */
+button {
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #4aa3ff, #0077ff);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #4aa3ff;
+}
+
+/* ===== CANVAS ===== */
+canvas {
+    margin-top: 25px;
+    background: radial-gradient(circle at top, #111, #000);
+    border-radius: 12px;
+    border: 2px solid #4aa3ff;
+    box-shadow: 0 0 25px rgba(74, 163, 255, 0.6);
+    transition: box-shadow 0.15s;
+}
+
+/* Мигание при попадании */
+canvas.hit {
+    box-shadow: 0 0 40px 10px #00ff88;
+}
+
+/* ===== GAME OVER ===== */
+.game-over {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.game-over.active {
+    display: flex;
+}
+
+.game-over-content {
+    background: #111;
+    padding: 30px 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+}
+
+.game-over-content h2 {
+    margin: 0 0 15px;
+    color: #ff4a4a;
+}
+
+.game-over-content p {
+    margin-bottom: 20px;
+}
+
+/* ===== АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ ===== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    canvas {
+        width: 95vw;
+        height: auto;
+    }
+
+    .panel {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    input {
+        width: 70px;
+    }
+}
+
+/* ===== СТАРТОВЫЙ ЭКРАН ===== */
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.start-content {
+    text-align: center;
+    color: white;
+    max-width: 300px;
+}
+
+.start-content h2 {
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.start-content p {
+    margin-bottom: 20px;
+    line-height: 1.4;
+}

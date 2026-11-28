@@ -1,0 +1,98 @@
+
+}
+body {
+	margin: 0px;
+	padding: 0px;
+	color: black;
+	background: white;
+}
+a: link {
+	color: #cc3300; /*Стиль неотработанной ссылки*/
+}	
+a: active {
+	color: red;          /* Стиль активной ссылки */
+}
+a: visited {
+	color: purple; /*Стиль отработанной ссылки*/
+}
+h1, h2 {
+	color: #4169E1; /* Стиль для заголовков*/
+	margin: 0px;
+	padding: 0px;
+}
+h1 {
+	font-size: 1.6em;
+}
+h2 {
+	font-size: 1.2em;
+}
+p {
+	margin-top: 0;
+	margin-bottom: 0.9em; /* Отступ */
+}
+.container {
+	width: 670px; /* Общая ширина контейнера */
+    margin: 10px auto; /* Выравнивание по центру */
+}
+.title {
+	padding-bottom: 2px; /* Заголовок и логотип */
+}
+.train {
+	position: relative;
+	cursor: pointer;
+	width: 165px;
+	height: 130px;
+	left: 0;
+	transition: left 5s cubic-bezier(0, 0, 1, 1);
+}
+.menu {
+	clear: left;
+	height: 1.1em; /* Высота меню */
+	font-family: sans-serif; /* Шрифт для меню */
+	font-size: 10pt; /* Размер меню */
+    background: #F5DEB3; /* Цвет заливки */
+    padding: 4px;
+    border-bottom: black solid 1px; /* Нижняя граница меню */
+    border-right: black solid 1px; /*  Правая граница меню */
+}
+.menu ul {
+	list-style: none; /*Убрать маркеры*/
+	margin: 0; /* Убрать отступы*/
+	padding: 0;
+	white-space: nowrap; /* Запретить перенос строки*/
+}
+.menu ul li {
+	display: inline; /* Последовательный элемент*/
+	padding-right: 10px; /* Отступ справа */
+}
+.left {
+	float: left; /* Плавающий блок */
+	padding: 10px;
+	padding-left: 0;
+	width: 220px;
+	voice-family: "\"}\"";
+	voice-family: inherit;
+	width: 210px; /* Общая ширина: 220 = 210 + 10(по стандарту)*/
+}
+.left BLOCKQUOTE { /*Цитата*/
+	margin: 0px; /* Внутренний отступ*/
+	padding: 0px;
+	font-size: 0.8em /*Размер шрифта - пониженный*/
+	text-align: right; /*Выравнивание по правому краю*/
+}
+.content { /*Основная колонка*/
+	float: left; /* Плавающий блок */
+	padding: 10px;
+	padding-right: 0;
+	width: 440px; /* Общая ширина: 450 = 440 + 10(по стандарту)*/
+}
+.bottom {  /* Подвал сайта*/
+	font-size: 0.7em;
+	font-family: sans-serif;
+	white-space: nowrap;
+	padding-top: 5px;
+}
+.links {
+	font-size: 0.7em;
+}
+

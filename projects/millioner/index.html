@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Кто хочет стать миллионером?</title>
+    <meta charset="utf-8" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <script src="js/scripts.js"></script>
+</head>
+<body onload="ready()">
+    <a href="javascript:void(0);" id="exit" title="Завершить игру"><img src="img/exit.png" width="50" height="50" /></a>
+    <table class="main-table">
+        <tr>
+            <td class="logo">
+                <img src="img/logo.png" />
+            </td>
+            <td rowspan="2" valign="top" width="25%">
+                <ul class="help">
+                    <li id="help50" class="help-50"></li>
+                    <li id="helpAudience" class="help-audience"></li>
+                    <li id="helpPhone" class="help-phone"></li>
+                </ul>
+                <ol reversed class="progress">
+                    <li><span class="level">3 000 000</span></li>
+                    <li>800 000</li>
+                    <li><span class="level">100 000</span></li>
+                    <li>25 000</li>
+                    <li><span class="level">5 000</span></li>
+                    <li>500</li>
+                </ol>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table class="question-table">
+                    <thead>
+                        <tr>
+                            <td colspan="2" id="question"></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="answer"><div><b>A: </b><span></span></div></td>
+                            <td class="answer"><div><b>B: </b><span></span></div></td>
+                        </tr>
+                        <tr>
+                            <td class="answer"><div><b>C: </b><span></span></div></td>
+                            <td class="answer"><div><b>D: </b><span></span></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+    
+    <script src="questions/0.js"></script>
+    <script src="questions/1.js"></script>
+    <script src="questions/2.js"></script>
+    <script src="questions/3.js"></script>
+    <script src="questions/4.js"></script>
+</body>
+</html>

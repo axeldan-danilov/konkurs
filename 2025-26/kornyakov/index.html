@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Своя игра: Математика 8 класс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран настройки команд -->
+    <div id="setup-screen">
+        <div class="setup-container">
+            <h1>Настройка команд</h1>
+            <div class="setup-form">
+                <label for="team-count">Количество команд (2-5):</label>
+                <select id="team-count">
+                    <option value="2" selected>2 команды</option>
+                    <option value="3">3 команды</option>
+                    <option value="4">4 команды</option>
+                    <option value="5">5 команд</option>
+                </select>
+                
+                <div id="team-names-container">
+                    <div class="team-input">
+                        <label>Название команды 1:</label>
+                        <input type="text" class="team-name" value="Команда 1">
+                    </div>
+                    <div class="team-input">
+                        <label>Название команды 2:</label>
+                        <input type="text" class="team-name" value="Команда 2">
+                    </div>
+                </div>
+                
+                <button id="start-game">Начать игру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной игровой экран -->
+    <div id="game-screen" style="display: none;">
+        <h1>Своя игра: Математика 8 класс</h1>
+        
+        <div class="game-container">
+            <!-- Таблица рейтинга -->
+            <div id="ranking-container">
+                <h2>Текущий рейтинг</h2>
+                <table id="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Место</th>
+                            <th>Команда</th>
+                            <th>Очки</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Данные будут добавлены динамически -->
+                    </tbody>
+                </table>
+                <div id="current-team">Текущая команда: <span id="current-team-name"></span></div>
+            </div>
+            
+            <!-- Игровое поле -->
+            <div class="game-board-container">
+                <table id="game-board">
+                    <thead>
+                        <tr>
+                            <th>Алгебра</th>
+                            <th>Геометрия</th>
+                            <th>Уравнения</th>
+                            <th>Вероятность</th>
+                            <th>Логика</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ячейки будут созданы динамически -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Модальное окно с вопросом -->
+        <div id="question-modal">
+            <div class="modal-content">
+                <h2 id="modal-category"></h2>
+                <p id="modal-question"></p>
+                <div id="answering-team">Отвечает: <span id="answering-team-name"></span></div>
+                <input type="text" id="answer-input" placeholder="Ваш ответ">
+                <button id="submit-answer">Ответить</button>
+                <p id="feedback"></p>
+            </div>
+        </div>
+        
+        <!-- Модальное окно завершения игры -->
+        <div id="game-end-modal">
+            <div class="modal-content">
+                <h2>Игра окончена!</h2>
+                <p id="winner-message"></p>
+                <button id="restart-game">Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="voprosiki.js"></script>
+    <script src="teams.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

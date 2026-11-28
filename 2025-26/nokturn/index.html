@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="style.css" />
+<title>Ноктюрн</title>
+<link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&display=swap" rel="stylesheet" />
+<style>
+body {
+margin: 0;
+font-family: 'Viaoda Libre', sans-serif;
+color: white;
+background-color: #000;
+cursor: url('crs12.png'), auto;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+
+.header {
+background-color: #000;
+display: flex;
+align-items: center;
+padding: 10px 40px;
+position: relative;
+}
+
+.star-left {
+position: absolute;
+top: 50%;
+left: 10px;
+transform: translateY(-50%);
+width: 200px;
+height: auto;
+}
+
+.logo-buttons-container {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+width: 100%;
+max-width: 800px;
+margin-left: 0;
+}
+
+/* Логотип */
+.logo {
+width: 450px;
+height: auto;
+display: block;
+}
+
+/* Блок с кнопками */
+.buttons-group {
+display: flex;
+margin-left: 20px; /* отступ от логотипа */
+gap: 45px;
+}
+
+.header-button {
+background-color: transparent;
+border: 2px solid white;
+color: white;
+padding: 50px 100px;
+cursor: pointer;
+font-family: 'Viaoda Libre', sans-serif;
+font-size: 2em;
+transition: background-color 0.3s, color 0.3s;
+white-space: nowrap;
+flex: 1;
+min-width: 100px;
+text-align: center;
+}
+.header-button:hover {
+background-color: white;
+color: #000;
+}
+
+.bg-background {
+background-image: url('bg.jpg');
+background-size: cover;
+background-position: center;
+height: 300px;
+}
+
+.intro-section {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+max-width: 800px;
+margin: 20px auto;
+padding: 20px;
+flex-grow: 1;
+}
+
+.offers-section {
+background-color: #111;
+padding: 50px 20px;
+text-align: center;
+}
+
+.offers-section h2 {
+font-size: 2em;
+margin-bottom: 30px;
+}
+
+.blocks-container {
+display: flex;
+justify-content: center;
+gap: 30px;
+flex-wrap: wrap;
+}
+
+.offer-block {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 200px;
+}
+
+.offer-block img {
+width: 100%;
+height: auto;
+max-width: 200px;
+border-radius: 10px;
+object-fit: cover;
+}
+
+.offer-caption {
+margin-top: 10px;
+font-size: 2em;
+}
+
+/* Футер */
+footer {
+background-color: #000;
+padding: 20px 40px;
+display: flex;
+justify-content: center;
+gap: 20px;
+border-top: 1px solid #222;
+}
+
+footer button {
+background-color: transparent;
+border: 2px solid white;
+color: white;
+padding: 10px 20px;
+cursor: pointer;
+font-family: 'Viaoda Libre', sans-serif;
+font-size: 2em;
+transition: background-color 0.3s, color 0.3s;
+white-space: nowrap;
+}
+footer button:hover {
+background-color: white;
+color: #000;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+
+<img src="stars.gif" alt="Звезда" class="star-left" />
+
+<div class="logo-buttons-container">
+<img src="logo1.png" alt="Логотип" class="logo" />
+<div class="buttons-group">
+<a href="nspisok.html" class="header-button">О нас</a>
+<a href="mspisok.html" class="header-button">Меню</a>
+<button class="header-button">Филиалы</button>
+<a href="vspisok.html" class="header-button">Вакансии</a>
+</div>
+</div>
+
+</div>
+
+
+
+<div class="bg-background">
+<div class="intro-text">
+<h1>Готическая кофейня "Ноктюрн"</h1>
+<p>Добро пожаловать в таинственный и уютный мир готической кофейни "Ноктюрн". Здесь каждый гость окунается в атмосферу мистики, наслаждаясь лучшими сортами кофе и атмосферой ночи. Идеальное место для тех, кто ценит индивидуальность и темные оттенки. Мы создаем особое пространство, где каждый глоток кофе превращается в ритуал. Наша кофейня — это место, где встречаются традиции и современность, где каждый посетитель становится частью нашей истории.</p>
+</div>
+</div>
+
+<div class="offers-section" id="propose">
+
+<div class="title-with-image">
+<h2>МЫ ПРЕДЛАГАЕМ:</h2>
+<img src="s.png" alt="Изображение под заголовком" />
+</div>
+
+<div class="blocks-container">
+<div class="offer-block">
+<img src="cof.jpg" alt="Кофе" />
+<div class="offer-caption">КОФЕ</div>
+</div>
+<div class="offer-block">
+<img src="bur.jpg" alt="Закуски" />
+<div class="offer-caption">ЗАКУСКИ</div>
+</div>
+<div class="offer-block">
+<img src="mc.jpg" alt="Десерты" />
+<div class="offer-caption">ДЕСЕРТЫ</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<button>О нас</button>
+<button>Контакты</button>
+<footer class="footer">
+<p class="footer-text">
+Арт-директор: Григорьева Виктория<br>
+Креативный менеджер: Логинова Анастасия
+</p>
+</footer>
+</body>
+</html>

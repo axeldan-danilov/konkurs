@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="js/class0.js"></script>
+    <script src="js/class_opponent.js"></script>
+    <script src="js/class_princess.js"></script>
+    <script src="js/class_opponent_speed.js"></script>
+    <script src="js/class_ally.js"></script>
+    <script src="js/default_function.js"></script>
+    <title>Логическая осада: Истина vs Ложь</title>
+</head>
+<body>
+    <div id="leftBubbles" class="bubbles-side"></div>
+    <div id="rightBubbles" class="bubbles-side"></div>
+    <div id="zadanie"></div>
+    <div id="scene1"></div>
+    <div id="schet">0</div>
+
+   <!-- начальный экран -->
+    <div id="startScreen" class="screen">
+        <img src="image/Crab2.gif" alt="Краб" class="start-image">
+        <h1>Логическая осада</h1>
+        <h2>Спасите краба от ложных высказываний!</h2>
+        <div class="rules">
+            <p><strong>Правила:</strong></p>
+            <p>∧ (И) = 1∧1=1, иначе 0</p>
+            <p>∨ (ИЛИ) = 0∨0=0, иначе 1</p>
+            <p>Чтобы спасти краба, лопните 10 ложных высказываний.</p>
+            <p>Не попадайте в истинные — допустимо лишь 1 попадание!</p>
+            <p style="color: #9c57d5;">Бонус: 2 попадания в ложь подряд дают x2 очки!</p>
+        </div>
+        <button id="startButton">Начать игру</button>
+    </div>
+
+    <!-- экран окончания игры -->
+    <div id="endScreen" class="screen hidden">
+        <h1>Игра окончена!</h1>
+        <p id="resultText"></p>
+        <button id="restartButton">Играть снова</button>
+    </div>
+
+    <script src="js/prog.js"></script>
+</body>
+</html>

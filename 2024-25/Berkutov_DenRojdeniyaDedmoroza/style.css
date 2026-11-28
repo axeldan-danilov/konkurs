@@ -1,0 +1,151 @@
+body{
+    background: url(image/fon.jpg) no-repeat center/cover fixed;
+    user-select: none;
+    text-shadow: -1px -1px white, 1px 1px gray, 2px 2px #7a7a7a, 3px 3px #757575, 4px 4px #707070, 5px 5px #6b6b6b, 6px 6px #666666, 7px 7px #616161, 8px 8px #5c5c5c, 9px 9px #575757, 10px 10px #525252, 11px 11px #4d4d4d, 18px 18px 30px rgba(0, 0, 0, .4), 18px 18px 10px rgba(0, 0, 0, .4);
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    border: 5px solid;
+    border-color:greenyellow;
+    background: radial-gradient(white,lightblue);
+    border-radius: 50%;
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background: url(image/мешок.png) no-repeat center/cover;
+    width: 5%;
+    aspect-ratio: 1;
+    font-size: 30pt;
+}
+.weapon{
+    background: url(image/dedmoroz.jpg) no-repeat center/cover;
+}
+.op1{
+    background: url(image/p1.jpg) no-repeat center/cover;
+}
+
+.op2{
+    background: url(image/p2.jpg) no-repeat center/cover;
+}
+
+.op3{
+    background: url(image/p3.jpg) no-repeat center/cover;
+}
+
+.op4{
+    background: url(image/p4.jpg) no-repeat center/cover;
+}
+
+.op5{
+    background: url(image/p5.jpg) no-repeat center/cover;
+}
+
+.op6{
+    background: url(image/p6.jpg) no-repeat center/cover;
+}
+
+.op7{
+    background: url(image/p7.jpg) no-repeat center/cover;
+}
+.ally{
+    background: url(image/a.jpg) no-repeat center/cover;
+}
+.bang{
+    background: url(image/b.jpg) no-repeat center/cover;
+}
+.pod1{
+    position: absolute;
+    width: 7%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid burlywood;
+    left: 50vw;
+    animation-name: pod1;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;    
+}
+@keyframes pod1{
+    0%{
+        top: -60px;
+    }
+    95%{
+        top: 60vh;
+        opacity: 1;
+    }   
+    100%{
+        opacity: 0;
+    }
+}
+.pod01{
+    left: 20vw;
+    animation-duration: 0.5s;
+}
+.pod02{
+    left: 30vw;
+    animation-duration: 1s;
+}
+.pod03{
+    left: 40vw;
+    animation-duration: 1.5s;
+}
+.pod04{
+    left: 50vw;
+    animation-duration: 2s;
+}
+.pod05{
+    left: 60vw;
+    animation-duration: 2.5s;
+}
+.pod06{
+    left: 70vw;
+    animation-duration: 3s;
+}
+.dedmor{
+    position: absolute;
+    width: 20%;
+    aspect-ratio: 1;
+    left: 0%;
+    top: 45vh;
+    background: url(image/dedmoroz.jpg) no-repeat center/cover;
+    border-radius: 50%;
+    animation-name: dedmor;
+    animation-duration: 4s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+@keyframes dedmor {
+    0%{
+        left: 0%;
+    }
+    100%{
+        left: 80%;
+    }
+}
+.txt1{
+    z-index: 1;
+}

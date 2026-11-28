@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Решение примеров</title>
+  
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+  
+</head>
+<body></body>
+    <canvas id="canvas" width="800" height="600"></canvas>
+    <div id="oblaka">
+      <img class="oblako" src="oblako.png" id="oblako7">
+      <img class="oblako" src="oblako.png" id="oblako6">
+      <img class="oblako" src="oblako.png" id="oblako5">
+      <img class="oblako" src="oblako.png" id="oblako4">
+      <img class="oblako" src="oblako.png" id="oblako3">
+      <img class="oblako" src="oblako.png" id="oblako2">
+      <img class="oblako" src="oblako.png" id="oblako1">
+    </div>
+    <button id="bd1" class="d1" onclick="CZP()"> + </button>
+    <button id="bd2" class="d1" onclick="CZM()"> − </button>
+    <button id="bd3" class="d1" onclick="CZU()"> × </button>
+    <button id="bd4" class="d1" onclick="CZN()"> | </button>
+    <div class="container">
+      <div class="Num" id="Num0">100</div>
+      <button class="ZN" id="ZN1" onclick="CNZ1()">*</button>
+      <div class="Num" id="Num1">101</div>
+      <button class="ZN" id="ZN2" onclick="CNZ2()">*</button>
+      <div class="Num" id="Num2">102</div>
+      <button class="ZN" id="ZN3" onclick="CNZ3()">*</button>
+      <div class="Num" id="Num3">103</div>
+      <button class="ZN" id="ZN4" onclick="CNZ4()">*</button>
+      <div class="Num" id="Num4">104</div>
+      <button class="ZN" id="ZN5" onclick="CNZ5()">*</button>
+      <div class="Num" id="Num5">105</div>
+      <button class="ZN" id="ZN6" onclick="CNZ6()">*</button>
+      <div class="Num" id="Num6">106</div>
+      
+      <div class="Num">=</div>
+      <div class="Num" id="NumR">R</div>
+    </div>
+    <div class="container2">
+      <div class="ZXx">Выбрано:</div>
+      <div class="ZXx" id="ZX">*</div>
+    </div>
+    <div class="container3" id="Cont3">
+      <div class="Lvl">Уровень:</div>
+      <div class="Lvl" id="Lv">1</div>
+    </div>
+    <div class="container4" id="ScorC">
+      <div class="Score" >Счет:</div>
+      <div class="Score" id="Scor">0</div>
+    </div>
+    <button class="Prov" id="Pr" onclick="CGprov()">Проверить</button>
+
+    <button class="Prov" id="GO" onclick="GOver()">Закончить игру</button>
+    
+    <button class="NMlvl" id="NlvlOP" onclick="OPM()">Меню</button>
+    <button class="NMlvl" id="NlvlCL" onclick="CLM()">Закрыть меню</button>
+    <div id="Clvl1">
+      <button class="Nlvl" id="Nlvl1" onclick="CNlvl1()">1</button>
+      <button class="Nlvl" id="Nlvl2" onclick="CNlvl2()">2</button>
+      <button class="Nlvl" id="Nlvl3" onclick="CNlvl3()">3</button>
+      <button class="Nlvl" id="Nlvl4" onclick="CNlvl4()">4</button>
+      <button class="Nlvl" id="Nlvl5" onclick="CNlvl5()">5</button>
+      <button class="Nlvl" id="Nlvl6" onclick="CNlvl6()">6</button>
+      <button class="Nlvl" id="Nlvl7" onclick="CNlvl7()">7</button>
+      <button class="Nlvl" id="Nlvl8" onclick="CNlvl8()">8</button>
+      <button class="Nlvl" id="Nlvl9" onclick="CNlvl9()">9</button>
+      <button class="Nlvl" id="Nlvl10" onclick="CNlvl10()">10</button>
+    </div>
+    <div id="Clvl2">
+      <button class="NPlvl" id="NlvlL" onclick="LeftM()">←</button>
+      <button class="NPlvl" id="NlvlR" onclick="RightM()">→</button>
+      <button class="NPlvl" id="GlvlOP" onclick="GPM()">пройти все уровни</button>
+    </div>
+    <button class="NPlvl" id="selMode" onclick="SelcMode()">сменить режим</button>
+
+
+    <button id="OBUCT" onclick="OBCT()">обучение</button>
+    <div id="OBUCC"></div>
+    <div class="OBUC0" id="OBc0">
+      <div class="OBUCt">В этой игре нужно ставить знаки на места пропусков между числами, чтобы пример стал верным.</div>
+      <button class="butD" id="O0BUC" onclick="dal0()">Далее</button>
+    </div>
+    <div class="OBUC" id="OBc">
+      <div class="OBUC1">Желаете пройти обучение?</div>
+      <button class="OBUC2" id="OBUC21" onclick="OBT()">Да</button>
+      <button class="OBUC2" id="OBUC22" onclick="OBF()">Нет</button>
+    </div>
+    <div class="O2BUC" id="O2Bc">
+      <div class="O2BUC1" id="polos"></div>
+      <div class="O2BUC2" id="polos"></div>
+      <div class="O2BUC3" id="polos"></div>
+      <img src="круг.png" id="krug">
+      <div class="O2BUCt">Нажимая на эти кнопки, вы меняете выбранный знак.</div>
+      <button class="butD" id="O2BUC" onclick="dal()">Далее</button>
+    </div>
+    <div class="O3BUC" id="O3Bc">
+      <img src="s4.png" id="s3">
+      <div class="O3BUCt">Выберете знак плюс "+", чтобы продолжить.</div>
+      <button class="d1" id="O3BUC" onclick="dal2()">+</button>
+    </div>
+    <div class="O4BUC" id="O4Bc">
+      <img src="s4.png" id="s4">
+      <div class="O4BUCt">После того, как вы выбрали какой знак собираетесь поставить на место звездочки "*", нажмите на эту звездочку и на её место поставится выбранный знак. Нужно поставить знак на место каждой звездочки.</div>
+      <button class="butD" id="O4BUC" onclick="dal3()">Далее</button>
+    </div>
+    <div class="O5BUC" id="O5Bc">
+      <img src="круг.png" id="krug5">
+      <div class="O5BUCt">Поставьте знак "+" на место этой звездочки, нажав на неё, чтобы продолжить.</div>
+      <button class="ZN" id="O5BUC" onclick="dal4()">*</button>
+    </div>
+    <div class="O6BUC" id="O6Bc">
+      <div class="O6BUCt">Теперь, выберете знак минус "−" и поставьте его на место другой звездочки, чтобы пример стал верным, для того чтобы продолжить</div>
+      <button class="d1" id="O6BUC1" onclick="dal51()">−</button>
+      <button class="ZN" id="O6BUC2" onclick="dal52()"></button>
+    </div>
+    <div class="O7BUC" id="O7Bc">
+      <div class="O7BUCt">После того как вы решили пример, нажмите кнопку "Проверить", чтобы проверить пример.</div>
+      <button class="Prov" id="O7BUC" onclick="dal6()">Проверить</button>
+    </div>
+    <div id="Plane">
+      <img class="plane" src="plane.png" id="plan">
+      <div id="plan2"></div>
+    </div>
+    <div id="mode">Выберете режим:
+      <button id="But1mode" class="Butmode" onclick="modeC()">компания</button>
+      <button id="But2mode" class="Butmode" onclick="modeI()">бесконечный</button>
+    </div>
+
+    <div class="miss" id="Fmis">
+      <div id="Fmis1">Вы проиграли, ваш счёт:</div>
+      <div id="Fmis3">111111</div>
+      <button class="miss2" id="Fmis4" onclick="modeI()">Заново</button>
+      <button class="miss2" id="Fmis5" onclick="modeC()">Компания</button>
+    </div>
+
+    <div class="Iobuc" id="Iobuch">
+      <div>В этом режиме нужно решать примеры на время. Справа будет красный индикатор, он показывает сколько осталось времени, до того как игра завершится.</div>
+      <button id="Iobuch2" onclick="modeI2()">старт</button>
+      <button class="miss2" id="Fmis6" onclick="modeC()">Компания</button>
+    </div>
+
+    <div class="Iobuc" id="Iobuc2h">
+      <div >Старт через:</div>
+      <div id="Iobuc2h1">3</div>
+    </div>
+
+    <div class="container5" id="NScorR">
+      <div class="ScoreR" >Рекорд:</div>
+      <div class="ScoreR" id="ScorR">0</div>
+    </div>
+
+    <div class="Uved" id="U2ved">
+      <div id="U2ved1">Отлично, вы прошли игру, теперь можете поиграть в бесконечный режим, его можно сменить в меню :)</div>
+      <button class="miss2" id="U2ved2" onclick="Uvedom2()">Ок</button>
+    </div>
+
+    <div class="Uved" id="Uved">
+      <div id="Uved1">Правильно</div>
+      <button class="miss2" id="Uved2" onclick="Uvedom()">Ок</button>
+    </div>
+
+    <div class="Uved" id="U1ved">
+      <div id="U1ved1">Правильно</div>
+    </div>
+
+    <div class="Uved" id="U3ved">
+      <div id="U3ved3">Вы точно хотите закончить игру?</div>
+      <button class="miss2" id="U3ved1" onclick="U3vedomY()">Да</button>
+      <button class="miss2" id="U3ved2" onclick="U3vedomN()">Нет</button>
+    </div>
+   
+    
+    <div id="zagruzka">Загрузка...</div>
+    <link rel="stylesheet" href="style.css" />
+    <script type="text/javascript" src="script.js"></script>
+</body>
+</html>

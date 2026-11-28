@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Language" content="ru">
+    <meta name="description" content="Международный день спасибо - праздник благодарности, вежливости и добрых слов. Узнайте историю праздника, как его отмечают и почему так важно говорить «спасибо»">
+    <meta name="keywords" content="международный день спасибо, благодарность, 11 января, спасибо, вежливость, добрые слова, история праздника, традиции">
+    <meta name="author" content="День Спасибо">
+    <meta name="robots" content="index, follow">
+    <meta name="copyright" content="День Спасибо - праздник благодарности">
+    
+    <title>Международный день спасибо | 11 января - праздник благодарности и вежливости</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-light: #FFF9F0;
+            --primary-beige: #F8F0E3;
+            --blue: #4285F4;
+            --blue-light: #64B5F6;
+            --blue-dark: #3367D6;
+            --green: #34A853;
+            --green-light: #81C784;
+            --purple: #9C27B0;
+            --purple-light: #BA68C8;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-strong: rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .highlight {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-beige) 0%, #fff 100%);
+            padding: 25px 0;
+            box-shadow: 0 5px 15px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            color: var(--blue);
+            font-size: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--purple);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--blue);
+        }
+
+        .tagline {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--blue);
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--blue);
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .main-nav a:hover {
+            color: var(--blue);
+            background-color: rgba(66, 133, 244, 0.1);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--blue);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover::after {
+            width: 70%;
+        }
+
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(255, 249, 240, 0.9), rgba(255, 249, 240, 0.8)), url('https://img.freepik.com/free-photo/group-human-hands-holding-together_53876-138154.jpg?semt=ais_hybrid&w=740');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(100, 181, 246, 0.2) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--blue);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--blue);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .values {
+            padding: 100px 0;
+            background-color: var(--primary-beige);
+            position: relative;
+        }
+
+        .values::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--primary-light), transparent);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-strong);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .history {
+            padding: 60px 0;
+            background-color: white;
+            border-top: 1px solid var(--primary-beige);
+            border-bottom: 1px solid var(--primary-beige);
+        }
+
+        .history h2 {
+            color: var(--text-dark);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--blue-light);
+            font-size: 1.8rem;
+        }
+
+        .history h2:first-child {
+            margin-top: 0;
+        }
+
+        .history p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: var(--text-light);
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .history h2::before {
+            content: "📜 ";
+            margin-right: 10px;
+        }
+
+        .history h2:target {
+            background-color: rgba(100, 181, 246, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            animation: highlight 2s ease;
+        }
+
+        @keyframes highlight {
+            0% { background-color: rgba(100, 181, 246, 0); }
+            50% { background-color: rgba(100, 181, 246, 0.3); }
+            100% { background-color: rgba(100, 181, 246, 0.2); }
+        }
+
+        .traditions {
+            padding: 80px 0;
+            background-color: var(--primary-beige);
+        }
+
+        .traditions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tradition-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tradition-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--blue), var(--green));
+        }
+
+        .tradition-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-left: 4px solid var(--blue);
+            padding-left: 15px;
+        }
+
+        .tradition-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .thanks-examples {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .example-card {
+            background-color: var(--primary-beige);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow-strong);
+        }
+
+        .example-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+            z-index: 1;
+        }
+
+        .example-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+
+        .example-card:hover .example-img {
+            transform: scale(1.05);
+        }
+
+        .example-content {
+            padding: 25px;
+        }
+
+        .example-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .example-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .language {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .about {
+            padding: 100px 0;
+            background-color: var(--primary-beige);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            max-width: 100px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px var(--shadow-strong);
+        }
+
+        .image-frame::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .about-img {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+
+        .about-image:hover .about-img {
+            transform: scale(1.05);
+        }
+
+        .actions {
+            padding: 100px 0;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .action-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow-strong);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            color: var(--green);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .action-card:hover .action-icon {
+            transform: scale(1.1);
+        }
+
+        .action-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .action-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .action-card i {
+            color: var(--blue);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--primary-beige);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-logo span {
+            color: var(--blue);
+        }
+
+        .footer-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: rgba(255, 249, 240, 0.8);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background-color: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-newsletter h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-beige);
+        }
+
+        .footer-newsletter p {
+            margin-bottom: 20px;
+            color: rgba(255, 249, 240, 0.8);
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--blue);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-btn {
+            background-color: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1,
+        .hero p,
+        .cta-button,
+        .section-title,
+        .value-card,
+        .example-card,
+        .action-card,
+        .tradition-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .image-frame {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 0;
+                right: 0;
+            }
+            
+            .main-nav {
+                display: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .mobile-menu-toggle:checked ~ .main-nav {
+                display: block;
+                animation: slideDown 0.3s ease-out;
+            }
+            
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart logo-icon"></i>
+                    <div class="logo-text">День <span>Спасибо</span></div>
+                </div>
+                <label for="mobile-menu-toggle" class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </label>
+                <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle">
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#values">Ценность благодарности</a></li>
+                        <li><a href="#history">История праздника</a></li>
+                        <li><a href="#traditions">Традиции</a></li>
+                        <li><a href="#actions">Как отпраздновать</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="tagline">Спасибо, что вы есть!</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Международный день <span class="highlight">«Спасибо»</span></h1>
+                <p>11 января весь мир отмечает праздник вежливости и благодарности. Это день, когда мы осознанно говорим <span class="highlight">«спасибо»</span> окружающим, ценим доброту и внимание, и напоминаем себе о важности <span class="highlight">вежливых слов</span> в нашей повседневной жизни.</p>
+                <a href="#actions" class="cta-button">Как отпраздновать?</a>
+            </div>
+        </section>
+
+        <section class="values" id="values">
+            <div class="container">
+                <h2 class="section-title">Ценность благодарности</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-hand-holding-heart value-icon"></i>
+                        <h3>Доброта</h3>
+                        <p>Слово «спасибо» — одно из самых добрых и тёплых слов в любом языке. Оно создаёт атмосферу взаимного уважения и заботы.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-users value-icon"></i>
+                        <h3>Взаимопонимание</h3>
+                        <p>Благодарность укрепляет отношения между людьми, создаёт основу для доверия и сотрудничества в семье, на работе, в обществе.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-brain value-icon"></i>
+                        <h3>Позитивное мышление</h3>
+                        <p>Выражение благодарности помогает сосредоточиться на хорошем, развивает оптимизм и улучшает психологическое состояние.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-globe value-icon"></i>
+                        <h3>Культурный мост</h3>
+                        <p>«Спасибо» на разных языках объединяет людей разных национальностей, показывая, что вежливость не имеет границ.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history" id="history">
+            <div class="container">
+                <h2>История праздника</h2>
+                <p>Международный день «спасибо» отмечается 11 января. Этот праздник относительно молодой — он появился по инициативе международных организаций, занимающихся вопросами этикета и вежливости.</p>
+                
+                <p>Идея создания праздника принадлежит ЮНЕСКО и ООН, которые стремились подчеркнуть важность вежливости в поддержании мирных отношений между людьми и целыми народами. Официально праздник был учреждён в начале 2000-х годов и быстро завоевал популярность во многих странах мира.</p>
+                
+                <h2>Этимология слова «спасибо»</h2>
+                <p>Русское слово «спасибо» произошло от словосочетания «спаси Бог», которое в древности выражало не просто благодарность, а пожелание защиты и благополучия. Со временем выражение сократилось до привычного нам «спасибо».</p>
+                
+                <p>Интересно, что во многих славянских языках слова благодарности имеют похожее происхождение. Например, украинское «дякую» также связано с пожеланием добра.</p>
+                
+                <h2>«Спасибо» в разных культурах</h2>
+                <p>В каждой культуре есть свои особенности выражения благодарности. В Японии, например, принято кланяться, выражая благодарность. В арабских странах благодарность часто выражают, прикладывая руку к сердцу. В Таиланде для выражения благодарности используют особый жест «вай» — сложенные вместе ладони.</p>
+                
+                <p>Несмотря на культурные различия, суть благодарности остаётся одинаковой во всём мире — это признание доброты, внимания или помощи, оказанной другим человеком.</p>
+            </div>
+        </section>
+
+        <section class="traditions" id="traditions">
+            <div class="container">
+                <h2 class="section-title">Традиции празднования</h2>
+                <div class="traditions-grid">
+                    <div class="tradition-card">
+                        <h3>Открытки благодарности</h3>
+                        <p>Во многих странах в этот день принято дарить открытки с благодарностями близким, друзьям, коллегам. Особенно популярны handmade-открытки, сделанные своими руками.</p>
+                    </div>
+                    
+                    <div class="tradition-card">
+                        <h3>Акции доброты</h3>
+                        <p>Волонтёры и общественные организации проводят акции, раздавая прохожим небольшие подарки или открытки со словом «спасибо» на разных языках.</p>
+                    </div>
+                    
+                    <div class="tradition-card">
+                        <h3>Уроки вежливости</h3>
+                        <p>В школах и детских садах проводят специальные занятия, на которых детей учат говорить «спасибо», «пожалуйста» и другие вежливые слова.</p>
+                    </div>
+                    
+                    <div class="tradition-card">
+                        <h3>Социальные флешмобы</h3>
+                        <p>В интернете запускаются флешмобы, где люди публикуют посты с благодарностями, отмечают друзей и рассказывают истории о том, за что они говорят «спасибо».</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="thanks-examples">
+            <div class="container">
+                <h2 class="section-title">«Спасибо» на разных языках</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-img" style="background-image: url('https://avatars.mds.yandex.net/i?id=3e2984db66204c23c5b6c6088748fe03_l-5241638-images-thumbs&n=13');"></div>
+                        <div class="example-content">
+                            <div class="example-title">
+                                <h3>Английский</h3>
+                                <span class="language">Thank you</span>
+                            </div>
+                            <p>Произносится как «сэнк ю». Самое распространённое выражение благодарности в мире.</p>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-img" style="background-image: url('https://img.freepik.com/premium-photo/france-flag-waving-wind-with-3d-style-background_667461-929.jpg?semt=ais_hybrid&w=740');"></div>
+                        <div class="example-content">
+                            <div class="example-title">
+                                <h3>Французский</h3>
+                                <span class="language">Merci</span>
+                            </div>
+                            <p>Произносится как «мерси». Одно из самых элегантных слов благодарности.</p>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-img" style="background-image: url('https://thomasbaumgart.eu/wp-content/uploads/2025/03/Spanien-Fahne.jpeg');"></div>
+                        <div class="example-content">
+                            <div class="example-title">
+                                <h3>Испанский</h3>
+                                <span class="language">Gracias</span>
+                            </div>
+                            <p>Произносится как «грасьяс». Звучит тепло и эмоционально, как и сам испанский язык.</p>
+                        </div>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-img" style="background-image: url('https://static.vecteezy.com/system/resources/previews/036/362/879/non_2x/national-flag-of-japan-3d-illustration-vector.jpg');"></div>
+                        <div class="example-content">
+                            <div class="example-title">
+                                <h3>Японский</h3>
+                                <span class="language">ありがとう (Arigatō)</span>
+                            </div>
+                            <p>Произносится как «аригато». Часто сопровождается поклоном, выражающим уважение.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">Почему важно говорить «спасибо»</h2>
+                        <p>Психологи утверждают, что выражение благодарности не только улучшает отношения с окружающими, но и положительно влияет на здоровье самого человека. Регулярная практика благодарности снижает уровень стресса, улучшает сон и повышает общее удовлетворение жизнью.</p>
+                        <p>«Спасибо» — это не просто вежливое слово. Это инструмент, который помогает нам замечать хорошее в жизни, ценить то, что мы имеем, и укреплять социальные связи. Даже небольшое «спасибо» может сделать чей-то день лучше.</p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-number">11</div>
+                                <div class="stat-text">января - день праздника</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">6500+</div>
+                                <div class="stat-text">языков в мире</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-text">польза для отношений</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-frame">
+                            <div class="about-img" style="background-image: url('https://www.facingourrisk.org/uploads/assets/xray/64dc012ae47b4.jpg');"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions" id="actions">
+            <div class="container">
+                <h2 class="section-title">Как отпраздновать День спасибо</h2>
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <i class="fas fa-envelope action-icon"></i>
+                        <h3>Напишите благодарности</h3>
+                        <p>Напишите несколько сообщений или открыток людям, которым вы благодарны. Это могут быть родные, друзья, коллеги или даже случайные люди, которые сделали для вас что-то доброе.</p>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-gift action-icon"></i>
+                        <h3>Сделайте подарок</h3>
+                        <p>Необязательно дорогой. Небольшой знак внимания — чашка кофе, цветок, домашнее печенье — отличный способ сказать «спасибо».</p>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-hands-helping action-icon"></i>
+                        <h3>Совершите добрый поступок</h3>
+                        <p>Лучший способ отблагодарить мир — сделать что-то доброе для других. Помогите пожилому человеку, покормите бездомное животное, сделайте пожертвование.</p>
+                    </div>
+                </div>
+                <div class="actions-grid" style="margin-top: 30px;">
+                    <div class="action-card">
+                        <i class="fas fa-language action-icon"></i>
+                        <h3>Выучите «спасибо» на новых языках</h3>
+                        <p>Попробуйте выучить, как говорить «спасибо» на 5-10 разных языках. Это интересно и расширяет кругозор.</p>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-users action-icon"></i>
+                        <h3>Организуйте семейный ужин</h3>
+                        <p>Соберите близких за одним столом и скажите каждому, за что вы ему благодарны. Это укрепляет семейные узы.</p>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-heart action-icon"></i>
+                        <h3>Поблагодарите себя</h3>
+                        <p>Не забудьте поблагодарить самого себя за всё, что вы сделали, через что прошли и каким человеком стали.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">День <span>Спасибо</span></div>
+                    <p class="footer-description">11 января - Международный день «спасибо». Праздник вежливости, благодарности и добрых слов. Помните, что «спасибо» — это не просто слово, а мощный инструмент, который делает наш мир добрее и светлее.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-icon" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Хотите больше позитива?</h3>
+                    <p>Подпишитесь на нашу рассылку и получайте идеи для добрых дел, истории благодарности и напоминания о важных праздниках</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Ваш email" required>
+                        <button type="submit" class="newsletter-btn">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Международный день «Спасибо». Все права защищены.</p>
+                <p>Праздник вежливости и благодарности</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Активация текущего пункта меню при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.main-nav a');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Мобильное меню
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            // Закрытие меню при клике на ссылку
+            document.querySelectorAll('.main-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileToggle.checked = false;
+                });
+            });
+            
+            // Отправка формы подписки
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                if (email) {
+                    alert(`Спасибо за подписку! На адрес ${email} скоро придут наши добрые письма.`);
+                    this.reset();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

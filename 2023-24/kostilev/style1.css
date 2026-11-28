@@ -1,0 +1,49 @@
+html,body{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background: url(image/fon.jpeg) no-repeat center/cover fixed; /*фоновая картинка*/
+    user-select: none; /*запретить выделение текста*/
+}
+.menu0{
+    border: 1px solid ; /*рамка*/
+    border-radius: 10px; /*округлые углы рамки*/
+    margin: 10% auto; /*отступ сверху 10% и авто по краям*/
+    width: 40%; /*ширина блока*/
+}
+.menu1,.menu2,.menu3{
+    border: 1px solid gray; /*рамка*/
+    border-radius: 10px; /*округлые углы рамки*/
+    width: 80%; /*ширина блока*/
+    height: 10vh; /*высота блока*/
+    margin: 5% auto 5%; /*отступ сверху 10% и авто по краям*/
+    display: flex;              /*по центру*/
+    align-items: center;        /*по центру по горизонтали*/
+    justify-content: center;    /*по центру по вертикали*/
+    background-color: rgba(255, 70, 70, 0.1); /* цвет фона */
+    font-family:'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', 'sans-serif';
+    font-size: 35pt;
+}
+.menu1:hover{ /* при наведении курсора на кнопке */
+    width: 85%;   /*ширина блока*/
+    height: 13vh; /*высота блока*/
+    background-color: rgb(60, 255, 0); /* цвет фона */
+    color: aliceblue; /* цвет текста */
+}
+.menu2:hover{ /* при наведении курсора на кнопке */
+    width: 85%;   /*ширина блока*/
+    height: 13vh; /*высота блока*/
+    background-color: rgb(255, 230, 0); /* цвет фона */
+    color: aliceblue; /* цвет текста */
+}
+.menu3:hover{ /* при наведении курсора на кнопке */
+    width: 85%;   /*ширина блока*/
+    height: 13vh; /*высота блока*/
+    background-color: rgb(255, 0, 0); /* цвет фона */
+    color: aliceblue; /* цвет текста */
+}
+a{
+    text-decoration: none;
+    color: black;
+}

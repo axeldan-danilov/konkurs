@@ -1,0 +1,45 @@
+
+#d1{
+    position: relative;
+    z-index: 1;
+    color:#00703c;
+    text-align: center;
+    top: 5px;
+    font-size: 15pt;
+    border: 1px solid black;
+}
+.s1 {
+    position: relative;
+    top: 25px;
+    height: 100px;
+    white-space: pre-wrap; /* перенос слова */
+        background-color: #eaeaea;
+        color: #006089;
+        border: 3px solid #006089;
+        border-radius: 15px;
+        font-size: 15px;
+        padding: 10px; 
+        float: top;
+        margin-bottom: 20px;
+        margin-right: 150px;
+        width: 45%;
+    }
+.s2 {
+        position: relative;
+        top: -1054px;
+        height: 100px;
+        white-space: pre-wrap; /* перенос слова */
+            background-color: #eaeaea;
+            color: #006089;
+            border: 3px solid #006089;
+            border-radius: 15px;
+            font-size: 15px;
+            padding: 10px; 
+            float: right;
+            margin-bottom: 20px;
+            margin-left: 20px;
+            word-wrap: break-word; 
+            width: 50%;
+    
+        }
+    

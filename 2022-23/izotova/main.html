@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="UTF-8">
+<head>
+    <link rel="stylesheet" href="des.css">
+    <title>AI Entertainment</title>
+</head>
+<STYLE>
+    .container {
+        display: inline-block;
+    }
+
+    .typed-out {
+        padding: 0 8px 0 8px;
+        overflow: hidden;
+        white-space: nowrap;
+        animation: typing 1s steps(20, end) forwards, blink .8s infinite;
+        width: 0;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0
+        }
+        to {
+            width: 98%
+        }
+    }
+
+</style>
+
+<script src="./scripts/jquery.js"></script>
+<script src="./scripts/ChatBotScript.js"></script>
+<script src="./scripts/AnyScripts.js"></script>
+<script>
+</script>
+
+<body onkeydown="OnKeyDown()">
+<div class="fixed">
+    <button title="Чат-бот" onclick="showForm()" class="botbutton" onmouseover="" id="link"></button>
+    <form id="auth" hidden="" class="chatwindow" method="post"
+          onkeydown="if (event.keyCode === 13) newMessageFromUser()">
+        <iframe srcdoc="<html> <head> <link href=des.css rel=stylesheet> </head> <script src=&quot./scripts/ChatBotScript.js&quot></script> <body> <div class=start_chat_message>Напишите ваше первое сообщение</div> </body> </html>" class="chat" id="chat_frame">
+        </iframe>
+        <label for="MessageInput"></label><input type="text" autocomplete="off" autofocus class="textinput"
+                                                 id="MessageInput">
+    </form>
+    <div class="name">AI ENTERTAINMENT</div>
+    <div class="thirduplink">
+        <a href="info.html" class="upbarlink">О нас</a>
+    </div>
+    <div class="seconduplink">
+        <a href="education.html" class="upbarlink">Обучение</a>
+    </div>
+    <div class="firstuplink">
+        <a onclick="topFunction()" class="upbarlink">Главная</a>
+    </div>
+</div>
+<div class="headbackgr" onclick="OnClick(event)">
+    <div class="headtext">
+        <div class="container">
+            <h1 class="typed-out">Artificial Intelegence</h1>
+            <div class="undertext">Попробуйте нашего бота!</div>
+        </div>
+    </div>
+</div>
+<div class="infocontainer" onclick="OnClick(event)">
+    <div class="desctext2">
+        <p class="hz"><span class="str">Искуcственный интеллект (ИИ; англ. artificial intelligence, AI)</span> &#151 Искусственный интеллект (ИИ) - это имитация человеческого интеллекта в машинах, которые созданы для того, чтобы думать и действовать как люди. Область ИИ существует уже несколько десятилетий, но последние достижения в области технологий позволили создать сложные системы ИИ, способные выполнять сложные задачи.</p>
+        <p class="hz"><span class="str">Попробуйте бесплатно нашего AI бота!</span> Нажмите на кнопку слева, чтобы открыть диалоговое окно, введите текст и ждите ответа. Вы можете поговорить с ним на любые темы, сколько вам угодно, но только не обижайте его :) *Данный бот был внедрён в наш сайт с помощью JavaScript и не работает без подключения к интернету.</p>
+        <p class="hz">Одним из наиболее известных <span class="str2">применений</span> ИИ является область компьютерного зрения, где машины могут <span class="str2">распознавать и идентифицировать</span> объекты на изображениях и видео. Другим важным применением ИИ является <span class="str2">обработка естественного языка (NLP)</span>, когда машины могут понимать и реагировать на человеческий язык. ИИ также используется в таких областях, как финансы, здравоохранение и транспорт, для автоматизации задач и принятия решений на основе больших объемов данных.</p>
+        <p class="hz">Несмотря на многочисленные преимущества, ИИ также создает ряд серьезных <span class="str2">проблем</span>. Например, существует опасение, что системы ИИ могут быть использованы в <span class="str2">злонамеренных целях</span>, например, для создания фальшивых новостей или манипулирования общественным мнением. Существует также риск того, что системы ИИ могут быть <span class="str2">необъективными</span>, поскольку они хороши лишь настолько, насколько хороши данные, на которых они обучаются. Если обучающие данные содержат предубеждения, система ИИ может закрепить эти предубеждения в своих прогнозах и решениях.</p>
+        <p class="hz">Для решения этих проблем важно обеспечить, чтобы системы ИИ <span class="str2">разрабатывались и использовались этичным и ответственным образом</span>. Это означает принятие мер для обеспечения прозрачности, подотчетности и справедливости систем ИИ. Это также означает учет социальных и экономических последствий ИИ и обеспечение справедливого распределения выгод от ИИ.</p>
+        <p class="hz"><span class="str">Будущее ИИ многообещающе</span>, на горизонте много интересных разработок и инноваций. Однако важно подходить к разработке и использованию ИИ с осторожностью и убедиться, что мы предпринимаем необходимые шаги для смягчения любых потенциальных негативных последствий. Совместными усилиями, направленными на решение этих проблем, <span class="str2">мы сможем обеспечить использование ИИ на благо общества и сделать мир лучше.</span></p>
+    </div>
+</div>
+</body>
+</html>

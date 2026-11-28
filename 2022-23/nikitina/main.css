@@ -1,0 +1,166 @@
+@font-face{
+	font-family: "Montserrat";
+	src: url("../fonts/Montserrat-Black.ttf");
+	font-weight: 700;
+}
+@font-face{
+	font-family: "Montserrat";
+	src: url("../fonts/Montserrat-Bold.ttf");
+	font-weight: 400;
+}
+@font-face{
+	font-family: "Lora";
+	src: url("../fonts/Lora/static/Lora-Regular.ttf");
+	font-weight: 400;
+}
+*{
+	box-sizing: border-box;
+}
+body{
+	margin: 0;
+    font-family: Monserrat;
+}
+.container{
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+	
+}
+section{
+	padding: 90px 0;
+}
+.first-screen{
+	height: 100vh;
+	clip-path: ellipse(100% 60% at 50% 35%);
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+.section-bg{
+	background: url(фон1.jpg);
+	background-size: cover;
+	background-position: top center;
+	background-repeat: no-repeat;
+	color: #fff;
+}
+h1{
+	font-family: Lora;
+	font-size: 80px;
+	text-align: center;
+}
+.btn{
+	padding: 13px 20px;
+	color: #fff;
+	border: 2px solid transparent;
+	text-decoration: none;
+	font-weight: 700;
+}
+/*фон и граница кнопок*/
+.btn-bg{
+	background: #c74838;
+}
+.btn-outline{
+	border-color: #c74838;
+}
+.chevron{
+	display: block;
+	position: absolute;
+	left: 50%;
+	bottom: 150px;
+	transform: translate(-50%,0);
+}
+/*Форматирование текста обо мне*/
+h2{
+	font-family: Lora;
+	font-size: 28px;
+	margin: 0 0 60px;
+	text-align: center;
+}
+p{
+	font-size: 25px;
+	line-height: 2;
+	font-family: Montserrat;
+	padding-left: 40px;
+	padding-right: 60px;
+	text-align: justify;
+	text-indent: 30px;
+}
+ul{
+   font-size: 25px;
+   padding-left:60px ;
+}
+.gallery{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+/*задаем размеры отступа,курсор, и flex с выравниванием по центру*/
+.img-wrapper{
+	width: 350px;
+	height: 290px;
+	margin-bottom: 50px;
+	overflow: hidden;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+}
+.img-wrapper img{
+	object-fit: cover;
+}
+/*Сделаем класс для flex и для ширины в 60% и 40%*/
+.d-flex {
+	display: flex;
+}
+.w-60{
+	width: 60%;
+}
+.w-40 {
+	width: 40%;
+}
+/*класс с правым отступом в 4 rem*/
+.pr-4 {
+	padding-right: 4rem;
+}
+/*форма будет вертикальным flex*/
+form {
+	display: flex;
+	flex-direction: column;
+}
+input,
+textarea {
+	padding: 15px;
+	font-size: 15px;
+	margin-bottom: 15px;
+	border: none;
+}
+/*убираем светящиеся границы*/
+input:focus,
+textarea:focus{
+	outline: none;
+}
+footer {
+	padding: 50px 0;
+	text-align: center;
+}
+/*фон кнопки меняется при наведении*/
+.btn:hover{
+	background: #e63a23;
+	transition: all 0.3s ease-in-out;
+}
+/*Смещение кнопки при наведении курсора на 25 пикселей*/
+.chevron:hover{
+	transform: translate(-50%,25px);
+	transition: all 0.3s ease-in-out;
+}
+/*медиа*/
+.img-wrapper:hover {
+	transform: scale(1.05);
+	transition: all 0.3s ease-in-out;
+}
+iframe{
+	padding-bottom: 20px;
+	margin-left: 27%;
+}
+#game{
+	margin-left: 0%;
+}

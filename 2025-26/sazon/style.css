@@ -1,0 +1,108 @@
+/* Цветовая палитра */
+:root {
+    --milk: #f3e6d3;
+    --milk-light: #f9f2e8;
+    --burgundy: #7b1e23;
+    --text-dark: #3a2f2f;
+}
+
+/* Сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Базовые стили */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--milk-light);
+    line-height: 1.6;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(
+        rgba(243, 230, 211, 0.9),
+        rgba(243, 230, 211, 0.9)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--burgundy);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: var(--burgundy);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #5f1419;
+}
+
+/* Секции */
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--burgundy);
+}
+
+.section p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+}
+
+/* Акцентная секция */
+.section.accent {
+    background-color: var(--milk);
+}
+
+/* Список */
+.list {
+    list-style: none;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(123, 30, 35, 0.2);
+}
+
+/* Футер */
+.footer {
+    background-color: var(--burgundy);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,109 @@
+body {
+    background: url(image/fon.png) no-repeat center center fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+    user-select: none;
+}
+
+#preloader {
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0%;
+}
+
+#zadanie {
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+
+.personaj {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+
+#schet {
+    position: absolute;
+    background: url(image/айсберг-PhotoRoom.png-PhotoRoom.png) no-repeat center/cover;
+    width: 12%;
+    aspect-ratio: 1;
+    font-size: 20pt;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: 54%;
+    margin-left: -10%;
+    top: 58%;
+    margin-top: -10%;
+}
+
+.ally {
+    background-image: url(image/png-transparent-gray-stainless-steel-bullet-here-bullet-bullet-ak47-ammunition-army.png);
+    background-size: 100%;
+}
+
+.weapon {
+    background-image: url(image/png\ png.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.bang {
+    background-image: url(image/pngtree-fire-explosion-splatter-png-clip-art-png-image_4199259-transformed\ \(1\).png);
+    background-size: 100%;
+}
+
+.opponent {
+    background-image: url(image/png-transparent-ratnik-Боевая-экипировка-russia-soldier-military-uniform-russia-infantry-world-machine-gun-transformed.png);
+    background-size: 100%;
+}
+#div_q{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 50pt;
+    color: aquamarine;
+}
+
+.all{
+    background: url(image/ice-.png) no-repeat center/cover;
+}
+
+#kubok{
+    position: absolute;
+    height: 80vh;
+    aspect-ratio: 1/1.1;
+    left: 33%;
+    margin-top: 5%;
+    background: url(image/кубок\ 1.png) no-repeat center/cover;
+}
+
+#kubok2{
+    position: absolute;
+    height: 80vh;
+    aspect-ratio: 1/1.1;
+    left: 33%;
+    margin-top: 5%;
+    background: url(image/кубок\ 2-PhotoRoom.png-PhotoRoom.png) no-repeat center/cover;
+}
+
+#kubok3{
+    position: absolute;
+    height: 80vh;
+    aspect-ratio: 1/1.1;
+    left: 33%;
+    margin-top: 5%;
+    background: url(image/кубок\ 3-PhotoRoom.png-PhotoRoom.png) no-repeat center/cover;
+}

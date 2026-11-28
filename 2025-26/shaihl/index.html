@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="js/class0.js"></script>
+    <script src="js/class_move.js"></script>
+    <script src="js/class_opponent.js"></script>
+    <script src="js/class_ally.js"></script>
+    <script src="js/default_function.js"></script>
+    <title>Геометрический шутер</title>
+</head>
+<body>
+    <div id="start_screen">
+        <h1>Геометрический шутер</h1>
+        <p>Выберите фигуру:</p>
+        <button onclick="startGame('triangle')">Треугольник</button>
+        <button onclick="startGame('square')">Квадрат</button>
+        <button onclick="startGame('circle')">Окружность</button>
+        <div id="total_score" style="margin-top: 20px;"></div>
+    </div>
+    
+    <div id="zadanie"></div>
+    <div id="scene1"></div>
+    <button id="back_button" onclick="backToMenu()" style="display:none;">В меню</button>
+    <div id="preloader" class="personaj" onclick="f_preloader()" style="display:none;">
+        Начало игры.
+    </div>
+    
+    <script src="js/prog.js"></script>
+</body>
+</html>

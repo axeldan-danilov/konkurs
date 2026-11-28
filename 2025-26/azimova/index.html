@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Математический шутер</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Математический шутер</h1>
+
+<div class="panel">
+    <span id="task">Пример</span>
+    <input type="number" id="answer" placeholder="Ответ">
+    <span id="score">Очки: 0</span>
+    <span class="level" id="level">Уровень: 1</span>
+</div>
+
+<!-- НОВЫЙ СТАРТОВЫЙ ЭКРАН -->
+<div class="start-screen" id="startScreen">
+    <div class="start-content">
+        <h2>Добро пожаловать!</h2>
+        <p>
+            Управляйте платформой мышью или пальцем.<br>
+            Решайте примеры и стреляйте по врагу.<br>
+            Не дайте врагу коснуться платформы.
+        </p>
+        <button id="startBtn">Начать игру</button>
+    </div>
+</div>
+
+<canvas id="game" width="600" height="400"></canvas>
+
+<!-- Экран окончания игры -->
+<div class="game-over" id="gameOver">
+    <div class="game-over-content">
+        <h2>Игра окончена</h2>
+        <p>Вы набрали очки</p>
+        <button onclick="location.reload()">Заново</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

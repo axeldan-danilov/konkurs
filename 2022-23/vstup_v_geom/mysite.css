@@ -1,0 +1,86 @@
+#vopros{
+    border: 1px solid white;;
+    border-radius: 100px;
+    background: 1.jpg; 
+    background-color:rgb(74, 8, 90);
+    text-align: center;
+    padding: 10px;
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size:0.7cm;
+    color:rgb(245, 239, 239);
+        font-family: 'Georgia';
+        font-weight: 800;
+        font-style: normal;
+}  
+.otvet{
+    border: 1px solid rgb(245, 239, 239);
+    border-radius: 70px;
+    background-color:rgb(74, 8, 90);
+    text-align: center;
+    padding: 10px;
+    margin-left: 30%;
+    margin-right: 30%;
+    font-size:0.7cm;
+    color:white;
+    font-family: 'Georgia';
+        font-weight: 800;
+        font-style: normal;
+        cursor: pointer;
+}
+.otvet:hover {
+ border: 1px solid rgb(74, 8, 90);
+ background-color:rgb(74, 8, 90);
+ margin-left: 30%;
+ margin-right: 30%;
+}
+.true_otvet{
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: rgb(148, 245, 164);
+    text-align: center;
+    padding: 10px;
+    border-radius: 70px;
+    margin-left: 30%;
+    margin-right: 30%;
+    color:white; 
+    font-family: 'Georgia';
+        font-weight: 800;
+        font-style: normal;
+        cursor: pointer;
+}
+.false_otvet{
+    border: 1px solid white;
+    border-radius: 4px;
+    background-color: rgb(255, 10, 10);
+    text-align: center;
+    border-radius: 70px;
+    padding: 10px;
+    margin-left: 30%;
+    margin-right: 30%;
+    color:white;
+    font-family: 'Georgia';
+        font-weight: 800;
+        font-style: normal;
+        cursor: pointer;
+}
+
+.nom_voprosov{
+    position: relative;
+    float: none;
+    border:1px solid white;
+    text-align: center;
+    border-radius: 70px;
+    font-size:0.7cm;
+    padding: 5px;
+    margin-left: 30%;
+    margin-right: 30%;
+    background-color:rgb(74, 8, 90);
+    cursor: pointer;
+}
+.nom_voprosov:hover {
+    border: 1px solid rgb(74, 8, 90);
+    margin-left: 30%;
+    margin-right: 30%;
+    background-color:rgb(74, 8, 90);
+}

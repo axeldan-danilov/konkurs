@@ -1,0 +1,114 @@
+body {
+    background: url('image/фон.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: none;
+    user-select: none;
+    font-family: 'Arial', sans-serif;
+}
+
+#preloader {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 15, 179, 0.527);
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+#preloader h2 {
+    color: white;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgb(132, 0, 255);
+}
+
+#preloader p {
+    font-size: 24px;
+    margin: 10px 0;
+    color: rgb(255, 255, 255);
+}
+
+#zadanie {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    z-index: 100;
+    border-radius: 15px;
+    transition: all 0.5s ease;
+}
+
+#zadanie {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff, #ff00ff);
+    background-size: 400% 400%;
+    animation: gradientAnimation 10s ease infinite;
+    z-index: 100;
+}
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.personal {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#schet {
+    top: 20px;
+    right: 20px;
+    color: #ffffff;
+    background: rgba(0, 15, 179, 0.527);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid#0361f8c4;
+}
+
+#oshibki {
+    top: 75px;
+    right: 20px;
+    color: #ffffff;
+    background: rgba(0, 15, 179, 0.527);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid#0361f8c4;
+}
+
+#vremya {
+    top: 130px;
+    right: 20px;
+    color: #ffffff;
+    background: rgba(0, 15, 179, 0.527);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid#0361f8c4;
+}
+.personal div {
+    background-size: cover;
+    background-position: center;
+}

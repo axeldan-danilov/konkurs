@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+
+</head>
+<body>
+
+<style>
+
+/*Кнопки*/
+.s1{
+    border: 1px solid black;
+    margin-bottom: 10px; /*отступ снизу*/
+    cursor: pointer;
+    height: 100px;
+    width: 200px;
+    position: absolute;    
+    left: 150px;
+    top: 100px;
+}
+
+
+/*Обводит выигрыш */
+.s2{
+    border: 1px solid green;
+    margin-bottom: 10px; /*отступ снизу*/
+}
+
+
+/*Обводит выигрыш */
+.s3{
+    border: 1px solid red;
+    margin-bottom: 10px; /*отступ снизу*/
+}
+
+/*Команда Б*/
+.s4{
+    border: 1px solid black;
+    margin-bottom: 10px; /*отступ снизу*/
+    cursor: pointer;
+    height: 100px;
+    width: 200px;
+    position: absolute;    
+    left: 150px;
+    top: 300px;
+}
+
+/*Коэффициенты */
+.s5{
+    border: 1px solid black;
+    margin-bottom: 10px; /*отступ снизу*/
+    cursor: pointer;
+    position: absolute;   
+    left: 525px;
+    top: 240px;
+}
+/*Табло с историей*/
+#d1{
+    height: 750px;
+    width: 250px;
+    position: absolute;    
+    right: 150px;
+    top: 100px;
+    bottom: 110px;
+    border: 1px solid royalblue;
+    padding: 10px; 
+    text-align: center; 
+    }
+
+#d3{
+    width: 178px;
+    position: absolute;    
+    left: 150px;
+    top: 500px;
+    border: 1px solid royalblue;
+    padding: 10px; 
+    text-align: center; 
+}
+
+#d6{
+    position: absolute;    
+    right: 200px;
+    top: 25px;
+    bottom: 110px;
+
+    padding: 10px; 
+    text-align: center; 
+    }
+
+#d4{
+    position: absolute;    
+    left: 525px;
+    top: 140px;
+    }
+
+#d5{
+    position: absolute;  
+    left: 525px;
+    top: 340px;
+
+}
+
+.s10{
+    border: 1px solid blue;
+    height: 925px;
+    width: 1875px;
+    position: absolute;    
+    left: 15px;
+    top: 15px;
+    background-image: url('http://enbuenacompania.com/wp-content/uploads/2017/11/oportunidades.png');
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.q{
+  position: absolute;  
+  border: 2px solid green;
+  left: 15px;
+  top: 15px;
+  cursor: pointer;
+}
+
+.q2{
+  position: absolute;  
+  border: 2px solid green;
+  left: 675px;
+  top: 240px;
+  cursor: pointer;
+}
+
+.q3{
+  position: absolute;  
+  border: 2px solid green;
+  left: 240px;
+  top: 240px;
+  cursor: pointer;
+}
+
+.q4{
+  position: absolute;  
+  border: 2px solid green;
+  left: 525px;
+  top: 15px;
+  cursor: pointer;
+}
+
+</style>
+    
+<div class='s10'>
+    
+  <div id="d1"></div>
+  <input type = "button" class='s1' onclick="k1()" id="t1" value="Поставить на команду А">
+
+  </br>
+
+  <div id="d2"></div>
+  <input type = "button" class='s4' onclick="k2()" id="t2" value="Поставить на команду Б">
+
+  <div id="d6"></div>
+  <input type = "button" class='s5' onclick="k3()" id="t3" value="Обновить событие">
+  
+
+  <div id="d3"></div>
+
+  <div id="Q"></div>
+  <input type = "button" class="q" onclick="k4()" id="t3" value="О сайте">
+
+  <div id="Q2"></div>
+  <input type = "button" class="q2" onclick="k5()" id="t3" value="?">
+
+  <div id="Q3"></div>
+  <input type = "button" class="q3" onclick="k6()" id="t3" value="?">
+
+  <div id="Q4"></div>
+  <input type = "button" class="q4" onclick="k7()" id="t3" value="Коэффициенты">
+
+  <div id="d4"></div> 
+  <div id="d5"></div>
+
+  <div id="d6"><h2>История ставок</h2></div>
+  
+</div>
+    
+
+<script> 
+
+var i=1000
+var k
+var l
+var q
+var p
+
+function kof(min, max) {
+  return Math.round(Math.random() * (max - min) + min);
+
+}
+
+function kof2(min, max) {
+  return Math.round(Math.random() * (max - min) + min);
+
+}
+
+k=kof(2,9)
+l=kof2(2, 9)
+if (k==l) {
+  k=3
+  l=2
+} 
+
+function k4()
+{
+  alert("Данный сайт симулирует работу букмекерской конторы, чтобы показать теорию вероятности в действии")
+}
+
+function k5()
+{
+  alert("При нажатии на кнопку обновляются коэффициенты команд")
+}
+
+function k6()
+{
+  alert("При нажатии на кнопки вы сделает ставку, значение которой не должно превышать ваш счёт")
+  alert("При выигрыше ваша ставка умножится на коэффициент, иначе ставка вычитается из счёта")
+}
+
+function k7()
+{
+  alert("Чем больше коэффициент, тем больше будет выигрыш, однако меньше шанс выиграть. При меньшем коэффициент ситуация обратная")
+}
+
+/* Смена коэффициентов*/
+if (k<l) {
+    q=4
+    p=5
+  } else {
+  q=5
+  p=4
+  }
+
+
+function getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+  }
+  
+  document.getElementById("d3").innerHTML = 'Ваш счёт '+i;
+
+  document.getElementById("d4").innerHTML = 'Коэффициент А = '+k;
+  document.getElementById("d5").innerHTML = 'Коэффициент Б = '+l;
+
+
+  function k3()
+  {
+    k=kof(2,9)
+    l=kof2(2, 9)
+   
+    if (k==l) {
+      k=3
+      l=2
+    } 
+
+    document.getElementById("d4").innerHTML = 'Коэффициент А = '+k;
+    document.getElementById("d5").innerHTML = 'Коэффициент Б = '+l;
+  
+
+  }
+
+function k1()
+{
+  
+  if (i>0) {
+    let x = prompt('Введите вашу ставку',0);
+    x = parseInt(x);
+    if (x<=i) {
+        if (getRandomInt(q)==0) /*Тут считается процент победы*/
+        {
+  
+            let d2 = document.createElement ('div');
+            d2.className = 's2';
+            i=(i+x*k)
+            d2.innerHTML = 'Выигрыш '+(x*k);
+            d1.appendChild(d2); /*внутри d1 создали блок d2*/
+            document.getElementById("d3").innerHTML = 'Ваш счёт '+i;
+
+        } else {
+
+            let d2 = document.createElement ('div');
+            d2.className = 's3';
+            i=(i-x)
+            d2.innerHTML = 'Проигрыш '+(x);
+            d1.appendChild(d2); /*внутри d1 создали блок d2*/
+            document.getElementById("d3").innerHTML = 'Ваш счёт '+i;
+
+        }
+    } else {
+    alert("Ставка не может превышать баланс счёта или неправильно введена")
+    }
+  } else {
+    alert("Вы проиграли, на васшем счету нет средств")
+  }
+
+}
+
+
+function k2()
+{
+  
+  if (i>0) {
+    let x = prompt('Введите вашу ставку',0);
+    x = parseInt(x);
+    if (x<=i) {
+        if (getRandomInt(p)==1) /*Тут считается процент победы*/
+        {
+  
+            let d2 = document.createElement ('div');
+            d2.className = 's2';
+            i=(i+x*l)
+            d2.innerHTML = 'Выигрыш '+(x*l);
+            d1.appendChild(d2); /*внутри d1 создали блок d2*/
+            document.getElementById("d3").innerHTML = 'Ваш счёт '+i;
+
+        } else {
+
+            let d2 = document.createElement ('div');
+            d2.className = 's3';
+            i=(i-x)
+            d2.innerHTML = 'Проигрыш '+(x);
+            d1.appendChild(d2); /*внутри d1 создали блок d2*/
+            document.getElementById("d3").innerHTML = 'Ваш счёт '+i;
+
+        }
+    } else {
+    alert("Ставка не может превышать баланс счёта или неправильно введена")
+    }
+  } else {
+    alert("Вы проиграли, на васшем счету нет средств")
+  }
+
+}
+
+</script>
+
+</body>
+</html>

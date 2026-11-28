@@ -1,0 +1,145 @@
+body{
+    background-image: url(jpg/fon.jpg);
+    background-size: 100%; 
+    text-shadow: 
+        -2px -2px 0 black,  
+         2px -2px 0 black,
+        -2px  2px 0 black,
+         2px  2px 0 black; /* Черный контур */
+} 
+#zadanie{ 
+    position: absolute; 
+    width: 100%; /* Ширина 100% от родительского элемента */
+    text-align: center; /* Делает так, чтобы текст был посередине, даже если уведичить масшаб экрана */
+    left: 5%; /* Сдвигает элемент на 30% влево */
+    margin-top: 4%; /* Отступ сверху */
+    color: rgb(255, 34, 0); /* Изменет цвет на белый */
+    transition: box-shadow 0.3s ease; /* Плавный переход для тени */
+    text-shadow: 1px 1px 2px black; /* Тень текста */
+}
+#osn{
+    display: inline-block; /* Элемент занимает место как строчный блок */
+    font-size: 40pt; /* Уменьшение размера шрифта */
+    text-align: center; /* Центрирование текста */
+    text-shadow: 
+        -2px -2px 0 black,  
+         2px -2px 0 black,
+        -2px  2px 0 black,
+         2px  2px 0 black; /* Черный контур */
+    margin-right: 10%; /* Отступ справа */
+}
+#st{
+    float: left;
+    top: 24px;
+    font-size: 30pt;
+}
+.st1{
+    animation-name: st_anim; 
+    animation-duration: 1s;
+}
+@keyframes st_anim {
+    0%{
+        font-size: 300pt;
+    }
+    100%{
+        font-size: 30pt;
+    }
+}
+.personaj{
+    position: absolute;
+    padding: 30px;
+    border-radius: 50%; /* Закругленные углы */
+    transition: box-shadow 0.3s ease; /* Плавный переход для тени */
+    color: white; /* Белый цвет текста */
+    text-shadow: 1px 1px 2px black; /* Тень текста */
+}
+.pulse-green { 
+    animation-name: pulse-green; /* Имя анимаци */
+    animation-duration: 1s; /* Длительность анимации */
+    animation-fill-mode: forwards; /* Сохранение последнего состояния анимации */
+}
+@keyframes pulse-green { 
+    0%{
+        background: radial-gradient(white,rgb(0, 144, 0)); /* Начальный фон */
+        transform: scale(1); /* Исходный размер */
+    }
+    50%{
+        transform: scale(3); /* Увеличение в 3 раза */
+    }
+    100%{
+        opacity: 0; /* Полная прозрачность */
+    }
+}
+.pulse-red { 
+    animation-name: pulse-red; /* Имя анимации */
+    animation-duration: 1s; /* Длительность анимации */
+}
+@keyframes pulse-red { 
+    0%{
+        background: radial-gradient(white,rgb(240, 3, 3)); /* Начальный фон */
+        transform: scale(1); /* Исходный размер */
+    }
+    20%{
+        transform: scale(1.4); /* Увеличение в 1.4 раза */
+    }
+    40%{
+        transform: scale(1); /* Увеличение в 1.4 раза */
+    }
+    60%{
+        transform: scale(1.4); /* Увеличение в 1.4 раза */
+    }
+    80%{
+        transform: scale(1); /* Увеличение в 1.4 раза */
+    }
+    100%{
+        background: radial-gradient(white,rgb(255, 8, 49)); /* Окончательный фон */
+    }
+}
+#schet{
+    position: absolute;
+    right: 7%; /* Расположение справа */
+    top: 5%;
+    background-image: url(jpg/schet.png);
+    background-size: 100%;
+    width: 80px; /* Ширина */
+    aspect-ratio: 1;
+    font-size: 20pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white; /* Изменение цвета на белый */
+}
+.star { /* Стили для звезд */
+    font-size: 50px; /* Размер шрифта 50 пикселей */
+    color: gold; /* Цвет текста - золото */
+    text-shadow: 0 0 10px gold; /* Тень текста с размерами 0x0 и размытие 10px */
+    cursor: pointer; /* Курсор меняется на указатель при наведении */
+}
+.cloud { /* Стили для облаков */
+    font-size: 70px; /* Размер шрифта 70 пикселей */
+    color: rgb(147, 187, 238); /* Цвет текста - светло-голубой */
+    text-shadow: 0 0 10px white; /* Тень текста с белым цветом */
+    cursor: pointer; /* Курсор меняется на указатель */
+}
+#start-screen { /* Стили для стартового экрана */
+    position: fixed; /* Фиксированное позиционирование на экране */
+    top: 0; /* Прикрепление к верхней части экрана */
+    left: 0; /* Прикрепление к левой части экрана */
+    width: 100%; /* Ширина экрана 100% */
+    height: 100%; /* Высота экрана 100% */
+    background-image: url(jpg/fon2.PNG); /* Фоновое изображение */
+    background-size: cover; /* Изображение покрывает весь экран */
+    display: flex; /* Для выравнивания содержимого */
+    justify-content: center; /* Центрирование по горизонтали */
+    align-items: center; /* Центрирование по вертикали */
+    z-index: 1000; /* Слой поверх других элементо */
+}
+.start-content { /* Стили для контента на старте */
+    text-align: center; /* Центрирование текста */
+    color: white; /* Цвет текста - белый */
+    font-size: 24px; /* Размер шрифта 24 пикселя */
+    max-width: 80%; /* Максимальная ширина 80% от контейнера */
+}
+.start-content p { /* Стили для параграфов в стартовом контенте */
+    margin: 20px 0; /* Отступы 20px сверху и снизу */
+}

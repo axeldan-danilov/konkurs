@@ -1,0 +1,25 @@
+#d1{
+    text-align: center;
+    font-size: 14pt;
+    color: white;
+    position: relative;
+    float: left;
+    width: 100%;
+    height: 550px;
+}
+body{
+    background-image: url(https://wallbox.ru/resize/1920x1200/wallpapers/main2/201725/1498307643594e5c3baa5f68.33820439.jpg);
+}
+.c1{
+    text-align: center;
+}
+.c2{
+    text-align: center;
+    color: chartreuse;
+    border-style: dashed;
+    padding: 3px;
+    border: 1px solid center;
+    margin-left: 500px;
+    margin-right: 500px;
+    height: 110px;
+}

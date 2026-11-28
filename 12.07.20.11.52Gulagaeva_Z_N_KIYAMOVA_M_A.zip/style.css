@@ -1,0 +1,83 @@
+#d1{
+  padding-left: 80px;
+    font-size: 25pt;
+    text-align: center ;
+    background: linear-gradient(pink, rgb(253, 253, 253));
+    border-radius: 6px;
+    height: 120px;
+    background-color: rgb(197, 167, 218);
+    position: relative;
+  }
+  
+#d2{
+ 
+  font-size: 30pt;
+  border-radius: 1px;
+  width: 1320px;
+  height: 500px;
+  background-image: url(https://st28.stblizko.ru/images/product/209/650/222_original.png);
+  position: relative;
+}
+#d3{
+    
+  font-size: 25pt;
+  text-align-last: center ;
+  background: linear-gradient(pink, rgb(253, 253, 253));
+  border-radius: 6px;
+  height: 120px;
+  background-color: rgb(197, 167, 218);
+  position: relative;
+}
+#d4{
+  font-size: 30pt;
+  border-radius: 1px;
+  width: 1327px;
+  height: 200px;
+  background-image: url(https://st28.stblizko.ru/images/product/209/650/222_original.png);
+}
+
+#d5{
+  padding-left: 80px;
+  font-size: 25pt;
+    text-align-last: center ;
+    background: linear-gradient(pink, rgb(253, 253, 253));
+    border-radius: 6px;
+    height: 120px;
+    background-color: rgb(197, 167, 218);
+    position: relative;
+  
+}
+
+
+
+#d7{
+  font-size: 25pt;
+  text-align-last: center ;
+  background: linear-gradient(pink, rgb(253, 253, 253));
+  border-radius: 6px;
+  height: 120px;
+  background-color: rgb(197, 167, 218);
+  position: relative;
+}
+
+
+
+#d9{
+ 
+  font-size: 25pt;
+  text-align-last: center ;
+  background: linear-gradient(pink, rgb(253, 253, 253));
+  border-radius: 6px;
+  height: 120px;
+  background-color: rgb(197, 167, 218);
+  position: relative;
+}
+
+.center-img{
+  text-align: center;
+}
+
+.onclick{
+  text-align: center;
+}
+

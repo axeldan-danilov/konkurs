@@ -1,0 +1,54 @@
+body{
+    background: url(image/background.jpg) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    border: 5px solid;
+    border-color: black black red black;
+    background: radial-gradient(white,lightblue);
+    border-radius: 50%;
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background-image: url(image/schet.png);
+    background-size: 100%;
+    width: 60px;
+    font-size: 20pt;
+}
+.weapon{
+    background: url(image/man1.png) no-repeat center/cover;
+}
+.opponent{
+    background: url(image/dragonm.png) no-repeat center/cover;
+}
+.ally{
+    background: url(image/kkkk.png) no-repeat center/cover;
+}
+.bang{
+    background: url(image/uuuuu.png) no-repeat center/cover;
+}

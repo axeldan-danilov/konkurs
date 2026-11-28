@@ -1,0 +1,116 @@
+body{
+    background: url(image/fon.png) no-repeat center/cover fixed;
+    user-select: none;
+    color: #ffffff; /* Цвет текста */
+    text-shadow: 1px 0 1px #000, 
+    0 1px 1px #000, 
+    -1px 0 1px #000, 
+    0 -1px 1px #000;
+    font-weight: bold;
+    overflow: hidden;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    border: 5px solid;
+    border-color: black black red black;
+    background: radial-gradient(white,lightblue);
+    border-radius: 50%;
+}
+#schet{
+    position: absolute;
+    right: 2%;
+    top: 5%;
+    background: url(image/pod1.png) no-repeat center/cover;
+    width: 15%;
+    aspect-ratio: 1;
+    font-size: 40pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.krug{
+    background: url(image/podarki2.png) no-repeat center/cover;
+}
+.otrez{
+    background: url(image/posoh1.png) no-repeat center/cover;
+}
+.treug{
+    background: url(image/elka.png) no-repeat center/cover;
+}
+.kyub{
+    background: url(image/kyub.png) no-repeat center/cover;
+}
+.pramoygolnik{
+    background: url(image/pramoygolnik.png) no-repeat center/cover;
+}
+.romb{
+    background: url(image/romb.png) no-repeat center/cover;
+}
+.posst{
+    background: url(image/posst.png) no-repeat center/cover;
+}
+.owal{
+    background: url(image/owal.png) no-repeat center/cover;
+}
+.dedMoroz{
+    position: absolute;
+    width: 10%;
+    aspect-ratio: 1;
+    background: url(image/dedMoroz.png) no-repeat center/cover;
+    right: 2%;
+    bottom: 0;
+    animation-name: dedMoroz;
+    animation-duration: 5s;
+    animation-fill-mode: forwards;
+}
+.dedMoroz1{
+    scale: 3;
+    bottom: 10%;
+    animation-name: dedMoroz1;
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+}
+@keyframes dedMoroz{
+    from{
+        scale: 1;
+    }
+    to{
+        scale: 3;
+        bottom: 10%;
+    }
+}
+@keyframes dedMoroz1{
+    0%{
+        transform: rotate(0deg);
+    }
+    35%{
+        transform: rotate(1deg);
+    }
+    70%{
+        transform: rotate(-1deg);
+    }
+    100%{
+        transform: rotate(0deg);
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="../css/regLogin.css" />
+		<link rel="stylesheet" href="../css/snow.css" />
+		<script src="../js/post_json_ajax_mysql.js"></script>
+		<script src="../js/cookie.js"></script>
+		<script src="../js/f_result.js"></script>
+		<title>Регистрация и Авторизация</title>
+	</head>
+
+	<body>
+		<div id="snow_scene"></div>
+		<script src="../js/snow.js"></script>
+		<div class="content">
+			<div class="container" id="container">
+				<div class="form-container application">
+					<form>
+						<h1>Регистрация аккаунта</h1>
+						<input type="text" placeholder="Логин(Имя)" class="username" />
+						<input type="text" placeholder="Фамилия" class="sirname1" />
+						<input type="password" placeholder="Пароль" class="password" />
+						<input type="text" placeholder="Класс" class="classroom" />
+						<div class="outputreg"></div>
+						<button class="btn-signup">Зарегистрироваться</button>
+					</form>
+				</div>
+				<div class="form-container sign-in" id="login-for-index">
+					<form>
+						<h1>Войти в аккаунт</h1>
+						<input
+							type="text"
+							placeholder="Логин(Имя)"
+							class="login-username"
+						/>
+						<input
+							type="password"
+							placeholder="Пароль"
+							class="login-password"
+						/>
+						<a href="profile.html"><button class="btn-login">Войти</button></a>
+						<div class="alter"></div>
+					</form>
+				</div>
+				<div class="toggle-container">
+					<div class="toggle">
+						<div class="toggle-panel toggle-left">
+							<div class="left__logo">
+								<!-- <img src="assets/logo.png" alt="" class="logo" /> -->
+								<div class="toggle-logo"><a href="/">Secret Santa</a></div>
+							</div>
+							<button class="hidden" id="send">Зарегистрироваться</button>
+						</div>
+						<div class="toggle-panel toggle-right">
+							<div class="right__logo">
+								<!-- <img src="assets/logo.png" alt="" class="logo" /> -->
+								<div class="toggle-logo"><a href="/">Secret Santa</a></div>
+							</div>
+							<button class="hidden" id="login">Войти</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="../js/reg.js"></script>
+		<script src="../js/log.js"></script>
+		<script src="../js/slider.js"></script>
+	</body>
+</html>

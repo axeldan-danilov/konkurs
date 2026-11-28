@@ -1,0 +1,228 @@
+html,
+body{
+    overflow: hidden;
+    margin: 0 auto;
+    padding: 0;
+}
+body{
+    background: url(images/fon.png) no-repeat center/cover fixed;
+    user-select: none;
+}
+#scene1{
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+.personaj{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: url(images/default.png) no-repeat center/cover;
+    scale: 1.1;
+}
+.fly{
+    background: url(images/fly.png) no-repeat center/cover
+}
+.block{
+    background: url(images/block2.png) no-repeat center/cover;
+}
+.block1{
+    background: url(images/ice.png) no-repeat center/cover;
+}
+.block2{
+    background: url(images/ice1.png) no-repeat center/cover;
+}
+.block3{
+    background: url(images/block.png) no-repeat center/cover;
+}
+.fish{
+    background: url(images/fish.gif) no-repeat center/cover;
+}
+.thanks{
+    background: url(images/thanks.gif) no-repeat center/cover;
+    border-radius: 50%;
+}
+.hero{
+    background: url(images/bear.gif) no-repeat center/cover;
+}
+.opponent{
+    background: url(images/opponent.gif) no-repeat center/cover;
+}
+.hero_stop{
+    background: url(images/bear_stop.gif) no-repeat center/cover;
+}
+.hero_jump{
+    background: url(images/bear.png) no-repeat center/cover;
+}
+.spawn{
+    background: url(images/spawn.gif) no-repeat center/cover;
+}
+.taking_damage{
+    animation-name: taking_damage;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+}
+@keyframes taking_damage{
+    to{
+        opacity: 0;
+    }
+    from{
+        opacity: 1;
+    }
+}
+#hp1{
+    position: absolute;
+    left: 1%;
+    top: 1%;
+    width: 150px;
+    height: 50px;
+    background: url(images/hp.gif) repeat-x left/contain;
+}
+#bonus{
+    position: absolute;
+    right: 1%;
+    top: 1%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: url(images/thanks1.png) no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70pt;    
+    color: white;
+    text-shadow: -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+.scroll{
+    position: absolute;
+    left: 50%;
+    bottom: 10%;
+    margin-left: -23%;
+    z-index: -1;
+    width: 52%;
+    height: 10%;
+    background-color: crimson;
+}
+#preloader{
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+.image,
+.text{
+    position: relative;
+    border: 1px solid black;
+    height: 60%;
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+.pre{
+    position: absolute;
+    left: -1000px;
+    width: 90px;
+    display: block;
+}
+
+/* ===== МЕНЮ ===== */
+.menu {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 9999;
+}
+
+.menu.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.menu-content {
+    text-align: center;
+    color: white;
+    font-family: 'Russo One', sans-serif;
+    animation: fadeIn 0.5s ease;
+}
+
+.start-image {
+    width: 250px;
+    height: 150px;
+    margin: 0 auto 20px;
+    background: url(images/banner.png) center/cover no-repeat;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+}
+
+.snow-title {
+    font-size: 42px;
+    text-shadow: 0 0 10px white, 0 0 20px #00d4ff;
+}
+
+.snow-text {
+    margin-bottom: 20px;
+    font-size: 18px;
+    max-width: 90%;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+.snow-btn {
+    padding: 12px 30px;
+    margin: 10px;
+    font-size: 18px;
+    border: 2px solid #aeefff;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #e0f7ff, #b3ecff);
+    color: #003344;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.snow-btn:hover {
+    background: linear-gradient(145deg, #ffffff, #d9faff);
+    transform: scale(1.08);
+}
+
+.restart-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.wall{
+    background: url(images/wall.png) no-repeat center/cover;
+    filter: brightness(1.5);
+}
+.walltp{
+    background: url(images/wall.png) no-repeat center/cover;
+    opacity: 0.9;
+    z-index: -5;
+}
+.door{
+    background: url(images/door.png) no-repeat center/cover;
+}

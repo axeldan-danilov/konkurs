@@ -1,0 +1,146 @@
+body 
+{
+	background-image: url("2.jpg");
+	background-size: 100%;
+}
+#d1
+{
+	width: 300px;
+	height: 300px;
+	position: absolute; 
+	/*позиционирование относительно левой верхней точки*/;
+	left: 100px; /*отступ слева*/;
+	top: 50px; /*отступ сверху*/;
+	border:1px solid rgb(43, 104, 235) /*рамка: тодщина, стиль(сплошная линия), цвет*/;
+	padding: 10px /*отступ от края рамки внутрь*/;
+	text-align: center; /*выравнивание по центру*/
+	font-size:20px;
+	font-weight: bold
+}
+#dil
+{
+	width: 300px;
+	height: 50px;
+	position: absolute; 
+	/*позиционирование относительно левой верхней точки*/;
+	left: 495px; /*отступ слева*/;
+	top: 10px; /*отступ сверху*/;
+	padding: 10px /*отступ от края рамки внутрь*/;
+	text-align: center; /*выравнивание по центру*/
+	padding: 20px;
+	color:#ffffff;
+	font-size:30px;
+	font-weight: bold
+}
+	
+#pit 
+{
+		width: 280px;
+		height: 500px;
+		text-align: center;
+		padding: 15px;
+		border: 3px solid #0000cc;
+		border-radius: 10px;
+		color:#ffffff;
+		display: none;
+		position: absolute;
+		top: 300px;
+		right: 0;
+		bottom: 0;
+		left: 410px;
+		margin: auto;
+		font-size:15px;
+}
+#pit:target {display: block;}
+.close 
+{
+		display: inline-block;
+		border: 1px solid #0000cc;
+		color: #0000cc;
+		padding: 0 12px;
+		margin: 10px;
+		text-decoration: none;
+		background: #f2f2f2;
+		
+		cursor:pointer;
+}
+.close:hover {background: #e6e6ff;}
+
+	
+#sr 
+{
+		width: 280px;
+		height: 500px;
+		text-align: center;
+		padding: 15px;
+		border: 3px solid #0000cc;
+		border-radius: 10px;
+		color:#ffffff;
+		font-size:15px;
+		display: none;
+		position: absolute;
+		top: 300px;
+		right: 0;
+		bottom: 0;
+		left: 410px;
+		margin: auto;
+}
+#sr:target {display: block;}
+.close 
+{
+		display: inline-block;
+		border: 1px solid #0000cc;
+		color: #0000cc;
+		padding: 0 12px;
+		margin: 10px;
+		text-decoration: none;
+		background: #f2f2f2;
+		font-size: 14pt;
+		cursor:pointer;
+}
+.close:hover {background: #e6e6ff;}
+
+#vn 
+{
+		width: 280px;
+		height: 500px;
+		text-align: center;
+		padding: 15px;
+		border: 3px solid #0000cc;
+		border-radius: 10px;
+		color:#ffffff;
+		font-size:15px;
+		display: none;
+		position: absolute;
+		top: 300px;
+		right: 0;
+		bottom: 0;
+		left: 410px;
+		margin: auto;
+}
+#vn:target {display: block;}
+.close 
+{
+		display: inline-block;
+		border: 1px solid #0000cc;
+		color: #0000cc;
+		padding: 0 12px;
+		margin: 10px;
+		text-decoration: none;
+		background: #f2f2f2;
+		cursor:pointer;
+}
+.close:hover {background: #e6e6ff;}
+	
+#g
+{
+		padding-top: 25px;
+		padding-left: 95px;
+		height: 500px;
+}
+	
+	
+	
+	
+	
+	

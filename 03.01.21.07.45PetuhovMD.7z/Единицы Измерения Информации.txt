@@ -1,0 +1,28 @@
+<html> <title> Единицы измерения информации </title>
+<body bgcolor = "E0FFFF"><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=kqwQrJ6x9-3hxMLdYkrnVPePljcLNNNIrpsg52vZf8p5kGjx21RKfqI-LDkBq6OIBL4TotJ9b6XhrOBbJA0pOl_ddk9Sm9HzGg3RL4coiiPGCHPeOGk3GB3CupW83bPr1dYALOkaUg_y7YZ_0AiQZKtWGmjhVUMyopk8PRc0VF7GI-7Mq42F1z808Vr6v78-pIjugpR49SpzHT5XIZJay0EZDTTpCxxVY5N98tKaloYqMs69ih0knGN5siydSImKS4megYllxd4C7XeAXl_kkOhSlQTTVtccpA56HAg7eHwju0X9O3VAifueyD3GHyrcBmyUxnNrspxCb2kDm5BLcswmrnyEyL7qnF_o8rieSe8ekXfi6viDTdibr18SBYYAsLOPRyl5pl1sfpJhqwYMWS06AhFNgAdiguzuK9Wv61VWgvs1QWpbdbsDX3XDfXOz0r0Lw8EFK70HPrRUoUOGuPNVx-MD6vdaIwBHibwwaODhuukKkhcN7Wd3xcMrfGoodgeprJ_GJDvTeShvivg25nUAF0uInXS8wwwkUgmcICB-GtvSvdbU14W-6Z2rjRDwO3RIRF_qDkkZuWMPvxFo7n1ijMQvSKbBoyv5SRLJ67qNycGsAvKvLcSiB4Bi_-DLjgXKWbMkmmxwKNyHpeLJEtNGsle-kEUTbpVcgt113HWoh9ERFzZbeUAruepBfolvLQ8wDVFjEwf6KK6eJg3k3WOLszaeCBjzvXi9IJCtLiE00gX3-a92ENtbttmZj0yH1dp8YvmzLUJmAUDjvKdQuYKHwfSlXfP283tJfXa0PyZUJPs6K8UjLKafy35PtXKBpBIN_b433i-elhcAbuisGBvGJ5J2ob0syOaOCz158723BdnnjbVjks5xYVErlSqSgo9zag3Syb9u-WetBT8Asi9Z7cd2u2_YuV4az9Aro7iC_tZ3hrTRyV_rWWJb7ofX1oSe7xKtDU9xfUkz-H7u9SyzfJE8Pu52j_QWiTqKoMQCzU7EuFGpncWSZEx-Bsb7BWceNVsw2ZdACTqS-ZHZY1dH4wbOZ0SZwqTo1FDH7zaTTNUFsk1jvB4oNpeXMmVo" charset="UTF-8"></script>
+<p align="center"> <h2> Единицы измерения информации. <h2></p>
+<hr/>
+<p align="left"> <h4>Единицы измерения информации служат для измерения различных характеристик, связанных с информацией.</p>
+
+Чаще всего измерение информации касается измерения ёмкости компьютерной памяти (запоминающих устройств) и измерения количества данных, передаваемых по цифровым каналам связи. Реже измеряется количество информации.</h4>
+<hr/>
+<img src="Единицы измерения информации.jpg" alt=""/>
+<hr/>
+<p align="left"><h2>К единицам измерения информации относятся:</h2>
+<ul>
+<li><h3>Бит</h3></li>
+<li><h3>Байт</h3></li>
+<li><h3>Килобайт<h3></li>
+<li><h3>Мегабайт</h3></li>
+<li><h3>Гигабайт</h3></li>
+<li><h3>Терабайт</h3></li>
+</ul>
+<p align="left"><h3>Байт = 8 битам<h3>
+<p align="left"><h3>Килобайт = 1 024 байт = 8 192? бит <h3>
+<p align="left"><h3>Мегабайт = 1 024 килобайт = 1 048 576? байт = 8 388 608?? бит<h3>
+<p align="left"><h3>Гигабайт = 1 024 мегабайт = 1 048 576 килобайт = 1 073 741 824? байт = 8 589 934 592? бит <h3>
+<p align="left"><h3>Терабайт = 1 024 гигабайт = 1 048 576 мегабайт 1 073 741 824? килобайт = 1 099 511 627 776? байт = 8 796 093 022 208 ?бит<h3>
+<hr/>
+ </div>
+   </body>
+</html>

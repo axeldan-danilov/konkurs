@@ -1,0 +1,148 @@
+﻿@font-face {
+    font-family: 'Neue Machina';
+    src: url('NeueMachina-Light.eot');
+    src: local('Neue Machina Light'), local('NeueMachina-Light'),
+        url('NeueMachina-Light.eot?#iefix') format('embedded-opentype'),
+        url('NeueMachina-Light.woff2') format('woff2'),
+        url('NeueMachina-Light.woff') format('woff'),
+        url('NeueMachina-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+*{
+	font-family: 'Neue Machina';
+}
+h1{
+	background-color: #FF7F50;
+	text-align: center;
+	border: 2px solid;
+	border-color: #FF6347;
+	font-size: 40;
+	border-radius: 15px;
+	opacity: 0.8;
+}
+body{
+	background: url(fongp.png);
+	font-size: 27;
+}
+h2{
+	text-align: center;
+	font-size: 30;
+}
+p{
+	text-align: center;
+	font-size: 27;
+}
+.figure{
+	margin: 5px 5px 5px 5px;
+	padding: 3px;
+	width: 300px;
+	height: 300px;
+	background: #FF7F50;
+	border: 1px solid #FF6347;
+	border-radius: 15px;
+}
+#triangle{
+	float: left;
+	margin-left: 8%;
+}
+#paral{
+	float: left;
+}
+a:hover{
+	color: white;
+}
+a{
+	color: black;
+	text-decoration: none;
+}
+.menu{
+	margin: 5px 5px 5px 5px;
+	padding: 3px;
+	width: 200px;
+	height: 80px;
+	background: #FF7F50;
+	border: 1px solid #FF6347;
+	border-radius: 15px;
+	float: left;
+}
+#one{
+	margin-left: 33%;
+}
+#two{
+	margin-left: 39%;
+}
+#photo{
+	text-align: center;
+	margin-top: 7%;
+}
+div{
+	opacity: 0.85;
+}
+nav{
+	 margin-top: -40px;
+	margin-left: -1%;
+	padding-bottom: 50px;
+}
+.topnav a{
+	color: black;  
+	text-align: center;
+	padding: 12px 16px;
+	font-size: 20px;
+	font-weight: bold;
+	margin-left: 50%;
+	text-decoration: none;
+}
+.topnav a:hover{
+	border-bottom: 3px solid #FFFFFF;
+	color: white;
+}
+.topnav .icon{
+	display: none;
+}
+
+@media screen and (max-width: 1000px) {
+	nav{
+		margin-left: 20%;
+	}
+}
+@media screen and (max-width: 1105px) {
+	nav{
+		margin-left: 10%;
+	}
+}
+
+@media screen and (max-width: 2000px) {
+	.topnav a{
+		display: none;
+		text-decoration: none;
+	}
+	.topnav a.icon{
+		float: right;
+		margin-top: -17px;
+		display: block;
+		color: black;
+		font-size: 30px;
+	}
+	nav{
+		width: 100%;
+	}
+	.topnav.responsive{
+		position: relative;
+		top: 50px;
+		left: -200px;
+	}
+	header .topnav.responsive{
+		height: 340px;
+	}
+	.topnav.responsive a.icon{
+		position: absolute;
+		top: -50px;
+		right: -200px;
+	}
+	.topnav.responsive a{
+		float: none;
+		display: block;
+		text-align: left;
+	}
+}

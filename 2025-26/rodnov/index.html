@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <!-- Базовый класс всех объектов -->
+    <script src="js/class0.js"></script>
+
+    <!-- Классы движения и врагов -->
+    <script src="js/class_move.js"></script>
+    <script src="js/class_opponent.js"></script>
+    <script src="js/class_opponent01.js"></script>
+
+    <!-- Класс снаряда игрока -->
+    <script src="js/class_ally.js"></script>
+
+    <!-- Вспомогательные функции -->
+    <script src="js/default_function.js"></script>
+
+    <title>Математический Шутер</title>
+</head>
+<body>
+    <!-- Приветственный экран -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-container">
+        
+            <h1>▓ Математический протокол ▓</h1>
+            
+            <div class="welcome-message">
+                <p>Добро пожаловать, юный математик!</p>
+                <p>Твоя миссия - защитить галактику от вторжения космических кораблей!</p>
+            </div>
+            
+            <div class="game-rules">
+                <h2>📋 Правила игры:</h2>
+                <div class="rule-item">
+                    <span class="rule-icon">▣</span>
+                    <span>Стреляй только в корабли с <span class="correct-example">верными</span> примерами</span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">▢</span>
+                    <span>Избегай кораблей с <span class="incorrect-example">неверными</span> примерами</span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">＋</span>
+                    <span>За верный выстрел: <span class="score-up">+1 балл</span></span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">－</span>
+                    <span>За ошибочный выстрел: <span class="score-down">-1 балл</span></span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">⌛ Ограничение времени</span>
+                    <span>Быстро решай примеры в уме!</span>
+                </div>
+                <div class="controls-info">
+                    <h3>Условия игры</h3>
+                    <p>▣ Уничтожай узлы с корректными вычислениями</p>
+                    <p>▢ Ошибочные действия приводят к потере ресурсов</p>
+                    <p>＋ За корректное вычисление система начисляет балл</p>
+                    <p>⌛ Время миссии ограничено</p>
+
+                </div>
+            </div>
+            
+            <div class="example-showcase">
+                <h3>Примеры целей:</h3>
+                <div class="example correct">
+                    <span class="example-text">5 + 3 = 8</span>
+                    <span class="example-label">✅ ВЕРНО - стреляй!</span>
+                </div>
+                <div class="example incorrect">
+                    <span class="example-text">7 × 2 = 15</span>
+                    <span class="example-label">❌ НЕВЕРНО - избегай!</span>
+                </div>
+            </div>
+            
+            <div class="motivation">
+                <p>💪 Тренируй математику и реакцию!</p>
+                <p>🌟 Стань лучшим математическим пилотом вселенной!</p>
+            </div>
+            
+            <div class="controls-info">
+                <h3>🎮 Управление:</h3>
+                <p>• Движение: с помощью мышки</p>
+                <p>• Стрельба: пробел или клик мышью</p>
+                <p>• Начать игру: нажми кнопку ниже</p>
+            </div>
+            <button class="start-button" onclick="openLore()">
+                ПРЕДЫСТОРИЯ
+            </button>
+
+            <button id="start-game-btn" class="start-button" onclick="startGame()">
+                НАЧАТЬ ПОЛЕТ!
+            </button>
+            
+            <div class="teacher-note">
+                <p><small>Игра разработана для тренировки устного счета и логического мышления.</small></p>
+            </div>
+        </div>
+    </div>
+    <div id="gameover-screen" class="welcome-overlay" style="display:none;">
+    <div class="welcome-container">
+        <h1>☠ GAME OVER ☠</h1>
+        <div class="system-info">
+    <h3>📡 Сводка системы</h3>
+
+    <p>🧠 <b>Этапы обучения</b> меняются автоматически по времени.</p>
+    <p>⏱ <b>Таймер</b> ограничивает длительность миссии.</p>
+    <p>❤️ <b>Жизни</b> теряются, если пропустить верный пример.</p>
+</div>
+
+        <div class="welcome-message">
+            <p>Система зафиксировала потерю всех жизней.</p>
+            <p>Верные примеры нельзя игнорировать.</p>
+        </div>
+
+        <div class="controls-info">
+            <h3>Твой результат:</h3>
+            <p>Очки: <span id="final-score">0</span></p>
+        </div>
+
+        <button class="start-button" onclick="restartGame()">
+            🔄 Попробовать снова
+        </button>
+
+        <button class="start-button" onclick="goToMenu()">
+            🏠 На главную
+        </button>
+    </div>
+</div>
+<!-- Экран окончания по времени -->
+<div id="timeout-screen" class="welcome-overlay" style="display:none;">
+    <div class="welcome-container">
+        <div class="system-info">
+    <h3>📡 Сводка системы</h3>
+
+    <p>🧠 <b>Этапы обучения</b> меняются автоматически по времени.</p>
+    <p>⏱ <b>Таймер</b> ограничивает длительность миссии.</p>
+    <p>❤️ <b>Жизни</b> теряются, если пропустить верный пример.</p>
+</div>
+        <h1>⏱ ВРЕМЯ ВЫШЛО ⏱</h1>
+
+        <div class="welcome-message">
+           <p>Миссия завершена по таймеру.</p>
+            <p>Оценка навыков устного счёта завершена.</p>
+        </div>
+
+        <div class="controls-info">
+            <h3>Твой результат:</h3>
+            <p>Очки: <span id="final-score-time">0</span></p>
+        </div>
+
+        <button class="start-button" onclick="restartGame()">
+            🔄 Попробовать снова
+        </button>
+
+        <button class="start-button" onclick="goToMenu()">
+            🏠 На главную
+        </button>
+    </div>
+</div>
+    <div id="zadanie"></div>
+    <div id="scene1"></div>
+    <div id="schet" class="personaj">0</div>
+    <div id="life">❤ ❤ ❤</div>
+    <div id="timer">⏱ 60</div>
+    <div id="zone-info">Этап: Сложение до 20</div>
+    <div id="preloader" class="personaj" onclick="f_preloader()">Начало игры.</div>
+    <!-- Экран победы -->
+<div id="win-screen" class="welcome-overlay" style="display:none;">
+    <div class="welcome-container">
+
+        <h1>СИСТЕМА СТАБИЛИЗИРОВАНА</h1>
+
+        <div class="welcome-message">
+            <p>Все критические вычислительные узлы очищены.</p>
+            <p>Математический порядок восстановлен.</p>
+        </div>
+
+        <div class="system-info">
+            <h3>ИТОГ МИССИИ</h3>
+            <p>Очищенные узлы: <b><span id="final-score-win">0</span></b></p>
+            <p>Оставшиеся ресурсы: <b><span id="final-life-win">0</span></b></p>
+        </div>
+
+        <button class="start-button" onclick="restartGame()">
+            ПЕРЕЗАПУСТИТЬ ПРОТОКОЛ
+        </button>
+
+        <button class="start-button" onclick="goToMenu()">
+            ЦЕНТР УПРАВЛЕНИЯ
+        </button>
+
+    </div>
+</div>
+<!-- Экран лора -->
+<div id="lore-screen" class="welcome-overlay" style="display:none;">
+    <div class="welcome-container">
+
+        <h1>ПРЕДЫСТОРИЯ</h1>
+
+        <div class="welcome-message">
+            <p>Когда-то математика была основой мира.</p>
+            <p>Но люди перестали считать. Перестали проверять.</p>
+            <p>Ошибки в вычислениях разрушили инфраструктуру.</p>
+            <p>Мир пал не из-за войны — а из-за неверных расчётов.</p>
+        </div>
+
+        <div class="system-info">
+            <p>
+                Ты — оператор последнего вычислительного дрона.
+                Твоя задача — находить и устранять искажённые
+                математические узлы.
+            </p>
+        </div>
+
+        <button class="start-button" onclick="closeLore()">
+            НАЗАД
+        </button>
+
+    </div>
+</div>
+
+    <script src="js/prog.js"></script>
+    
+    <script>
+        function startGame() {
+            // Скрываем приветственный экран
+            document.getElementById('welcome-screen').style.display = 'none';
+            // Запускаем игру
+            f_preloader();
+        }
+        
+        // Показываем приветственный экран при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('preloader').style.display = 'none';
+            document.getElementById('welcome-screen').style.display = 'block';
+        });
+    </script>
+    <script>
+        function restartGame(){
+            location.reload();
+}
+
+        function goToMenu(){
+            document.getElementById('gameover-screen').style.display = 'none';
+            document.getElementById('welcome-screen').style.display = 'block';
+}
+    </script>    
+</body>
+</html>

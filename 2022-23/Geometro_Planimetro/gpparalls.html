@@ -1,0 +1,39 @@
+﻿<html>
+<head>
+<meta charset="UTF-8">
+	<title>Geometro-pedro</title>
+	<link rel="stylesheet" href="gpglav.css">
+	<link type="image/x-icon" href="logo.png" rel="shortcut icon">
+</head>
+<body>
+	<h1><a href="gpglav.html">Geometro-Planimetro</a></div>
+		<nav>
+			<div class="topnav" id="myTopnav">
+				<a href="gpglav.html">Главная</a>
+				<a href="gptriangles.html">Треугольник</a>
+				<a href="gpparalls.html">Параллелограмм</a>
+				<a href="gpkrugs.html">Круг</a>
+				<a href="gppryams.html">Прямоугольник</a>
+				<a href="gptraps.html">Трапеция</a>
+				<a href="#" id="menu" class="icon">&#9776;</a>
+			</div>
+		</nav>
+	</h1>
+	<h2>Площадь параллелограмма</h2>
+	<h2>Выберете, что хотите найти:</h2>
+	<a href="gpparalls.html"><div class="menu" id="two"><p align="center">Площадь</p></div></a>
+	<a href="gpparallp.html"><div class="menu"><p align="center">Периметр</p></div></a>
+	<p id="photo"><img src="параллелограмм.png" width="300" height="300"></p>
+<form oninput="result.value=(a.value*h.value)">
+Площадь через основание и высоту: <input type="number" id='a' placeholder="Основание">
+<input type="number" id="h" placeholder="Высота"> Ответ:
+<output type="number" name="result">0</output>
+</form>
+<form oninput="result.value=((a.value*b.value)*(Math.sin((x.value*(Math.PI))/180)))">
+Площадь через основание, сторону и угол между ними: <input type="number" id='a' placeholder="Основание">
+<input type="number" id="b" placeholder="Боковая сторона">
+<input type="number" id="x" placeholder="Угол между сторонами"> Ответ:
+<output type="number" name="result">0</output>
+</form>
+	<script src="adap.js"></script>
+</html>

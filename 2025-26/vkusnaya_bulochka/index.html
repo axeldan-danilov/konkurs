@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вкусная булочка - Кофейня</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        p {
+            text-indent: 10px;
+        }
+    </style>
+    <style>
+        img {
+    border: 3px solid #220000;
+        }
+    </style>
+    
+</head>
+
+<body>
+
+   
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <h2>Вкусная булочка</h2>
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Главная</a></li>
+
+                <li><a href="#about">О нас</a></li>
+
+                <li><a href="#menu">Меню</a></li>
+
+                <li><a href="#contact">Контакты</a></li>
+
+            </ul>
+
+            <div class="hamburger">
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>Наслаждайтесь идеальной чашкой кофе</h1>
+
+            <p>Свежеобжаренные зерна и искусство приготовления</p>
+            <marquee behavior="scroll" direction="left">Приходите в нашу кофейню</marquee>
+            <button class="cta-button">Заказать сейчас</button>
+
+        </div>
+
+    </section>
+
+
+
+  
+
+    <section id="about" class="about">
+
+        <div class="container">
+
+            <h2>О нашей кофейне</h2>
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <p>Мы создаем уникальные кофейные напитки с 2015 года. Наша философия - качество, свежесть и внимание к деталям.</p>
+                    <ul>
+
+                        <li>✓ Собственная обжарка зёрен</li>
+
+                        <li>✓ Органические продукты</li>
+
+                        <li>✓ Профессиональные бариста</li>
+
+                        <li>✓ Уютная атмосфера</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="about-image">
+
+                    <img src="https://abrakadabra.fun/uploads/posts/2022-12/thumbs/1670329212_3-abrakadabra-fun-p-estetichnie-kafe-6.jpg" alt="Интерьер кофейни">
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+  
+
+    <section id="menu" class="menu">
+
+        <div class="container">
+
+            <h2>Наше меню</h2>
+
+            <div class="menu-categories">
+
+                <button class="category-btn active" data-category="coffee">Кофе</button>
+
+                <button class="category-btn" data-category="tea">Чай</button>
+
+                <button class="category-btn" data-category="desserts">Десерты</button>
+
+            </div>
+
+            <div class="menu-items">
+
+                <!-- Кофе -->
+
+                <div class="menu-category active" id="coffee">
+
+                    <div class="menu-item">
+
+                        <h3>Эспрессо</h3>
+
+                        <p>Классический крепкий кофе</p>
+
+                        <span class="price">180 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Капучино</h3>
+
+                        <p>Эспрессо с молочной пенкой</p>
+
+                        <span class="price">220 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Латте</h3>
+
+                        <p>Нежный кофе с молоком</p>
+
+                        <span class="price">240 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Американо</h3>
+
+                        <p>Эспрессо с горячей водой</p>
+
+                        <span class="price">190 ₽</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Чай -->
+
+                <div class="menu-category" id="tea">
+
+                    <div class="menu-item">
+
+                        <h3>Черный чай</h3>
+
+                        <p>Ассам или Эрл Грей</p>
+
+                        <span class="price">150 ₽</span>
+
+                    </div>
+                    <div class="menu-item">
+
+                        <h3>Зеленый чай</h3>
+
+                        <p>Сенча или Жасминовый</p>
+
+                        <span class="price">160 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Травяной чай</h3>
+
+                        <p>Ромашка, Мята, Ройбуш</p>
+
+                        <span class="price">170 ₽</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Десерты -->
+
+                <div class="menu-category" id="desserts">
+
+                    <div class="menu-item">
+
+                        <h3>Тирамису</h3>
+
+                        <p>Классический итальянский десерт</p>
+
+                        <span class="price">280 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Чизкейк</h3>
+
+                        <p>Нью-Йоркский стиль</p>
+
+                        <span class="price">260 ₽</span>
+
+                    </div>
+
+                    <div class="menu-item">
+
+                        <h3>Круассан</h3>
+
+                        <p>С маслом или шоколадом</p>
+
+                        <span class="price">120 ₽</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Футер -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>&copy; 2025 "Вкусная булочка". Все права защищены.</p>
+
+            <div class="social-links">
+
+                <a href="#">Вконтакте</a>
+
+                <a href="#">Телеграмм</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

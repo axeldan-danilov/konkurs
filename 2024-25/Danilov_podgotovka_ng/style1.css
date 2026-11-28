@@ -1,0 +1,19 @@
+.weapon{
+    background: url(image/weapon.png) no-repeat center/cover;
+    border: none;
+}
+.ally{
+    background: url(image/ally.png) no-repeat center/cover;
+    border: none;
+}
+.ally1{
+    background: url(image/ally1.png) no-repeat center/cover;
+    border: none;
+}
+.zadanie{
+    background: url(image/snow.png) no-repeat center/cover;
+}
+.bang{
+    border: none;
+    background: none;
+}

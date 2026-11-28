@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Морозный кризис: Спасение Нового года</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Главное меню -->
+    <div id="main-menu">
+        <h1>Морозный кризис: Спасение Нового года</h1>
+        <button id="start-game">Новая игра</button>        
+    </div>
+
+    <!-- Экран с историей -->
+    <div id="story-screen" style="display: none;">
+        <h2>История</h2>
+        <p>
+            В далёком северном лесу, где снег искрится под светом звёзд, жил добрый Дед Мороз. Он с нетерпением готовился к самому волшебному празднику — Новому году. 
+            Но однажды злые тролли, завидуя его радости, наложили на него злые чары. Они лишили Деда Мороза всех красок, и он застыл на месте, словно ледяная статуя. 
+            Теперь он не может отправиться в путь, чтобы разносить подарки детям!
+            Чтобы не испортить Новый год и вернуть Деду Морозу краски, Вам необходимо решить математические задачи, поймать правильные ответы и волшебной кисточкой раскрасить Деда Мороза. 
+        </p>
+        <button id="start-after-story">Начать игру</button>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-wrapper">
+        <!-- Контейнер для игры -->
+        <div id="game-container" style="display: none;">
+            <!-- Игрок (Дед Мороз) -->
+            <div id="santa">
+                <img src="image/kisti.png" alt="Дед Мороз">
+            </div>
+            <!-- Математическая задача -->
+            <div id="math-problem"></div>
+        </div>
+
+        <!-- Информация о игре -->
+        <div id="game-info" style="display: none;">
+            <!-- Уровень -->
+            <div id="level">Уровень: 1</div>
+            <!-- Прогресс -->
+            <div id="progress-container">
+                <div class="progress-item">
+                    <img class="progress-image" src="image/shapka.png" alt="Прогресс">
+                    <div class="progress-overlay"></div>
+                </div>
+            </div>
+            <!-- Здоровье -->
+            <div id="health-container">
+                <img src="image/heart.png" alt="Здоровье" class="health-image">
+                <img src="image/heart.png" alt="Здоровье" class="health-image">
+                <img src="image/heart.png" alt="Здоровье" class="health-image">
+                <img src="image/heart.png" alt="Здоровье" class="health-image">
+                <img src="image/heart.png" alt="Здоровье" class="health-image">
+            </div>
+            <!-- Картинка под сердцами -->
+            <div id="life-image-container">
+                <img id="life-image" src="image/d1.png" class="life-image">
+            </div>
+        </div>
+
+        <!-- Сообщение о завершении уровня -->
+        <div id="level-complete-message" style="display: none;">
+            <h2>Уровень пройден!</h2>
+            <button id="next-level-button">Следующий уровень</button>
+        </div>
+
+        <!-- Сообщение о проигрыше -->
+        <div id="game-over-message" style="display: none;">
+            <h2>Увы! Жизни кончились.</h2>
+            <button id="retry-level-button">Повторить уровень</button>
+        </div>
+
+        <!-- Сообщение о завершении игры -->
+        <div id="game-complete-message" style="display: none;">
+            <h2>Игра завершена!</h2>
+            <button id="restart-game-button">Начать заново</button>
+        </div>
+
+        <!-- Финальная история -->
+        <div id="final-story-screen" style="display: none;">
+            <h2>Победа!</h2>
+            <p>
+                Вы успешно справились со всеми задачами и помогли Деду Морозу успеть к детям вовремя! Теперь дети смогут получить свои долгожданные подарки,
+                а Новый год будет спасен. Спасибо за помощь, Вы настоящий герой!
+            </p>
+            <!-- Добавляем картинку -->
+            <div id="final-image-container">
+                <img src="image/d6.png" alt="Победа!">
+            </div>
+            <button id="restart-after-final-story">Начать заново</button>
+        </div>
+    </div>
+
+    <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

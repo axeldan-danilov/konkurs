@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/post_json_ajax_mysql.js"></script>
+    <title>Главная</title>
+</head>
+<body>
+    <div id="load_gif"></div>
+    <div class="screen" id="screen1">
+        <div id="screen2">
+            <div id="search" onclick="f_find(event)">Найти
+                <div class="lupa"></div>
+            </div>
+        </div>
+        <div id="screen3">
+            <div class="a1" id="a2"><b>Все ингредиенты</b></div>
+            <div class="a1" id="a3"><b>Выбранные</b>
+                <div class="cross"></div>
+            </div>
+        </div>
+        <div class="screen4" id="screen4">
+            <div class="table_name"><b>Найденные рецепты</b></div>
+            <div id="screen5"></div>
+        </div>
+        <div id="screen6" hidden=true>
+            <div id="head_"></div>
+            <div class="close_" onclick="screen6.hidden = true;"></div>
+            <div id="screen7"></div>
+            <div id="ph1"></div>
+        </div>
+        
+    </div>
+    <script src="js/snowflakes.js"></script>
+    <script src="js/prog1.js"></script>
+</body>
+</html>

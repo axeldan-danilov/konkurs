@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="js/class0.js"></script>
+    <script src="js/class_cannon.js"></script>
+    <script src="js/class_hat.js"></script>
+    <script src="js/class_snow.js"></script>
+    <script src="js/class_lasercannon.js"></script>
+    <script src="js/class_saw.js"></script>
+    <script src="js/class_scrap.js"></script>
+    <script src="js/class_opponent.js"></script>
+    <script src="js/class_bossopponent.js"></script>
+    <script src="js/class_bossopponentlife.js"></script>
+    <script src="js/class_oppbullet.js"></script>
+    <script src="js/class_poison.js"></script>
+    <script src="js/class_prelaser.js"></script>
+    <script src="js/class_laser.js"></script>
+    <script src="js/class_ally.js"></script>
+    <script src="js/class_laserally.js"></script>
+    <script src="js/class_allylaser.js"></script>
+    <script src="js/class_boss1cannon.js"></script>
+    <script src="js/class_bonus.js"></script>
+    <script src="js/default_function.js"></script>
+    <title>Обратный Шутер</title>
+</head>
+<body>
+    <!-- <div id="zadanie"></div> -->
+    <div id="scene1"></div>
+    <div id="timer1"></div>
+    <div class="panel">
+        <div id="scrapcount">0</div>
+        <div id="buyitem1" onclick="f_buyitem1click()">
+            <div id="item1icon">
+                <div id="item1icon2"></div>
+            </div>
+            <div id="item1cost">300</div>
+        </div>
+        <div id="buyitem3" onclick="f_buyitem3click()">
+            <div id="item3icon"></div>
+            <div id="item3cost">500</div>
+        </div>
+        <div id="buyitem2" onclick="f_buyitem2click()" hidden="true">
+            <div id="item2icon" hidden="true"></div>
+            <div id="item2cost" hidden="true">1000</div>
+        </div>
+    </div>
+    <div id="preloader" onclick="f_preloader()" class="personaj">
+        <div class="pic3"></div>
+        <div class="pic1"></div>
+        <div class="pic0"></div>
+        <div class="pic2"></div>
+        <div class="txt1">
+            Кубики разозлились из-за того, что их не вешают на ёлку и теперь нападают на шарики, чтобы занять их место!</br>
+            Помоги Деду Морозу и его внучке Снегурочке нарядить елочку. </br></br>
+            Для управления используй клавиши W, A, S, D и компьютерную мышь.</br>
+            Победим вредные кубики!
+
+        </div>
+    </div>
+    <div id="pause" hidden="true">Pause</div>
+    <script src="js/prog.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+body{
+    background: url(image/podzemele-demo-1024x576.png) no-repeat center center fixed;
+    background-size: 2000px;
+    background-repeat: no-repeat;
+    user-select: none;
+    font-family:'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', 'sans-serif';
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    width: 100px;
+    height: 100px;
+    left: 100px;
+    top: 100px;
+}
+#div_q{
+    position: absolute;
+    left: 40%;
+    top: 5%;
+    font-size: 30pt;
+    color: chartreuse;
+}
+#end_d{
+    width: 40%;
+    height: 30vh;
+    margin: 10% auto;
+    text-align: center;
+}
+#end_d2{
+    font-size: 50pt;
+    margin-bottom: 5px;
+}
+#pointsdif{
+    width: 10%;
+    aspect-ratio: 1/1.3;
+    right: 2%;
+    top: 5%;
+    position: absolute;
+    background: url(image/points.png) no-repeat center/cover;
+    font-size: 40pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+button{
+    font-size: 64pt;
+    padding: 10px;
+    border-radius: 30%;
+    background-color: rgb(246, 65, 65);
+}
+.c_true{
+    background-image: url(image/Без\ имени.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+.c_false{
+    background-image: url(image/Без\ имени.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+}

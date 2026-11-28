@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="rus">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="js/class0.js"></script>
+    <script src="js/class_move.js"></script>
+    <script src="js/class_star.js"></script>
+    <script src="js/class_cloud.js"></script>
+    <title>Съедобное или несъедобное</title>
+</head>
+<body> 
+    <audio id="background-music" loop>
+        <source src="audio/fon.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound">
+        <source src="audio/click.mp3" type="audio/mpeg">
+    </audio>
+    <div id="start-screen">
+        <div class="start-content">
+            <p style="font-size: 36px;"> Перед тобой игра "Съедобное или несъедобное"</p>
+            <p style="font-size: 32px;"> Вам нужно выбрать 15 съедобных и несъедобных предметов</p>
+            <p style="font-size: 28px;"> Нажмите в любом месте, чтобы начать</p>
+        </div>
+    </div>
+    <div id="game-container" style="display:none;">
+        <div id="zadanie">
+            <div id="osn">Найди 15 съедобных слов</div>
+            <div id="st"></div> 
+        </div>
+        <div id="scene1"></div>
+        <div id="schet"></div>
+    </div>
+    <script src="js/prog.js"></script>
+</body>
+</html>
+

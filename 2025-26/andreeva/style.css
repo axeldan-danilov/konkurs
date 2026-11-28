@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #000;
+}
+
+#scene1 {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: url(images/fon.png) repeat-x;
+    background-size: auto 100%;
+}
+
+.personaj {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    transition: transform 0.3s ease;
+}
+
+.personaj.hero {
+    background: url(images/default.png) no-repeat center/cover;
+}
+
+.personaj.hero.fly {
+    background: url(images/fly.png) no-repeat center/cover;
+}
+
+.personaj.enemy {
+    background: url(images/vrag.png) no-repeat center/cover;
+}
+
+.personaj.enemy.enemy-fly {
+    background: url(images/vrag.png) no-repeat center/cover;
+    filter: hue-rotate(120deg) brightness(1.2);
+}
+
+.fireball {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: url(images/fireball.png) no-repeat center/cover;
+    z-index: 5;
+    animation: fireballGlow 0.5s infinite alternate;
+}
+
+@keyframes fireballGlow {
+    0% { filter: brightness(1); transform: scale(1); }
+    100% { filter: brightness(1.5); transform: scale(1.1); }
+}
+
+.health-bar {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.3s, background 0.3s;
+}
+
+.health-text {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+@keyframes damage {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(2); }
+}
+
+@keyframes death {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+#gameUI {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+#score {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    background: rgba(0,0,0,0.5);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#controls {
+    font-size: 12px;
+    background: rgba(0,0,0,0.5);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+#pauseMessage, #gameOver {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 24px;
+    z-index: 1000;
+}
+
+#gameOver button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

@@ -1,0 +1,27 @@
+#bl1{
+    position: absolute;
+    left: 17px;
+    height: 400px;
+    top: 500px;
+    width: 200px;
+    background-image: url(img/8.png);
+
+}
+#bl2{
+    position: absolute;
+    left: 650px;
+    height: 400px;
+    top: 500px;
+    width: 400px;
+    background-image: url(img/9.png);
+    background-image: no-repeat;     
+
+    
+}
+#can2{
+    position: absolute;
+    left: 17px;
+    height: 125px;
+    top: 500px;
+    width: 250px;    
+}

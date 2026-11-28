@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бегущий в космосе</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>Бегущий в космосе</h1>
+            <div class="stats">
+                <div class="stat">Очки: <span id="score">0</span></div>
+                <div class="stat">Жизни: <span id="lives">3</span></div>
+                <div class="stat">Задание: <span id="mission">0/5 кристаллов</span></div>
+            </div>
+        </div>
+        <div id="game"></div>
+        <div class="controls">
+            <button onclick="jump()" class="jump-btn">Прыжок (ПРОБЕЛ)</button>
+            <div class="instructions">
+                Управление: ПРОБЕЛ или клик по кнопке<br>
+                Собирай кристаллы, избегай метеоритов!
+            </div>
+        </div>
+    </div>
+    <script src="js/gameObject.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacle.js"></script>
+    <script src="js/crystal.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

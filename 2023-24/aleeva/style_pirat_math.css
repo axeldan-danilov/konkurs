@@ -1,0 +1,65 @@
+body{
+    background: url(image/pirat_math/fon_more.jpg) no-repeat center center fixed;
+    background-size: cover;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+}
+#zadanie{
+    position: relative;
+    margin: 20% auto;
+    color: rgb(25, 185, 65);
+    text-align: center;
+    font-size: 30pt;
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+.weapon{
+    background-image: url(image/pirat_math/pushka.png);
+    background-size: 100%;
+}
+.bang{
+    background-image: url(image/pirat_math/vzriv.gif);
+    background-size: 100%;
+}
+.bullet{
+    background-image: url(image/pirat_math/bullet.png);
+    background-size: 100%;
+}
+.opponent{
+    background-image: url(image/pirat_math/opponent.png);
+    background-size: 100%;
+}
+.opponent1{
+    background-image: url(image/pirat_math/opponent1.png);
+    background-size: 100%;
+}
+.bomb{
+    background-image: url(image/pirat_math/bomb.png);
+    background-size: 100%;
+}
+.money{
+    background-image: url(image/pirat_math/money.png);
+    background-size: 100%;
+}
+#schet{
+    right: 0%;
+    top: 5%;
+    background-image: url(image/pirat_math/schet1.png);
+    background-size: 100%;
+    width: 14%;
+    aspect-ratio: 1;
+}

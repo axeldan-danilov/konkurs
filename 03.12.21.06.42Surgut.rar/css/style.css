@@ -1,0 +1,104 @@
+body
+{
+	padding: 0;
+	margin: 0;
+	font-size: 16px;
+}
+.header
+{
+	background: url('../images/adm_surgut.jpg') no-repeat center top /cover ;
+padding-top: 50px;
+}
+.container
+{
+font-family: 'Montserrat', sans-serif;
+width:1500px;
+height: 1200px;
+
+margin:0 auto;
+}
+.box
+{
+width:100px;
+height: 100px;
+background: red;
+margin-top: 30px;
+}
+header a
+{
+
+	color: white;
+}
+.menu
+{
+	
+	display: flex;
+	margin-left: 1000px;
+
+}
+.menu li a
+{
+text-transform: uppercase;
+text-decoration: none;
+font-size: 15px;
+
+
+}
+.menu li
+{
+margin-right: 60px;
+
+}
+.logo
+{
+	color: white;
+	font-size: 
+
+}
+.nav
+{
+	
+}
+.offer h1
+{
+	font-family: 'Montserrat', sans-serif;
+	color: white;
+	font-size: 31px;
+	margin-top: 80px;
+	margin-bottom: 19px;
+}
+.offer p
+{
+
+font-family: 'Montserrat', sans-serif;
+	color: white;
+margin-right: 1080px;
+line-height: 25px;
+
+}
+.offer h2
+{
+	font-family: 'Montserrat', sans-serif;
+	color: white;
+	font-size: 31px;
+	margin-bottom: 19px;
+	margin-top: -20px;
+
+}
+.name
+{
+	margin-top: -90px;
+	font-family: 'Montserrat', sans-serif;
+	color: white;
+	font-size: 35px;
+}
+.heade
+{
+	background: url('../images/5488762060002151_fb56.jpg') no-repeat center top /cover ;
+padding-top: 50px;
+}
+.head
+{
+	background: url('../images/333.jpg') no-repeat center top /cover ;
+padding-top: 50px;
+}

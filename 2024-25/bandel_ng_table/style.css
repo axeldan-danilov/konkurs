@@ -1,0 +1,213 @@
+@font-face{
+    font-family: 'unbounded';
+    src: url(font/unbounded.ttf);
+}
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: "unbounded", "Arial", sans-serif;
+    overflow: visible;
+    background: url(img/bg.jpg) no-repeat center/cover;
+    z-index: -99;
+    background-attachment: fixed;
+}  
+
+.screen{
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    flex-direction: row;
+    column-gap: 15px;
+}
+
+.a1{
+    width: 50%;
+    border-radius: 20px;
+    text-align: center;
+    -webkit-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    background-color: rgba(255, 255, 255, 0.795);
+    font-size: 3vh;
+    padding-top: 10px;
+}
+.b1{
+    border: 0;
+    background-color: transparent;
+    font-family: "unbounded", "Arial", sans-serif;
+    transition-property: all;
+    transition: all ease 0.3s;
+    user-select: none;
+}
+
+.b1:hover{
+    color: rgb(131, 131, 131);
+    cursor: pointer;
+}
+
+#screen2{
+    width: 100%;
+    height: 15%;
+    align-content: center;
+}
+
+#search{
+    background-color: rgb(255, 39, 39);
+    height: 50px;
+    width: 160px;
+    align-content: center;
+    text-align: center;
+    border-radius: 15px;
+    font-size: 1.3em;
+    color: white;
+    margin-left: 5%;
+    align-items: center;
+    -webkit-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    transition-property: all;
+    transition: all ease 0.3s;
+    user-select: none;
+    cursor: pointer;
+}
+
+#search:hover{
+    background-color: rgb(189, 0, 0);
+}
+
+.lupa{
+    background-image: url(img/lupa.png);
+    width: 35px;
+    aspect-ratio: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: 5;
+    align-items: center;
+    margin-top: -30px;
+}
+
+#screen3{
+    width: 50%;
+    display: flex;
+    column-gap: 1vw;
+}
+
+#screen4{
+    height: 130%;
+    width: 47%;
+    position: relative;
+    margin-right: 0;
+    padding-top: 10px;
+    padding-left: 1%;
+    padding-right: 1%;
+    border-radius: 20px;
+    -webkit-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    background-color: rgba(255, 255, 255, 0.795);
+}
+
+.table_name{
+    font-size: 3vh;
+    text-align: center;
+    text-align: center;
+    width: 100%;
+    height: 40px;
+}
+
+#screen5{
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    flex-direction: row;
+    column-gap: 2%;
+    row-gap: 2%;
+}
+.c1{
+    background-color: rgba(255, 255, 255, 0.839);
+    border-radius: 20px;
+    width: 49%;
+    height: 250px;
+    -webkit-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    text-align: center;
+    justify-items: center;
+    padding-top: 20px;
+    font-size: 3vh;
+    clear: both;
+    cursor: pointer;
+}
+
+.d1{
+    border-radius: 20px;
+    width: 90%;
+    height: 60%;
+    margin-bottom: 10px;
+}
+
+.d2{
+    text-transform: capitalize;
+}
+
+#d3{
+    font-size: 2.5vh;
+}
+#screen6{
+    position: fixed;
+    width: 80vw;
+    height: 80vh;
+    left: 10vw;
+    top: 10vh;
+    background: white;
+    border-radius: 20px;
+    -webkit-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    -moz-box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+    box-shadow: 9px 7px 14px 0px rgba(34, 60, 80, 0.2);
+}
+.close_{
+    content: '';
+    position: absolute;
+    width: 30px;
+    aspect-ratio: 1 ;
+    right: 1vh;
+    top: 1vh;
+    background: url(img/cross.png) no-repeat center/cover;
+    cursor: pointer;
+}
+#screen7{
+    margin:0;
+    float: left;
+    margin-left: 5%;
+    font-size: 150%;
+    width: 50%;
+    margin-top: 2%;
+}
+#head_{
+    width: 100%;
+    margin-top: 2%;
+    text-align: center;
+    font-size: 200%;
+    text-transform: capitalize;
+}
+#ph1{
+    width: 35%;
+    aspect-ratio: 0.9;
+    float: right;
+    margin-right: 5%;
+    border-radius: 15px;
+    margin-top: 2%;
+}

@@ -1,0 +1,312 @@
+body {
+    background-color: white ;background-size: 100%;  
+}
+#svoistva {
+    font-size: 22pt;
+    width: 1100px;
+    height: 40px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 100px;
+    /*отступ слева*/
+    top: 380px;
+     /*отступ сверху*/
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     background: url(1.gif);background-size: 10%; 
+     color: rgb(0, 0, 0);
+}
+#d1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 100px;
+    /*отступ слева*/
+    top: 50px;
+     /*отступ сверху*/
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/ 
+     color: rgb(0, 0, 0);
+}
+.d0{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 0px;
+    /*отступ слева*/
+    top: 0px;
+     /*отступ сверху*/
+    border: 2px solid rgb(16, 72, 226); 
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     background: url(7.gif);background-size: 50%;
+     
+}
+#p1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 100px;
+    /*отступ слева*/
+    top: 450px;
+     /*отступ сверху*/
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+
+
+}
+.s1{
+    border: 2px solid rgb(255, 0, 13);
+    margin-left: 0px; /*Отступ относительно левого края*/
+    margin-bottom: 20px;
+    background: linear-gradient(to left, #7d9699, #d8eeed, #ffffff);
+    cursor: pointer;
+    transition: .10s;
+}
+.s1:hover{
+    background-position: right;
+}
+
+.s3{
+    border: 2px solid rgb(0, 38, 255);
+    margin-left: 0px; /*Отступ относительно левого края*/
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+.s4{
+    font-size: 20px;
+    background: linear-gradient(to left, #2de2a6, #31c224, #2dcde2);
+    cursor: pointer;
+    border-radius: 5%; 
+    color: rgb(0, 0, 0);
+    background-size: 200%;
+    transition: .10s;
+}
+.s4:hover{
+background-position: right;
+}
+.s5{
+    font-size: 22pt;
+    width: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 0px;
+    /*отступ слева*/
+    top: 0px;
+     /*отступ сверху*/
+    border: 2px solid rgb(16, 72, 226); 
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+}
+
+.s6{
+    font-size: 32pt;
+    width: 1100px;
+    height: 40px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 0px;
+    /*отступ слева*/
+    top: 0px;
+     /*Рамка: толщина стиль цвет*/
+     background-color: white ;background-size: 100%; 
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     color: black;
+}
+#l1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 500px;
+    /*отступ слева*/
+    top: 50px;
+     /*отступ сверху*/
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     color: rgb(0, 0, 0);
+}
+.l0{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 0px;
+    /*отступ слева*/
+    top: 0px;
+     /*отступ сверху*/
+    border: 2px solid blueviolet; 
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     background: url(5.gif);background-size: 50%; 
+     color: rgb(0, 0, 0);
+}
+#k1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 500px;
+    /*отступ слева*/
+    top: 450px;
+     /*отступ сверху*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+}
+
+#j1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 900px;
+    /*отступ слева*/
+    top: 50px;
+     /*отступ сверху*/
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     color: rgb(0, 0, 0);
+}
+.j0{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 0px;
+    /*отступ слева*/
+    top: 0px;
+     /*отступ сверху*/
+    border: 2px solid blueviolet; 
+     /*Рамка: толщина стиль цвет*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+     background: url(6.gif);background-size: 50%; 
+     color: rgb(0, 0, 0);
+}
+#m1{
+    font-size: 22pt;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    /*Позиционирование относительно верхней левой точки*/
+    left: 900px;
+    /*отступ слева*/
+    top: 450px;
+     /*отступ сверху*/
+     padding: 10px; /*отступ от всех краёв внутри рамки*/
+     text-align: center; /*Выравнивание по центру*/
+}
+
+.trapris{
+    width: 50px;
+    height: 40px;
+    border-left: 50px solid transparent; 
+    border-right: 50px solid transparent; 
+    border-bottom: 100px solid rgb(0, 0, 0);
+    margin-left: 70px; /*Отступ относительно левого края*/
+    cursor: pointer;
+}
+.trapris:hover{
+    border-bottom: 100px solid rgb(255, 0, 0);
+}
+
+.prugol{
+    width: 0;
+ height: 0;
+    border-left: 0px solid transparent; 
+    border-right: 100px solid transparent; 
+    border-bottom: 100px solid black;
+    margin-left: 100px; /*Отступ относительно левого края*/
+}
+.prugol:hover{
+    border-bottom: 100px solid rgb(0, 255, 106);
+}
+
+.bedro{
+    width: 0;
+ height: 0;
+    border-left: 40px solid transparent; 
+    border-right: 40px solid transparent; 
+    border-bottom: 100px solid black;
+    margin-left: 100px; /*Отступ относительно левого края*/
+}
+.bedro:hover{
+    border-bottom: 100px solid rgb(255, 0, 0);
+}
+
+.storona{
+    width: 0;
+ height: 0;
+    border-left: 50px solid transparent; 
+    border-right: 50px solid transparent; 
+    border-bottom: 100px solid black;
+    margin-left: 100px; /*Отступ относительно левого края*/
+}
+.storona:hover{
+    border-bottom: 100px solid rgb(255, 0, 0);
+}
+
+.pramougol{
+    width: 250px;
+ height: 10px;
+    border-bottom: 100px solid black;
+    margin-left: 30px; /*Отступ относительно левого края*/
+}
+.pramougol:hover{
+    border-bottom: 100px solid rgb(255, 0, 0);
+}
+
+.paral{
+    width: 250px;
+ height: 10px;
+    border-bottom: 100px solid black;
+    transform: skew(20deg);
+    margin-left: 30px; /*Отступ относительно левого края*/
+}
+.paral:hover{
+    border-bottom: 100px solid rgb(51, 255, 0);
+}
+
+.krug{
+    width: 100px;
+    height: 100px;
+    background-color: black;
+      border-radius: 50%;
+    margin-left: 100px; /*Отступ относительно левого края*/
+}
+.krug:hover{
+    background-color: rgb(255, 0, 0);
+}
+
+.elips{
+    width: 250px;
+    height: 100px;
+    background-color: rgb(87, 84, 84);
+    border-bottom: 50px solid rgb(34, 33, 33);
+      border-radius: 50%;
+    margin-left: 40px; /*Отступ относительно левого края*/
+}
+.elips:hover{
+    background-color: rgb(158, 199, 11);
+    border-bottom: 50px solid rgb(81, 255, 0);
+}

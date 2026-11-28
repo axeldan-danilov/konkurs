@@ -1,0 +1,399 @@
+css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom, #ffcce6, #ff99cc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+    overflow: hidden;
+    border: 8px solid #ff66b2;
+}
+
+header {
+    background: linear-gradient(to right, #ff66b2, #ff99cc);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 8px solid #ff3385;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.game-info div {
+    padding: 5px 15px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+main {
+    padding: 25px;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.character-display {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.character-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    border: 8px solid;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    background: white;
+}
+
+.peppa-circle {
+    border-color: #ff3385;
+}
+
+.george-circle {
+    border-color: #4CAF50;
+}
+
+.character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.character-name {
+    font-size: 24px;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: 4px dashed;
+}
+
+.peppa-name {
+    color: #ff3385;
+    background-color: #ffe6f2;
+    border-color: #ff66b2;
+}
+
+.george-name {
+    color: #2E7D32;
+    background-color: #e8f5e9;
+    border-color: #4CAF50;
+}
+
+.targets-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    min-height: 250px;
+    width: 100%;
+}
+
+.target {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.target:hover {
+    transform: scale(1.05);
+}
+
+.target.level1 {
+    background: linear-gradient(to bottom right, #ff99cc, #ffccff);
+    border: 6px solid #ff66b2;
+}
+
+.target.level2 {
+    background: linear-gradient(to bottom right, #a5d6a7, #c8e6c9);
+    border: 6px solid #4CAF50;
+}
+
+.target.correct {
+    background: linear-gradient(to bottom right, #99ff99, #ccffcc);
+    border-color: #33cc33;
+}
+
+.target.incorrect {
+    background: linear-gradient(to bottom right, #ff9999, #ffcccc);
+    border-color: #ff3333;
+}
+
+.target-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    padding: 10px;
+    z-index: 1;
+}
+
+.target-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    z-index: 1;
+}
+
+.target.level1 .target-icon {
+    color: #ff3385;
+}
+
+.target.level2 .target-icon {
+    color: #2E7D32;
+}
+
+.instructions {
+    background-color: #ffe6f2;
+    border-radius: 15px;
+    padding: 20px;
+    border-left: 8px solid #ff66b2;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#instructions-text {
+    font-size: 20px;
+    color: #ff3385;
+    text-align: center;
+    font-weight: bold;
+}
+
+.level2-instructions {
+    background-color: #e8f5e9;
+    border-left: 8px solid #4CAF50;
+}
+
+.level2-instructions #instructions-text {
+    color: #2E7D32;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+#restart-btn {
+    background: linear-gradient(to right, #ff66b2, #ff99cc);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.level-progress {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    height: 25px;
+    background-color: #ffe6f2;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 3px solid #ff66b2;
+}
+
+.level2 .progress-bar {
+    background-color: #e8f5e9;
+    border-color: #4CAF50;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #ff66b2, #ff99cc);
+    width: 0%;
+    border-radius: 15px;
+    transition: width 0.5s ease;
+}
+
+.level2 .progress-fill {
+    background: linear-gradient(to right, #4CAF50, #81C784);
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 18px;
+    color: #ff3385;
+    font-weight: bold;
+}
+
+.level2 .progress-text {
+    color: #2E7D32;
+}
+
+footer {
+    background-color: #ff66b2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    border-top: 8px solid #ff3385;
+}
+
+.level2 footer {
+    background-color: #4CAF50;
+    border-top-color: #2E7D32;
+}
+
+/* Анимации */
+@keyframes shoot {
+    0% { transform: translateX(0) translateY(0); }
+    100% { transform: translateX(100px) translateY(-50px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+.target {
+    animation: fadeIn 0.5s ease;
+}
+
+.character-circle {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.character-img {
+    animation: wiggle 3s infinite;
+}
+
+/* Медиа-запрос для мобильных устройств */
+@media (max-width: 768px) {
+    .targets-container {
+        gap: 15px;
+    }
+    
+    .target {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .target-text {
+        font-size: 18px;
+    }
+    
+    header h1 {
+        font-size: 22px;
+    }
+    
+    .game-info {
+        font-size: 16px;
+    }
+    
+    .character-circle {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Резервное изображение на случай ошибки загрузки */
+.character-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #333;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+#current-character-circle.peppa-circle .character-img::after {
+    content: "Пеппа";
+}
+
+#current-character-circle.george-circle .character-img::after {
+    content: "Джордж";
+}

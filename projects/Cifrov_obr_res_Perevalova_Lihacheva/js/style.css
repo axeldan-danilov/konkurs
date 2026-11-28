@@ -1,0 +1,245 @@
+body{
+left: 200px;
+width: 200px;
+background-image:url(https://file-shop.ru/wp-content/uploads/2020/06/%D0%A4%D0%BE%D0%BD%D1%8B-%D0%B1%D1%83%D0%BA%D0%B2%D1%8B-%D1%86%D0%B8%D1%84%D1%80%D1%8B-%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B-59.jpg);
+background-repeat:no-repeat;
+background-size: 100%;
+}
+
+
+#d1{ 
+    position: absolute ;
+    top:50px;
+    left: 350px;
+    width: 600px;
+    height: 75px;
+    background-color: salmon;
+    text-align-last:center;
+    font-style: oblique ;
+    font-size: 35px;
+}
+#d2{
+    position: absolute;
+    top: 150px;
+    left: 280px;
+    width: 770px;
+    height: 150px;
+    background-color: salmon;
+    text-align-last:center;
+    font-size: 25px;
+}
+#d3{
+    position: absolute;
+    top: 20px;
+    left: 440px;
+    width:370px;
+    height: 50px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 25px;
+}
+
+#d4{
+    position: absolute;
+    top: 80px;
+    left: 400px;
+    width: 450px;
+    height: 60px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 25px;
+}
+#d5{
+    position: absolute;
+    top: 165px;
+    left: 400px;
+    width: 450px;
+    height: 60px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 25px;
+}
+#d6{
+    position: absolute;
+    top: 250px;
+    left: 400px;
+    width: 450px;
+    height: 40px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 25px;
+}
+#d7{
+    position: absolute;
+    top: 350px;
+    left: 300px;
+    width: 650px;
+    height: 70px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 25px;
+}
+
+#Start{
+    position: absolute;
+    top: 575px;
+    left: 640px;
+    width: 100px;
+    height: 20px;
+    text-align-last:center;
+    font-size: 60px;
+}
+
+#i1 {
+    position: absolute;
+    top: 30px;
+    left: 380px;
+    width:500px;
+    height: 70px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 30px;
+}
+#i2 {
+    position: absolute;
+    top: 120px;
+    left: 200px;
+    width:300px;
+    height: 55px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#i3 {
+    position: absolute;
+    top: 180px;
+    left: 80px;
+    width:300px;
+    height: 40px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#i4 {
+    position: absolute;
+    top: 120px;
+    left: 800px;
+    width:400px;
+    height: 55px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#i5 {
+    position: absolute;
+    top: 180px;
+    left: 700px;
+    width:300px;
+    height: 40px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#i6 {
+    position: absolute;
+    top: 870px;
+    left: 100px;
+}
+#i7 {
+    position: absolute;
+    top: 1200px;
+    left: 500px;
+    width:300px;
+    height: 40px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#i8 {
+    position: absolute;
+    top: 1300px;
+    left: 260px;
+}
+#test{
+    position: absolute;
+    top: 450px;
+    left: 550px;
+    width: 100px;
+    height: 20px;
+    background-color: rgb(156, 68, 145);
+    text-align-last:center;
+    font-size: 60px;
+}
+
+#O1 {
+    position: absolute;
+    top: 30px;
+    left: 380px;
+    width:500px;
+    height: 70px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 30px;
+}
+#O2 {
+    position: absolute;
+    top: 120px;
+    left: 500px;
+    width:300px;
+    height: 40px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#O3 {
+    position: absolute;
+    top: 170px;
+    left: 280px;
+}
+#O4 {
+    position: absolute;
+    top: 700px;
+    left: 200px;
+    width:400px;
+    height: 50px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#V5 {
+    position: absolute;
+    top: 800px;
+    left: 150px;
+}
+#O5 {
+    position: absolute;
+    top: 700px;
+    left: 700px;
+    width:400px;
+    height: 50px;
+    background-color: rgb(243, 168, 233);
+    text-align-last:center;
+    font-size: 25px;
+}
+#O6 {
+    position: absolute;
+    top: 780px;
+    left: 700px;
+}
+
+
+.B_1{
+    background-color: rgb(243, 168, 233);
+    margin: 10px;
+    cursor: pointer;
+}
+#K{
+    position: absolute;
+    top: 30px;
+    left: 180px;
+}
+#N{
+    position: absolute;
+    top: 130px;
+    left: 100px;
+}

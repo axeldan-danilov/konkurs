@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Тайный санта</title>
+		<link rel="stylesheet" href="css/style.css" />
+		<link rel="stylesheet" href="css/snow.css" />
+		<script src="js/post_json_ajax_mysql.js"></script>
+		<script src="js/f_result.js"></script>
+		<script src="js/cookie.js"></script>
+	</head>
+	<body>
+		<div id="snow_scene"></div>
+		<script src="js/snow.js"></script>
+		<header class="header">
+			<div class="container">
+				<div class="wrapper">
+					<div class="header-logo"><a href="/">Secret Santa</a></div>
+					<div class="header-wrapper">
+						<button class="btn-connect">Присоединиться к комнате</button>
+						<button class="btn-create">Создать комнату</button>
+						<div class="header-container">
+							<div class="header-popup">
+								<button class="header-popup__profile">Профиль</button
+								><button class="header-popup__logout">Выход</button>
+							</div>
+
+							<a href="pages/regLogin.html"
+								><button class="btn-login">Войти</button></a
+							>
+							<div class="header-alt">
+								Нет аккаунта?
+								<a href="pages/regLogin.html">Зарегистрироваться</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<main class="main">
+			<div class="main-popup">
+				<h2>Введите код комнаты</h2>
+				<input type="text" class="main-popupInput" />
+				<div class="main-popup__output"></div>
+				<button class="main-popup__btn">Присоединиться</button>
+			</div>
+			<div class="container">
+				<div class="main-wrapper">
+					<div class="main-info">
+						Secret Santa — это увлекательный способ обмена подарками в кругу
+						друзей, семьи или коллег. Просто создайте комнату, добавьте
+						участников, и система случайным образом назначит каждому его тайного
+						подопечного для подарка.
+					</div>
+					<button class="btn-create">Создать комнату</button>
+				</div>
+			</div>
+		</main>
+
+		<script src="js/app.js"></script>
+		<script src="js/popup.js"></script>
+		<script src="js/profileavatar.js"></script>
+		<script src="js/popupProf.js"></script>
+	</body>
+</html>

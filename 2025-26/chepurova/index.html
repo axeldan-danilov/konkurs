@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пеппа и Джордж: Стрельба по неправильному</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> Пеппа и Джордж: Стрельба по неправильному</h1>
+            <div class="game-info">
+                <div class="level-info">
+                    Уровень: <span id="level">1</span>
+                </div>
+                <div class="score-info">
+                    Баллы: <span id="score">0</span>/5
+                </div>
+                <div class="character-info">
+                    Персонаж: <span id="character">Свинка Пеппа</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="character-display">
+                    <div id="character-image">
+                        <div class="character-circle" id="current-character-circle">
+                            <img src="https://i.pinimg.com/originals/ec/49/e8/ec49e8dec5c7a9cebeb365baa9a80de4.png" 
+                                 alt="Свинка Пеппа" 
+                                 id="current-character-img"
+                                 class="character-img">
+                        </div>
+                    </div>
+                    <div class="character-name" id="current-character-name">Свинка Пеппа</div>
+                </div>
+                
+                <div class="targets-container" id="targets-container">
+                    <!-- Цветочки с неправильными ответами будут добавляться здесь -->
+                </div>
+                
+                <div class="instructions">
+                    <p id="instructions-text">
+                        Нажимай на неправильные ответы!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="restart-btn" class="btn">
+                    <i class="fas fa-redo"></i> Новая игра
+                </button>
+            </div>
+            
+            <div class="level-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">Прогресс: <span id="progress-text">0%</span></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Игра "Пеппа и Джордж: Стрельба по неправильному"</p>
+        </footer>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>

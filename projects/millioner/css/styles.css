@@ -1,0 +1,124 @@
+﻿body {
+    background-color: black;
+}
+
+
+.main-table {
+    margin: 10px auto;
+    width: 1000px;
+}
+
+
+.logo {
+    padding: 30px;
+    text-align: center;
+    vertical-align: top;
+}
+
+#exit {
+    position: absolute;
+    top:10px;
+    left:10px;
+}
+
+
+.progress {
+    margin: 10px 0 0 10px;
+    color: orange;
+    font-size: xx-large;
+    text-align: right;
+}
+
+    .progress .level {
+        color: white;
+    }
+
+    .progress li {
+        padding: 3px;
+    }
+
+        .progress li.current {
+            background-color: chocolate;
+            color: white;
+            border-radius: 10px;
+        }
+
+.help {
+    list-style: none;
+    padding: 0;
+}
+
+    .help li {
+        margin-left: 5px;
+        display: inline-block;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        height: 50px;
+        width: 70px;
+        cursor: pointer;
+    }
+
+    .help .help-50 {
+        background-image: url(../img/50.png);
+    }
+
+    .help .help-audience {
+        background-image: url(../img/audience.png);
+    }
+
+    .help .help-phone {
+        background-image: url(../img/phone.png);
+    }
+
+    .help .help-50-used {
+        background-image: url(../img/50-used.png);
+    }
+
+    .help .help-audience-used {
+        background-image: url(../img/audience-used.png);
+    }
+
+    .help .help-phone-used {
+        background-image: url(../img/phone-used.png);
+    }
+
+.question-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 10px;
+}
+
+
+    .question-table td {
+        width: 50%;
+        color: white;
+        font-size: xx-large;
+        border: 2px solid white;
+        padding: 8px 14px;
+        background-color: #080c48;
+        border-radius: 20px;
+    }
+
+        .question-table td b {
+            color: orange;
+        }
+
+        .question-table td.answer {
+            cursor: pointer;
+        }
+
+            .question-table td.answer:hover {
+                background-color: chocolate;
+            }
+
+        .question-table td.empty div {
+            visibility: hidden;
+        }
+
+        .question-table td.user-right {
+            background-color: mediumseagreen;
+        }
+
+        .question-table td.user-wrong {
+            background-color: firebrick;
+        }

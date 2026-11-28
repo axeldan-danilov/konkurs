@@ -1,0 +1,339 @@
+/* ======================================================
+   1. BASE / RESET
+====================================================== */
+
+:root {
+    --color-bg: #000113;
+    --color-white: #ffffff;
+    --color-blue: rgba(10, 130, 235, 0.66);
+    --color-blue-strong: rgba(0, 140, 255, 0.77);
+    --color-orange: rgba(255, 123, 0, 0.93);
+
+    --radius-lg: 20px;
+    --radius-md: 15px;
+
+    --font-main: 'Cambria Math';
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background: var(--color-bg);
+    user-select: none;
+    font-family: var(--font-main);
+}
+
+/* ====================================================== 
+    2. ЗАДНИЙ ФОН
+====================================================== */
+
+.back{
+    position: fixed;
+    inset: 0;
+    height: 200%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+#bgFar  { background-image: url(image/background/bg_far.png);  z-index: -30; }
+#bgMid  { background-image: url(image/background/bg_mid.png);  z-index: -20; }
+#bgNear { background-image: url(image/background/bg_near.png); z-index: -10; }
+
+/* ====================================================== 
+    3. ИГРОВЫЕ ОБЪЕКТЫ
+====================================================== */
+
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+}
+
+.personaj[hidden]{
+    display: none !important;
+}
+
+/* Корабль */
+.weapon{
+    background: url(image/i.jpg) no-repeat center/cover;
+}
+
+/* Астеориды */
+.opponent{
+    background: url(image/Asteroid.jpg) no-repeat center/cover;
+}
+
+/* Пули */
+.ally{
+    background: url(image/bullet.jpg) no-repeat center/cover;
+}
+
+/* Взрыв */
+.bang{
+    background: url(image/boom.gif) no-repeat center/contain;
+    z-index: 50;
+}
+
+/* Варианты ответов */
+.answer{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    cursor: pointer;
+    
+    background: rgba(255,255,255,0.85);
+    border: 4px solid var(--color-blue);
+    
+    font-weight: bold;
+    color: black;
+    z-index: 20;
+}
+
+/* ====================================================== 
+    4. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА
+====================================================== */
+
+#equation{
+    position: absolute;    
+    left: 50%;
+    top: 10%;
+    transform: translate(-50%);
+    
+    width: 500px;
+    height: 120px;
+    
+    background-color: var(--color-blue);
+    border-radius: var(--radius-lg);
+    border: 3px solid #ffffffbe;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 70px;
+    font-weight: 600;
+    color: var(--color-white);
+    
+    transition: background-color 0.5s linear;
+}
+
+/* Окно для таймера */
+#time{
+    position: absolute;
+    top: 30px;
+    left: 20px;
+
+    width: 200px;
+    height: 100px;
+
+    background-color: rgba(255, 255, 255, 0.658);
+    border-radius: var(--radius-lg);
+    border: 6px solid #00ff2a;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 50px;
+    font-weight: 600;
+    color: #000000;
+    
+    transition: border-color 0.5s linear;
+}
+
+#lives{
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    
+    display: flex;
+    gap: 10px;
+    
+    border: 4px solid rgba(255, 255, 255, 0.658);
+    background-color: rgba(255, 255, 255, 0.658);
+    border-radius: 20px;
+}
+
+.heart{
+    width: 60px;
+    height: 60px;
+    background: url(image/heart.png) no-repeat center/contain;
+}
+
+.container{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#schet,
+#combo{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    border: 3px solid rgba(255, 255, 255, 0.658);
+
+    font-weight: 600;
+    color: #000000;
+}
+
+#schet{
+    width: 140px;
+    height: 70px;
+    margin-bottom: 15px;  
+    border-radius: var(--radius-lg);  
+    
+    background-color: rgba(240, 248, 255, 0.815);
+    background-image: url(image/schet.png);
+    background-position: 65px;
+
+    padding-left: 20px;
+
+    font-size: 40px;
+}
+
+#combo{
+    width: 90px;
+    height: 40px;
+    border-radius: var(--radius-md);
+
+    background-color: var(--color-orange);
+    background-image: url(image/streak.png);
+    background-position: 45px;
+
+    padding-left: 15px;
+
+    font-size: 25px;
+}
+
+/* ====================================================== 
+    5. МЕНЮ
+====================================================== */
+
+#preloader{
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;        
+}
+
+.key{
+    width: 400px;
+    height: 100px;    
+
+    background: var(--color-blue-strong);
+    border-radius: var(--radius-md);
+    border: 5px solid rgba(255, 255, 255, 0.678);    
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    margin: 10px;
+    cursor: pointer;
+
+    font-size: 40px;
+    font-weight: 600;
+    color: #ffffff;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.key:hover{
+    background-color: #007bff;             
+}
+
+#logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#logo img{
+    width: 350px;     
+    max-width: 90vw;
+}
+
+#instructionsBox{
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* по горизонтали */
+    
+    padding: 30px;
+    
+    background: var(--color-blue-strong);
+    border-radius: var(--radius-md);
+    border: 5px solid rgba(255, 255, 255, 0.678);
+    
+    line-height: 0.5;     /* межстрочный интервал */
+}
+
+/* ====================================================== 
+    4. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА
+====================================================== */
+
+/* Экран с результатами */
+#resultScreen{
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    color: var(--color-white);
+}
+
+.resultBox{
+    margin: auto;
+    width: 400px;
+    padding: 30px;
+
+    background: rgba(0, 140, 255, 0.61);
+    border: 5px solid #ffffffb6;
+    border-radius: var(--radius-lg);
+    
+    text-align: center;
+}
+
+.resultBox h1{
+    margin-bottom: 20px;
+}
+
+.resultBox button{
+    margin-top: 20px;
+    padding: 10px 20px;
+    
+    font-size: 25px;
+    cursor: pointer;
+    
+    border-radius: 10px;
+    border: 2px solid rgba(211, 211, 211, 0.89);
+    
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.resultBox button:hover{
+    background-color: #adadad; 
+    color: #fff;             
+}

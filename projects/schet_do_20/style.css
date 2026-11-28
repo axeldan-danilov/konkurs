@@ -1,0 +1,45 @@
+#block1{
+    position: absolute;
+    left: 665px;
+    top: 410px;
+    width: 63px;
+    height: 63px;
+    background-image: url(img/27.png);
+    -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none;   /* Chrome/Safari/Opera */
+  -khtml-user-select: none;    /* Konqueror */
+  -moz-user-select: none;      /* Firefox */
+  -ms-user-select: none;       /* Internet Explorer/Edge */
+  user-select: none;
+}
+#block2{
+    position: absolute;
+    left: 665px;
+    top: 410px;
+    width: 63px;
+    height: 63px;
+    background-image: url(img/28.png);
+    background-repeat: no-repeat;
+    -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none;   /* Chrome/Safari/Opera */
+  -khtml-user-select: none;    /* Konqueror */
+  -moz-user-select: none;      /* Firefox */
+  -ms-user-select: none;       /* Internet Explorer/Edge */
+  user-select: none;
+}
+#block4{
+    position: absolute;
+    left: 620px;
+    top: 15px;
+    width: 179px;
+    height: 79px;
+    background-image: url(img/30.png);
+    text-align:center;
+    font-size:20px;
+    -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none;   /* Chrome/Safari/Opera */
+  -khtml-user-select: none;    /* Konqueror */
+  -moz-user-select: none;      /* Firefox */
+  -ms-user-select: none;       /* Internet Explorer/Edge */
+  user-select: none;
+}

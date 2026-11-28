@@ -1,0 +1,26 @@
+#block1{
+    position: absolute;
+    left: 200px;
+    top: 200px;
+    width: 200px;
+    height: 191px;
+    background-image: url(img/veselo.png);
+}
+
+#block2{
+    position: absolute;
+    left: 400px;
+    top: 200px;
+    width: 400px;
+    height: 330px;
+    background-image: url(img/grustno.png);
+    background-repeat:no-repeat;
+}
+#block3{
+    position: absolute;
+    left: 700px;
+    top: 30px;
+    width: 100px;
+    height: 40px;
+    background-image: url(img/kvadrat.png);
+}

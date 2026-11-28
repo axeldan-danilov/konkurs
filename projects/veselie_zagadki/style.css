@@ -1,0 +1,32 @@
+#pole_text{
+    position: relative;
+    float: right;
+    color: black;
+}
+#block1{
+    position: absolute;  
+    left: 0px; 
+    top: 0px; 
+    width: 1200px; 
+    height: 1300px; 
+    background-image: url(img/13.jpg);
+    background-repeat: no-repeat;
+    }
+    
+    #block2{       
+    position: absolute;  
+    left: 0px; 
+    top: 0px; 
+    width: 2800px; 
+    height: 2800px; 
+    background-image: url(img/14.jpg);
+    background-repeat: no-repeat;
+   transition-property: all;
+    transition-duration: 1s;
+
+    }
+#can2{
+    position: absolute; 
+    left: 0px; 
+    top: 610px;
+}

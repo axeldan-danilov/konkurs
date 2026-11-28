@@ -1,0 +1,58 @@
+body{
+    background: url(image/fon.webp) no-repeat center/cover fixed;
+    user-select: none;
+}
+#preloader{
+    left: 0px;
+    top: 0px;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-align: center;
+    width: 80%;
+    height: 100%;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0px;
+}
+#zadanie{
+    position: absolute;
+    margin: 10% auto;
+    left: 50%;
+    color: rgb(110, 14, 200);
+}
+.personaj{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: xx-large;
+    border: 5px solid;
+    border-color: rgb(245, 0, 0) rgb(19, 221, 70) rgb(15, 194, 179) rgb(202, 8, 8);
+    background: radial-gradient(white,lightblue);
+    border-radius: 50%;
+}
+#schet{
+    position: absolute;
+    right: 5%;
+    top: 5%;
+    background-image: url(image/schet.jpg);
+    background-size: 100%;
+    width: 200px;
+    height: 200px;
+    font-size: 20pt;
+}
+.weapon{
+    background: url(image/w.png) no-repeat center/cover;
+}
+.GRINCH{
+    background: url(image/o.webp) no-repeat center/cover;
+}
+.present{
+    background: url(image/present.webp) no-repeat center/cover;
+} 
+.ally{
+    background: url(image/a.jpg) no-repeat center/cover;
+}
+.bang{
+    background: url(image/b.jpg) no-repeat center/cover;
+}

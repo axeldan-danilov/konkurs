@@ -1,0 +1,19 @@
+Excel.run(function (context) {
+                        var sheet = context.workbook.worksheets.getItem('res');
+                        var expensesTable = sheet.tables.getItem('/result/res.xlsx');
+                    
+                        expensesTable.rows.add(null /*add rows to the end of the table*/, [
+                            [name, grupe, hp, score],
+                        ]);
+                    
+                        if (Office.context.requirements.isSetSupported("ExcelApi", "1.2")) {
+                            sheet.getUsedRange().format.autofitColumns();
+                            sheet.getUsedRange().format.autofitRows();
+                        }
+                    
+                        return context.sync();
+                    }).catch(errorHandlerFunction);
+
+
+
+           

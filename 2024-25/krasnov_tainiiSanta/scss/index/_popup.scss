@@ -1,0 +1,63 @@
+.main {
+	position: relative;
+
+	.main-popup {
+		display: none;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-around;
+		// justify-content: center;
+		row-gap: 20px;
+		width: 20%;
+		min-height: 50%;
+		position: absolute;
+		left: 40%;
+		top: 20%;
+		border: 1px solid $black;
+		border-radius: 15px;
+		// background-color: rgba(black, black, black, 0.5);
+		background-color: #c1baf5;
+		color: $black;
+		// opacity: 0.5;
+		text-align: center;
+		z-index: 100;
+
+		h2 {
+			margin-top: 10px;
+			font-size: 18px;
+		}
+
+		input {
+			width: 80%;
+			min-height: 30%;
+			padding: 10px 0px;
+			margin-top: 30px;
+			border-radius: 15px;
+			border: none;
+			outline: none;
+		}
+
+		.main-popup__output {
+			color: $red;
+			font-size: 18px;
+		}
+
+		button {
+			padding: 15px 30px;
+			border-radius: 35px;
+			// height: 60%;
+			margin-bottom: 10px;
+			outline: none;
+			border: none;
+			background-color: $red;
+			color: $white;
+			// font-size: 18px;
+			cursor: pointer;
+			transition: all 0.3s ease-in;
+
+			&:hover {
+				transform: translateY(-10%);
+			}
+		}
+	}
+}
