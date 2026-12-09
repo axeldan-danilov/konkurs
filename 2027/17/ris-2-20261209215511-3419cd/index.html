@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>рис 2 — Планета Web</title>
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Trebuchet MS, sans-serif; 
+            background: #fffaf0; 
+            color: #7b341e;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #ed893622, #ed893611);
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #ed8936;
+        }
+        .author {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .description {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        .gallery {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.02);
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9em;
+        }
+        .annotation-download {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .annotation-download h2 {
+            color: #ed8936;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .annotation-desc {
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+        .btn-annotation {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ed8936;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-annotation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+.gallery-carousel { display: flex; overflow-x: auto; gap: 30px; scroll-snap-type: x mandatory; } .gallery-carousel img { scroll-snap-align: center; min-width: 80%; }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>рис 2</h1>
+        <p class="author">Петров Петр</p>
+        <p class="description">рис рис 2</p>
+    </header>
+    
+    <main class="gallery gallery-carousel">
+<img src="wRoBYAcGsCQg1LU-ljbntkT-7IpgR2WBjVeCF2F_lDL218vp0YupsTPYNoRgsvYvRJw64zazH9kzGwbtNZdZ8Dur.jpg" alt="Рисунок 1" class="gallery-img">
+<img src="icon1.png" alt="Рисунок 2" class="gallery-img">
+<img src="icon2.png" alt="Рисунок 3" class="gallery-img">
+<img src="icon3.png" alt="Рисунок 4" class="gallery-img">
+<img src="icon4.jpg" alt="Рисунок 5" class="gallery-img">
+<img src="icon5.jpg" alt="Рисунок 6" class="gallery-img">
+<img src="icon6.jpg" alt="Рисунок 7" class="gallery-img">
+<img src="icon7.jpg" alt="Рисунок 8" class="gallery-img">
+
+    </main>
+    
+        <section class="annotation-download">
+        <h2>📄 Аннотация к работе</h2>
+        <p class="annotation-desc">Документ PDF можно скачать и открыть в соответствующем приложении:</p>
+        <a href="annotation.pdf" download class="btn-annotation">
+            ⬇️ Скачать аннотацию (.pdf)
+        </a>
+    </section>
+    
+    <footer class="footer">
+        <p class="copyright">© 2027 Конкурс «Планета Web»</p>
+    </footer>
+</body>
+</html>
