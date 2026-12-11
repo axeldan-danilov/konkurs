@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>финальный рисунок — Планета Web</title>
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Tahoma, sans-serif; 
+            background: #fff5f5; 
+            color: #742a2a;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #fc818122, #fc818111);
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fc8181;
+        }
+        .author {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .description {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        .gallery {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* ===== ГЛАВНОЕ: сохранение пропорций картинок ===== */
+        .gallery-img {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+            margin: 0 auto;
+        }
+        .gallery-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9em;
+        }
+        .annotation-download {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .annotation-download h2 {
+            color: #fc8181;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .annotation-desc {
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+        .btn-annotation {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #fc8181;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-annotation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+
+                .gallery-masonry { 
+                    column-count: 3; 
+                    column-gap: 30px; 
+                }
+                .gallery-masonry .gallery-img { 
+                    break-inside: avoid; 
+                    margin-bottom: 30px;
+                    width: 100%;
+                    max-height: none;
+                }
+                @media (max-width: 900px) { .gallery-masonry { column-count: 2; } }
+                @media (max-width: 600px) { .gallery-masonry { column-count: 1; } }
+.gallery-img { animation: fadeIn 1s ease-in; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>финальный рисунок</h1>
+        <p class="author">финальный рисунок</p>
+        <p class="description">финальный рисунок</p>
+    </header>
+    
+    <main class="gallery gallery-masonry">
+<img src="ico.jpg" alt="Рисунок 1" class="gallery-img">
+<img src="главная.png" alt="Рисунок 2" class="gallery-img">
+<img src="контакт.png" alt="Рисунок 3" class="gallery-img">
+<img src="общая.png" alt="Рисунок 4" class="gallery-img">
+<img src="правила.png" alt="Рисунок 5" class="gallery-img">
+<img src="суть_праздника.png" alt="Рисунок 6" class="gallery-img">
+<img src="традиции.png" alt="Рисунок 7" class="gallery-img">
+<img src="факты.png" alt="Рисунок 8" class="gallery-img">
+
+    </main>
+    
+        <section class="annotation-download">
+        <h2>📄 Аннотация к работе</h2>
+        <p class="annotation-desc">Документ Word (DOCX) можно скачать и открыть в соответствующем приложении:</p>
+        <a href="annotation.docx" download class="btn-annotation">
+            ⬇️ Скачать аннотацию (.docx)
+        </a>
+    </section>
+    
+    <footer class="footer">
+        <p class="copyright">© 2027 Конкурс «Планета Web»</p>
+    </footer>
+</body>
+</html>
