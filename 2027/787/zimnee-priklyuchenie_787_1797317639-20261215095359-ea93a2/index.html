@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>⚔️ Герой 0 против Босса</h1>
+
+<div class="stats">
+  <div>❤️ Босс: <span id="bossHp">200</span></div>
+  <div>⭐ Очки: <span id="score">0</span></div>
+  <div>⏱️ Время: <span id="time">10</span></div>
+</div>
+
+<div class="arena">
+  <img src="hero.jpg" class="hero">
+  <img src="boss.png" class="boss">
+</div>
+
+<h2 id="question">Загрузка...</h2>
+
+<div class="answers">
+  <button class="answer"></button>
+  <button class="answer"></button>
+  <button class="answer"></button>
+</div>
+
+<p id="message"></p>
+
+<script src="js/boss.js"></script>
+<script src="js/bonus.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
