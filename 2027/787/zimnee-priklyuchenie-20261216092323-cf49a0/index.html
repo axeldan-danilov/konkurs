@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_kubik.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/class_ks.js"></script>
+    <script src="js/class_tovary.js"></script>
+    <script src="js/class_player.js"></script>
+    <script src="js/class_houses.js"></script>
+    <script src="js/class_stroiMat.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="game_pole">
+        <div class="house" id="house0"></div>
+        <div class="house" id="house1"></div>
+        <div class="house" id="house2"></div>
+        <div class="house" id="house3"></div>
+        <div class="house" id="house4"></div>
+        <div class="house" id="house5"></div>
+        <div class="house" id="house6"></div>
+        <div class="house" id="house7"></div>
+        <div class="house" id="house8"></div>
+        <div class="house" id="house9"></div>
+        <div class="house" id="house10"></div>
+        <div class="house" id="house11"></div>
+        <div class="player" id="player0">
+            <dic class="many player_0"></dic>
+        </div>
+        <div class="player" id="player1">
+            <dic class="many player_1"></dic>
+        </div>
+        <div class="player" id="player2">
+            <dic class="many player_1"></dic>
+        </div>
+        <div class="player" id="player3">
+            <dic class="many player_0"></dic>
+        </div>
+    </div>
+    <div class="tovary">
+        <div class="fovary_"  id="tovary0">Кол: 10, Цена: 1</div>
+        <div class="fovary_"  id="tovary1">Кол: 10, Цена: 1</div>
+        <div class="fovary_"  id="tovary2">Кол: 10, Цена: 1</div>
+        <div class="fovary_"  id="tovary3">Кол: 10, Цена: 1</div>
+        <div class="fovary_ ks_all">
+            <div class="ks_" onclick="f_ksup(event)">вверх</div>
+            <div class="ks_" id="ks_panel">2</div>
+            <div class="ks_" onclick="f_ksdown(event)">вниз</div>
+        </div>
+    </div>
+    <div class="kubiki_class">
+        <div id="dice">
+            <!-- Точки кубика -->
+            <div class="dot dot1"></div>
+            <div class="dot dot2"></div>
+            <div class="dot dot3"></div>
+            <div class="dot dot4"></div>
+            <div class="dot dot5"></div>
+            <div class="dot dot6"></div>
+            <div class="dot dot7"></div>
+            <div class="dot dot8"></div>
+            <div class="dot dot9"></div>
+        </div>
+        <div id="dice1">
+            <!-- Точки кубика -->
+            <div class="dot dot1"></div>
+            <div class="dot dot2"></div>
+            <div class="dot dot3"></div>
+            <div class="dot dot4"></div>
+            <div class="dot dot5"></div>
+            <div class="dot dot6"></div>
+            <div class="dot dot7"></div>
+            <div class="dot dot8"></div>
+            <div class="dot dot9"></div>
+        </div>
+    </div>
+    <script src="js/kubiki.js"></script>
+    <div class="dohody" onclick="f_dohody(event)">завершить игру</div>
+    <div id="scene1"></div>
+    <script src="js/prog.js"></script>
+</body>
+</html>
