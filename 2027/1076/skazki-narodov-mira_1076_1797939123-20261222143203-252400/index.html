@@ -1,11 +1,293 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Сказки народов мира</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07142d">
+<meta name="description" content="Интерактивная карта сказок народов мира — путешествие по легендам, героям и волшебным историям разных стран.">
+<title>Сказки народов мира — волшебная карта</title>
+<style>
+:root{
+  --night:#07152d;--deep:#0b2145;--blue:#163b67;--gold:#ffcf70;--gold2:#e9a83b;
+  --cream:#ffedc5;--paper:#f4d18c;--ink:#301d12;--purple:#442273;--line:rgba(255,209,120,.58);
+  --shadow:0 18px 45px rgba(0,0,0,.4),0 0 28px rgba(255,183,67,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff4d8;background:
+ radial-gradient(ellipse at 50% 12%,rgba(29,78,132,.72),transparent 42%),
+ radial-gradient(ellipse at 8% 44%,rgba(66,47,105,.38),transparent 36%),
+ radial-gradient(ellipse at 92% 63%,rgba(32,74,114,.4),transparent 34%),
+ linear-gradient(180deg,#07152d 0%,#0b2143 48%,#171638 100%);
+ font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.72;background-image:
+ radial-gradient(1px 1px at 8% 12%,#fff 99%,transparent),radial-gradient(2px 2px at 22% 33%,#ffe4a0 99%,transparent),
+ radial-gradient(1px 1px at 37% 7%,#fff 99%,transparent),radial-gradient(1px 1px at 58% 25%,#fff 99%,transparent),
+ radial-gradient(2px 2px at 76% 10%,#ffe5ae 99%,transparent),radial-gradient(1px 1px at 88% 40%,#fff 99%,transparent),
+ radial-gradient(1px 1px at 67% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 12% 78%,#ffe4a0 99%,transparent),
+ radial-gradient(1px 1px at 44% 88%,#fff 99%,transparent),radial-gradient(1px 1px at 94% 85%,#fff 99%,transparent);
+ background-size:420px 360px;}
+body:after{content:"";position:fixed;left:-9rem;top:7rem;width:27rem;height:27rem;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 50%,rgba(255,225,171,.95) 0 27%,rgba(255,208,132,.3) 28% 31%,transparent 55%);filter:blur(1px);opacity:.2}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff0b3;outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(4,15,34,.78);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,210,123,.18)}
+.nav{min-height:72px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:17px;font-weight:bold;color:#ffdc91;letter-spacing:.02em}
+.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0bb,#e7a536 70%,#784219);color:#4a2a12;box-shadow:0 0 18px #e6a54380;font-size:20px}
+.navlinks{display:flex;gap:6px;align-items:center;justify-content:center;flex:1}
+.navlinks a{padding:10px 14px;border:1px solid transparent;border-radius:30px;color:#f8e6bf;font-size:14px;white-space:nowrap;transition:.2s}
+.navlinks a:hover,.navlinks a.active{background:linear-gradient(180deg,#ffe4a1,#d99b3b);color:#39210f;border-color:#fff0b7;box-shadow:0 4px 18px #f4ba5045}
+.searchbox{display:flex;align-items:center;gap:8px;width:210px;padding:8px 12px;border:1px solid rgba(255,211,129,.65);border-radius:24px;background:#081a35;color:#ffe7b0}
+.searchbox span{font-size:18px}
+.searchbox input{width:100%;border:0;outline:0;background:transparent;color:#fff2d6;font-size:13px;min-width:0}
+.searchbox input::placeholder{color:#c8b58c}
+.menu-toggle{display:none;border:1px solid var(--line);background:#102746;color:#ffdf9a;border-radius:12px;padding:8px 11px}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:32px 0 20px;min-height:350px}
+.hero-copy{position:relative;z-index:1;padding:12px 0 20px 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffdc91;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.eyebrow:before,.eyebrow:after{content:"✦";color:#ffcb66}
+h1{font-size:clamp(43px,6.1vw,76px);line-height:.95;margin:0 0 17px;font-weight:500;letter-spacing:-.035em;color:#ffe6a9;text-shadow:0 2px 0 #9c5e1f,0 0 12px #ffc55c,0 0 34px #ffb63878}
+h1 span{display:block;font-style:italic;color:#fff1c8;font-size:.73em;margin-top:8px}
+.hero-sub{font-size:17px;line-height:1.55;color:#f5dfb8;max-width:510px;margin:0 0 22px}
+.ribbon{display:inline-block;padding:10px 24px;background:linear-gradient(180deg,#ffe6a8,#d99a3b);color:#3a2412;border:1px solid #fff0bd;box-shadow:0 5px 16px #0006;clip-path:polygon(0 10%,5% 10%,5% 0,95% 0,95% 10%,100% 10%,96% 50%,100% 90%,95% 90%,95% 100%,5% 100%,5% 90%,0 90%,4% 50%);font-size:15px;font-weight:bold}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid #ffe6a0;border-radius:28px;padding:11px 20px;font-weight:bold;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 24px #0005}
+.btn-gold{background:linear-gradient(180deg,#ffe4a1,#d99a39);color:#3b250e;box-shadow:0 0 20px #ffc85d40}
+.btn-ghost{background:rgba(10,27,54,.78);color:#ffe8b7;border-color:#e6bc68}
+.hero-art{position:relative;min-width:0}
+.hero-art img{width:100%;display:block;border-radius:45% 45% 16px 16px/18% 18% 16px 16px;filter:drop-shadow(0 15px 20px #0009);mask-image:linear-gradient(to bottom,black 0 85%,transparent 100%)}
+.hero-art:after{content:"";position:absolute;inset:8% 5% 15%;border-radius:50%;border:1px solid #ffd47c45;box-shadow:0 0 24px #ffc45b33;pointer-events:none}
+.sparkle{position:absolute;color:#ffe6a0;text-shadow:0 0 12px #ffbd49;animation:twinkle 2.8s ease-in-out infinite}
+.sparkle.s1{top:12%;left:5%;font-size:24px}.sparkle.s2{right:7%;top:5%;font-size:18px;animation-delay:.9s}.sparkle.s3{right:15%;bottom:21%;font-size:22px;animation-delay:1.5s}
+@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.section{padding:22px 0 25px;scroll-margin-top:88px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:15px}
+.section-title{margin:0;color:#ffe5a7;font-size:clamp(25px,3vw,34px);font-weight:500;text-shadow:0 0 16px #ffbd4b55}
+.section-kicker{display:block;color:#d9c399;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.muted{color:#d7c6a5;font:13px Arial,sans-serif}
+.map-shell{position:relative;isolation:isolate;border-radius:25px;padding:10px;background:linear-gradient(130deg,#fbd581,#8d5a25 15%,#f7d078 50%,#775027 88%,#f6d18b);box-shadow:var(--shadow)}
+.map-inner{position:relative;overflow:hidden;border-radius:17px;border:2px solid #f6d68d;aspect-ratio:4.27;background:#132b4d url('assets/images/world-map.jpg') center/100% 100% no-repeat;min-height:170px}
+.map-inner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,24,48,.08),transparent 25%,transparent 76%,rgba(9,24,48,.12))}
+.map-hit{position:absolute;z-index:2;border:0;background:transparent;border-radius:50%;transition:.2s;outline-offset:2px}
+.map-hit:hover,.map-hit.selected{background:rgba(255,210,111,.16);box-shadow:inset 0 0 0 2px #ffe4a0,0 0 24px #ffca64}
+.map-hit.europe{left:10%;top:10%;width:18%;height:66%}.map-hit.africa{left:28%;top:25%;width:20%;height:68%}.map-hit.asia{left:51%;top:8%;width:21%;height:68%}.map-hit.world{left:74%;top:12%;width:21%;height:70%}
+.map-help{position:absolute;right:13px;bottom:10px;z-index:3;color:#f8e5bb;background:#0a1b35b8;border:1px solid #ffdc92;border-radius:20px;padding:6px 11px;font:11px Arial,sans-serif;backdrop-filter:blur(4px)}
+.map-caption{display:flex;justify-content:center;gap:8px;align-items:center;color:#ffdda0;font-size:13px;margin-top:10px;text-align:center}
+.map-caption:before,.map-caption:after{content:"✧";color:#ffc55d}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #d5a956;border-radius:24px;padding:8px 14px;background:#0a1c37;color:#f5dfb4;font-size:13px;transition:.2s}
+.filter:hover,.filter.active{background:linear-gradient(180deg,#ffe6a8,#d89a3d);color:#38220e;border-color:#fff0b9}
+.result-note{color:#d8c49b;font:12px Arial,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.story-card{position:relative;overflow:hidden;border-radius:19px;border:2px solid #efc56f;background:linear-gradient(180deg,#173b63,#0a1c39 70%);box-shadow:0 9px 22px #0006,0 0 0 3px #8f5b25 inset;transition:transform .25s,box-shadow .25s;min-width:0}
+.story-card:hover{transform:translateY(-6px);box-shadow:0 18px 30px #0007,0 0 22px #ffc45b60}
+.story-image{height:160px;position:relative;overflow:hidden;background:#152f53}
+.story-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}
+.story-card:hover .story-image img{transform:scale(1.06)}
+.story-image:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(7,18,37,.7))}
+.story-body{position:relative;padding:14px 13px 15px;min-height:130px}
+.story-region{color:#f4c86e;text-transform:uppercase;letter-spacing:.12em;font:10px Arial,sans-serif}
+.story-title{font-size:18px;line-height:1.12;margin:7px 0 5px;color:#fff0c8;font-weight:500}
+.story-origin{font:12px Arial,sans-serif;color:#d6c6a7;margin:0 0 10px}
+.story-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.read-link{border:0;background:transparent;color:#ffdd97;padding:0;font:13px Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.fav-btn{border:1px solid #d7ad5f;background:#102744;color:#ffd77f;border-radius:50%;width:31px;height:31px;font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
+.fav-btn.is-fav{background:#ffdf93;color:#51300e}
+.empty-state{grid-column:1/-1;border:1px dashed #b88d4c;border-radius:18px;padding:32px;text-align:center;color:#e5d2ac;background:#0c1e39a8}
+.quiz-band{position:relative;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px;padding:24px 28px;margin:24px 0 35px;border-radius:28px;border:2px solid #f4ca78;background:radial-gradient(circle at 85% 50%,#6b398e 0,#351d63 40%,#171d50 100%);box-shadow:0 0 0 5px #47266b,0 0 30px #b67cff55,var(--shadow);overflow:hidden}
+.quiz-band:after{content:"✦  ✧  ✦";position:absolute;right:18px;top:8px;color:#fbd88c;letter-spacing:13px;opacity:.6}
+.quiz-copy h2{font-size:clamp(24px,3vw,34px);font-weight:500;margin:0 0 6px;color:#ffe7ac}
+.quiz-copy p{margin:0;color:#e3cce9;font:14px Arial,sans-serif;line-height:1.5}
+.quiz-action{justify-self:end;display:flex;align-items:center;gap:12px;border:1px solid #ffdfa0;border-radius:30px;padding:12px 20px;background:linear-gradient(180deg,#ffe5a0,#d69a39);color:#3b210d;font-weight:bold;box-shadow:0 7px 18px #0005}
+.quiz-action .cup{font-size:29px}
+.quiz-panel{display:none;margin:-12px 0 35px;padding:24px;border:1px solid #d9b36b;border-radius:22px;background:linear-gradient(135deg,#102847,#281c4d);box-shadow:var(--shadow)}
+.quiz-panel.open{display:block}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:#ffdfa0}
+.quiz-progress{height:7px;border-radius:10px;background:#ffffff20;overflow:hidden;margin-bottom:18px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0a93d,#ffe4a0);transition:width .3s}
+.question{font-size:21px;color:#fff0c8;margin:0 0 16px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{padding:12px 15px;border:1px solid #b98c4c;border-radius:13px;background:#0b1c36;color:#f9e4bc;text-align:left;transition:.2s}
+.answer:hover{border-color:#ffe2a0;background:#23385a}
+.answer.chosen{background:#f7d58d;color:#3b250f;border-color:#fff0b8}
+.answer.correct{background:#d9edbd;color:#233516;border-color:#e9f8d7}.answer.wrong{background:#ffd5c8;color:#5b2018;border-color:#ffe7dd}
+.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.quiz-feedback{font:13px Arial,sans-serif;color:#e8d5ad;min-height:18px}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(1,8,20,.78);backdrop-filter:blur(8px)}
+.modal.open{display:grid}
+.modal-card{position:relative;width:min(620px,100%);max-height:min(85vh,800px);overflow:auto;border:2px solid #e8bb65;border-radius:24px;background:linear-gradient(145deg,#17365b,#0d1d39 55%,#271b4b);box-shadow:0 25px 70px #000b,0 0 35px #ffc35a33}
+.modal-image{width:100%;height:230px;object-fit:cover;display:block;border-bottom:3px solid #e6b958}
+.modal-content{padding:22px 25px 25px}
+.modal-content h2{color:#ffe7ab;font-size:29px;font-weight:500;margin:0 40px 7px 0}
+.modal-meta{font:12px Arial,sans-serif;color:#e9bf6c;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.modal-content p{color:#ecdcbf;line-height:1.65;margin:10px 0}
+.modal-fact{padding:12px 14px;border-left:3px solid #e7b45b;background:#ffffff0b;color:#f5dfb5;border-radius:0 10px 10px 0;margin-top:15px;font-size:14px}
+.close{position:absolute;right:13px;top:13px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #ffe2a0;background:#0a1b35d9;color:#ffe3a0;font-size:23px}
+.footer{border-top:1px solid #d5ad622e;padding:22px 0 30px;text-align:center;color:#bfae8c;font:12px Arial,sans-serif}
+.footer strong{color:#f7d38b;font-family:Georgia,serif;font-size:15px;font-weight:500}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);padding:11px 18px;border:1px solid #ffdf97;border-radius:24px;background:#102642;color:#ffebc1;box-shadow:0 8px 25px #0008;font:13px Arial,sans-serif;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.brand{font-size:15px}.navlinks a{padding:9px 10px;font-size:13px}.searchbox{width:170px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:15px}.story-image{height:175px}}
+@media(max-width:720px){.wrap{width:min(100% - 28px,620px)}.nav{min-height:64px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.searchbox{order:3;width:100%;margin-bottom:10px}.navlinks{display:none;order:4;flex-basis:100%;flex-direction:column;align-items:stretch;padding:0 0 12px}.navlinks.show{display:flex}.navlinks a{text-align:center}.hero{grid-template-columns:1fr;padding-top:26px;gap:0;min-height:unset}.hero-copy{padding:6px 2px 0;text-align:center}.hero-sub{margin-inline:auto}.hero-actions{justify-content:center}.hero-art{max-width:560px;margin:0 auto;width:100%;max-height:210px;overflow:hidden}.hero-art img{width:100%;max-height:230px;object-fit:cover;object-position:center 55%}.sparkle{display:none}.section{padding-top:17px}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.map-inner{aspect-ratio:3.1;min-height:145px}.map-help{font-size:9px;bottom:5px;right:5px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.story-image{height:145px}.story-body{padding:12px 10px;min-height:137px}.story-title{font-size:16px}.quiz-band{grid-template-columns:1fr;text-align:center;padding:22px 16px}.quiz-action{justify-self:center}.answers{grid-template-columns:1fr}.quiz-top{font-size:12px}.modal-image{height:180px}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.story-card{display:grid;grid-template-columns:42% 58%;min-height:140px}.story-image{height:100%;min-height:140px}.story-body{min-height:0;display:flex;flex-direction:column;justify-content:center}.story-title{font-size:17px}.map-inner{aspect-ratio:2.6}.brand{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-<h1>Работа загружается</h1>
-<p>Файлы проекта добавит администратор.</p>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="На главную"><span class="brand-mark">✦</span><span>Сказки народов мира</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="navlinks" id="navlinks" aria-label="Основная навигация">
+      <a class="active" href="#home">⌂ Главная</a>
+      <a href="#stories">▤ Сказки</a>
+      <a href="#map">◎ Карта мира</a>
+      <a href="#quiz">♜ Викторина</a>
+      <a href="#stories" id="navFavorites">♥ Избранное</a>
+    </nav>
+    <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск сказки…" aria-label="Поиск сказки"></label>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">Большое путешествие начинается здесь</div>
+      <h1>Сказки <span>народов мира</span></h1>
+      <p class="hero-sub">Открой дверь в мир чудес: познакомься с героями разных стран, узнай тайны старинных легенд и найди историю, которая станет любимой.</p>
+      <span class="ribbon">Один мир — тысячи удивительных историй</span>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#map">Начать путешествие ✧</a>
+        <button class="btn btn-ghost" id="randomTop">✦ Удиви меня</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Волшебная книга с достопримечательностями мира">
+      <img src="assets/images/storybook.jpg" alt="Открытая волшебная книга, из которой появляются сказочные места мира">
+      <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
+    </div>
+  </section>
+
+  <section class="wrap section" id="map">
+    <div class="section-head">
+      <div><span class="section-kicker">Выбери направление</span><h2 class="section-title">Карта воображения</h2></div>
+      <span class="muted">Нажми на сияющий знак региона</span>
+    </div>
+    <div class="map-shell">
+      <div class="map-inner" role="group" aria-label="Интерактивная карта сказочных регионов">
+        <button class="map-hit europe" data-region="Европа" aria-label="Показать сказки Европы" title="Европа"></button>
+        <button class="map-hit africa" data-region="Африка" aria-label="Показать сказки Африки" title="Африка"></button>
+        <button class="map-hit asia" data-region="Азия" aria-label="Показать сказки Азии" title="Азия"></button>
+        <button class="map-hit world" data-region="Весь мир" aria-label="Показать все сказки" title="Весь мир"></button>
+        <div class="map-help">✦ Выбери регион на карте</div>
+      </div>
+    </div>
+    <div class="map-caption">Каждый уголок Земли хранит свою волшебную историю</div>
+  </section>
+
+  <section class="wrap section" id="stories">
+    <div class="section-head">
+      <div><span class="section-kicker">Открой новую историю</span><h2 class="section-title" id="storiesHeading">Популярные сказки</h2></div>
+      <span class="muted" id="storiesSub">Истории, которые путешествуют сквозь поколения</span>
+    </div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Фильтр по региону">
+        <button class="filter active" data-filter="Все">Все истории</button>
+        <button class="filter" data-filter="Европа">Европа</button>
+        <button class="filter" data-filter="Азия">Азия</button>
+        <button class="filter" data-filter="Африка">Африка</button>
+      </div>
+      <span class="result-note" id="resultNote" aria-live="polite">5 историй</span>
+    </div>
+    <div class="cards" id="storyCards" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="quiz">
+    <div class="quiz-band">
+      <div class="quiz-copy"><h2>Проверь свою мудрость сказочника</h2><p>Вспомни героев, волшебные предметы и удивительные события. Ответь на вопросы и узнай, насколько хорошо ты знаешь сказки мира!</p></div>
+      <button class="quiz-action" id="startQuiz"><span class="cup">🏆</span><span>Пройти викторину<br><small style="font:12px Arial,sans-serif">5 вопросов о сказках</small></span></button>
+    </div>
+    <div class="quiz-panel" id="quizPanel" aria-live="polite">
+      <div class="quiz-top"><strong id="questionCounter">Вопрос 1 из 5</strong><span id="scoreLabel">Верных ответов: 0</span></div>
+      <div class="quiz-progress"><span id="progressBar"></span></div>
+      <h3 class="question" id="questionText"></h3>
+      <div class="answers" id="answerList"></div>
+      <div class="quiz-footer"><span class="quiz-feedback" id="quizFeedback"></span><button class="btn btn-gold" id="nextQuestion" disabled>Далее →</button></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><strong>✧ Сказки народов мира ✧</strong><br>Пусть у каждой истории будет свой слушатель, а у каждого путешествия — счастливый конец.</div></footer>
+
+<div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="modal-card"><button class="close" id="closeModal" aria-label="Закрыть">×</button><img class="modal-image" id="modalImage" src="" alt=""><div class="modal-content"><div class="modal-meta" id="modalMeta"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-fact" id="modalFact"></div><div style="margin-top:18px"><button class="btn btn-gold" id="modalFavorite">♡ Добавить в избранное</button></div></div></article>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const ART = {iv:'assets/images/ivan.jpg',momo:'assets/images/momotaro.jpg',aladdin:'assets/images/aladdin.jpg',lion:'assets/images/lion.jpg',snow:'assets/images/snow-queen.jpg'};
+const stories = [
+ {id:'ivan',title:'Иван-царевич и Серый Волк',short:'Иван-царевич и Серый Волк',origin:'Русская народная сказка',region:'Европа',tag:'Славянские мотивы',image:ART.iv,description:'Иван-царевич отправляется на поиски Жар-птицы и встречает необычного спутника — Серого Волка. Вместе они преодолевают испытания, учатся доверять друг другу и понимают, что верность и смелость порой дороже любого сокровища.',fact:'В этой истории волк становится не врагом, а верным помощником героя. Сказка напоминает: настоящая дружба может появиться там, где её совсем не ждёшь.'},
+ {id:'momotaro',title:'Момотаро — мальчик-персик',short:'Момотаро',origin:'Японская народная сказка',region:'Азия',tag:'Япония',image:ART.momo,description:'Однажды пожилые супруги находят в реке огромный персик. Из него появляется мальчик, которого называют Момотаро. Повзрослев, он отправляется на остров чудовищ и по дороге находит верных друзей — собаку, обезьяну и фазана.',fact:'Имя Момотаро переводят как «Персиковый мальчик». В японской традиции эта история прославляет смелость, доброту и взаимопомощь.'},
+ {id:'aladdin',title:'Аладдин и волшебная лампа',short:'Аладдин',origin:'Восточная сказочная история',region:'Азия',tag:'Ближний Восток',image:ART.aladdin,description:'Юный Аладдин находит таинственную лампу, в которой скрывается могущественный джинн. Неожиданное волшебство меняет его жизнь, но герою предстоит понять: желания исполняются не вместо поступков, а вместе с ответственностью за них.',fact:'История об Аладдине стала широко известна благодаря европейским пересказам цикла «Тысяча и одна ночь».'},
+ {id:'lion',title:'Лев и шакал',short:'Лев и шакал',origin:'Африканские сказочные мотивы',region:'Африка',tag:'Устные традиции Африки',image:ART.lion,description:'В саванне встречаются могучий лев и находчивый шакал. Один привык полагаться на силу, другой — на наблюдательность и смекалку. Их история показывает, что разумный совет и осторожность иногда оказываются сильнее грубой силы.',fact:'В сказках разных народов Африки животные часто говорят и действуют как люди, помогая слушателям размышлять о характере, справедливости и выборе.'},
+ {id:'snow',title:'Снежная королева',short:'Снежная Королева',origin:'Литературная сказка Дании',region:'Европа',tag:'Ганс Христиан Андерсен',image:ART.snow,description:'Кай попадает во власть Снежной королевы, и Герда отправляется на долгий путь, чтобы найти и спасти друга. На её дороге встречаются необычные помощники, опасности и испытания, но сердце Герды не сдаётся.',fact:'Это авторская сказка датского писателя Ганса Христиана Андерсена, впервые опубликованная в 1844 году. Её главные темы — дружба, преданность и сила любви.'}
+];
+const quiz = [
+ {q:'Из чего появился японский герой Момотаро?',a:['Из огромного персика','Из золотого яйца','Из волшебного цветка','Из морской раковины'],correct:0,why:'Момотаро — «Персиковый мальчик»: старики нашли его внутри огромного персика.'},
+ {q:'Кто стал верным помощником Ивана-царевича?',a:['Серый Волк','Жар-птица','Кощей','Конёк-Горбунок'],correct:0,why:'Серый Волк помогает Ивану пройти через множество испытаний.'},
+ {q:'Какой волшебный предмет нашёл Аладдин?',a:['Золотой ключ','Волшебную лампу','Невидимый плащ','Хрустальный шар'],correct:1,why:'В лампе жил джинн, способный исполнять желания.'},
+ {q:'Кого отправилась спасать Герда в сказке Андерсена?',a:['Своего брата','Принца','Кая','Северного оленя'],correct:2,why:'Герда преодолела долгий путь, чтобы вернуть Кая.'},
+ {q:'Что часто помогает героям сказок преодолеть трудности?',a:['Только богатство','Хитрость и равнодушие','Случайная удача','Смелость, доброта и помощь друзей'],correct:3,why:'Во многих сказках важны доброта, смелость, верность и взаимопомощь.'}
+];
+let activeRegion='Все',favorites=new Set(),showFavorites=false,currentStory=null,quizIndex=0,quizScore=0,quizChosen=null;
+// Избранное хранится в памяти страницы; постоянное хранилище не используется.
+const $=s=>document.querySelector(s);
+const cardsEl=$('#storyCards');
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2100)}
+function renderStories(){
+ let q=$('#searchInput').value.trim().toLocaleLowerCase('ru');
+ let list=stories.filter(s=>(activeRegion==='Все'||activeRegion==='Весь мир'||s.region===activeRegion)&&(!showFavorites||favorites.has(s.id))&&(!q||[s.title,s.origin,s.region,s.tag,s.description].join(' ').toLocaleLowerCase('ru').includes(q)));
+ cardsEl.innerHTML='';
+ if(!list.length){cardsEl.innerHTML='<div class="empty-state">'+(showFavorites?'В избранном пока пусто. Нажми на сердечко у понравившейся сказки.':'Таких историй не нашлось. Попробуй изменить запрос или выбрать другой регион.')+'</div>'}
+ list.forEach(s=>{
+  const card=document.createElement('article');card.className='story-card';
+  card.innerHTML=`<div class="story-image"><img src="${s.image}" alt="Иллюстрация к сказке «${s.title}»" loading="lazy"></div><div class="story-body"><div class="story-region">${s.region} · ${s.tag}</div><h3 class="story-title">${s.short}</h3><p class="story-origin">${s.origin}</p><div class="story-bottom"><button class="read-link" data-open="${s.id}">Открыть сказку →</button><button class="fav-btn ${favorites.has(s.id)?'is-fav':''}" data-fav="${s.id}" aria-label="${favorites.has(s.id)?'Убрать из':'Добавить в'} избранное">${favorites.has(s.id)?'♥':'♡'}</button></div></div>`;
+  cardsEl.appendChild(card);
+ });
+ $('#resultNote').textContent=`${list.length} ${list.length===1?'история':(list.length>=2&&list.length<=4?'истории':'историй')}`;
+ $('#storiesHeading').textContent=showFavorites?'Избранные сказки':(activeRegion==='Все'?'Популярные сказки':`Сказки: ${activeRegion}`);
+ $('#storiesSub').textContent=showFavorites?'Истории, которые ты отметил(а) сердечком':'Истории, которые путешествуют сквозь поколения';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',!showFavorites&&b.dataset.filter===activeRegion));
+ document.querySelectorAll('.map-hit').forEach(b=>b.classList.toggle('selected',!showFavorites&&b.dataset.region===activeRegion));
+}
+function setRegion(region){activeRegion=region;showFavorites=false;renderStories();$('#stories').scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleFavorite(id){if(favorites.has(id)){favorites.delete(id);toast('Сказка удалена из избранного')}else{favorites.add(id);toast('Сказка добавлена в избранное ♥')}renderStories();if(currentStory&&currentStory.id===id)updateModalFavorite()}
+function openStory(id){const s=stories.find(x=>x.id===id);if(!s)return;currentStory=s;$('#modalImage').src=s.image;$('#modalImage').alt='Иллюстрация к сказке «'+s.title+'»';$('#modalMeta').textContent=s.origin+' · '+s.region;$('#modalTitle').textContent=s.title;$('#modalDescription').textContent=s.description;$('#modalFact').textContent=s.fact;updateModalFavorite();$('#storyModal').classList.add('open');document.body.style.overflow='hidden';$('#closeModal').focus()}
+function updateModalFavorite(){if(!currentStory)return;$('#modalFavorite').textContent=favorites.has(currentStory.id)?'♥ В избранном':'♡ Добавить в избранное'}
+function closeModal(){ $('#storyModal').classList.remove('open');document.body.style.overflow='';currentStory=null;}
+function randomStory(){const s=stories[Math.floor(Math.random()*stories.length)];openStory(s.id)}
+
+cardsEl.addEventListener('click',e=>{const open=e.target.closest('[data-open]'),fav=e.target.closest('[data-fav]');if(open)openStory(open.dataset.open);if(fav)toggleFavorite(fav.dataset.fav)});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>setRegion(b.dataset.filter)));
+document.querySelectorAll('.map-hit').forEach(b=>b.addEventListener('click',()=>setRegion(b.dataset.region)));
+$('#searchInput').addEventListener('input',()=>{showFavorites=false;renderStories()});
+$('#navFavorites').addEventListener('click',()=>{showFavorites=true;activeRegion='Все';renderStories()});
+$('#randomTop').addEventListener('click',randomStory);
+$('#closeModal').addEventListener('click',closeModal);
+$('#storyModal').addEventListener('click',e=>{if(e.target===$('#storyModal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#modalFavorite').addEventListener('click',()=>{if(currentStory)toggleFavorite(currentStory.id)});
+$('#menuToggle').addEventListener('click',()=>{const open=$('#navlinks').classList.toggle('show');$('#menuToggle').setAttribute('aria-expanded',String(open))});
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{$('#navlinks').classList.remove('show');$('#menuToggle').setAttribute('aria-expanded','false')}));
+
+function renderQuestion(){const q=quiz[quizIndex];quizChosen=null;$('#questionCounter').textContent=`Вопрос ${quizIndex+1} из ${quiz.length}`;$('#scoreLabel').textContent=`Верных ответов: ${quizScore}`;$('#questionText').textContent=q.q;$('#progressBar').style.width=`${quizIndex/quiz.length*100}%`;$('#answerList').innerHTML='';q.a.forEach((text,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=text;b.addEventListener('click',()=>chooseAnswer(i));$('#answerList').appendChild(b)});$('#quizFeedback').textContent='Выбери один вариант ответа.';$('#nextQuestion').disabled=true;$('#nextQuestion').textContent=quizIndex===quiz.length-1?'Узнать результат':'Далее →'}
+function chooseAnswer(index){if(quizChosen!==null)return;quizChosen=index;const q=quiz[quizIndex];const buttons=[...$('#answerList').children];buttons.forEach((b,i)=>{if(i===q.correct)b.classList.add('correct');if(i===index&&i!==q.correct)b.classList.add('wrong');b.disabled=true});if(index===q.correct){quizScore++;$('#quizFeedback').textContent='Верно! '+q.why}else{$('#quizFeedback').textContent='Почти! '+q.why}$('#scoreLabel').textContent=`Верных ответов: ${quizScore}`;$('#nextQuestion').disabled=false}
+function finishQuiz(){const panel=$('#quizPanel');$('#questionCounter').textContent='Путешествие завершено';$('#progressBar').style.width='100%';$('#questionText').textContent=`Твой результат: ${quizScore} из ${quiz.length}`;$('#answerList').innerHTML='';const p=document.createElement('p');p.style.cssText='grid-column:1/-1;color:#f4dfb8;line-height:1.6;margin:0';p.textContent=quizScore===5?'Браво! Ты настоящий хранитель сказочных историй.':quizScore>=3?'Прекрасный результат! Ты уже многое знаешь — впереди ещё много чудес.':'Самое время отправиться в новое путешествие по сказкам. Попробуй ещё раз!';$('#answerList').appendChild(p);$('#quizFeedback').textContent='';$('#nextQuestion').disabled=false;$('#nextQuestion').textContent='Пройти ещё раз';$('#nextQuestion').dataset.restart='true'}
+$('#startQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;$('#quizPanel').classList.add('open');$('#nextQuestion').dataset.restart='false';renderQuestion();$('#quizPanel').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#nextQuestion').addEventListener('click',()=>{if($('#nextQuestion').dataset.restart==='true'){quizIndex=0;quizScore=0;$('#nextQuestion').dataset.restart='false';renderQuestion();return}if(quizChosen===null)return;if(quizIndex<quiz.length-1){quizIndex++;renderQuestion()}else finishQuiz()});
+renderStories();
+</script>
 </body>
 </html>
