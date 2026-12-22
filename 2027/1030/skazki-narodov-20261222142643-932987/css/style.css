@@ -1,0 +1,623 @@
+/* ===== Базовые стили ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FFF8E7 0%, #E0F7FA 50%, #FFF3E0 100%);
+  min-height: 100vh;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Звёздный фон */
+.stars-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: #FFD93D;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #FF9F45, #FF6B6B, #4D96FF);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.logo-icon {
+  font-size: 2rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 0 #ddd;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 #ddd;
+}
+
+.nav-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #ddd;
+}
+
+.lucky-btn {
+  background: #FFD93D !important;
+  color: #5D4037;
+}
+
+.stars-counter {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #FF9F45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.star-icon {
+  font-size: 1.3rem;
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Секции ===== */
+.section {
+  display: none;
+  padding: 30px 20px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #FF6B6B;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 0 #FFE0B2;
+}
+
+/* ===== Главная ===== */
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #FF6B6B;
+  line-height: 1.3;
+  text-shadow: 2px 2px 0 #FFE0B2;
+}
+
+.hero-sub {
+  font-size: 1.3rem;
+  color: #5D4037;
+  margin-top: 10px;
+}
+
+/* Карта */
+.map-container {
+  background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 60%, #F4A460 100%);
+  border-radius: 30px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.world-map {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cpath fill='%23A8D5A2' d='M150,180 Q200,100 300,120 T450,100 T600,140 T750,110 T900,150 L900,350 Q750,380 600,360 T400,380 T200,350 Z'/%3E%3Cpath fill='%238FBC8F' d='M100,200 Q150,150 250,180 T400,160 T550,200 T700,170 T850,210 L850,400 Q700,420 550,400 T350,420 T150,400 Z'/%3E%3C/svg%3E") center/cover no-repeat;
+  border-radius: 20px;
+}
+
+.map-marker {
+  position: absolute;
+  background: white;
+  border: 4px solid #FF9F45;
+  border-radius: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.25s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 5;
+  min-width: 80px;
+}
+
+.map-marker:hover {
+  transform: scale(1.15) translateY(-8px);
+  border-color: #FF6B6B;
+  box-shadow: 0 8px 20px rgba(255,107,107,0.4);
+}
+
+.map-marker:hover .marker-character {
+  animation: wave 0.5s ease infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+.marker-flag {
+  font-size: 1.5rem;
+}
+
+.marker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5D4037;
+}
+
+.marker-character {
+  font-size: 1.8rem;
+  transition: transform 0.3s;
+}
+
+/* Быстрые кнопки */
+.quick-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.big-btn {
+  background: linear-gradient(180deg, #FF9F45, #FF6B6B);
+  color: white;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #E85A4F;
+  transition: all 0.15s;
+}
+
+.big-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #E85A4F;
+}
+
+.big-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #E85A4F;
+}
+
+/* ===== Карточки сказок ===== */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.story-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+  border: 4px solid transparent;
+}
+
+.story-card:hover {
+  transform: translateY(-8px);
+  border-color: #FFD93D;
+  box-shadow: 0 15px 35px rgba(255,217,61,0.3);
+}
+
+.story-card-emoji {
+  font-size: 4rem;
+  text-align: center;
+  padding: 30px 20px 10px;
+  background: linear-gradient(135deg, #FFF8E7, #E0F7FA);
+}
+
+.story-card-body {
+  padding: 16px 20px 24px;
+}
+
+.story-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FF6B6B;
+  margin-bottom: 4px;
+}
+
+.story-card-country {
+  font-size: 0.9rem;
+  color: #4D96FF;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.story-card-preview {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.story-card .big-btn {
+  width: 100%;
+  font-size: 1rem;
+  padding: 12px;
+}
+
+/* ===== Чтение сказки ===== */
+.back-btn {
+  background: white;
+  border: 3px solid #4D96FF;
+  color: #4D96FF;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: #4D96FF;
+  color: white;
+}
+
+.story-card-full {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.story-full-emoji {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.story-full-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #FF6B6B;
+  margin-bottom: 6px;
+}
+
+.story-full-country {
+  text-align: center;
+  color: #4D96FF;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+}
+
+.story-full-text {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.story-full-text p {
+  margin-bottom: 14px;
+}
+
+.star-reward {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #FFF8E7, #FFE0B2);
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.star-reward .big-star {
+  font-size: 3rem;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Викторина ===== */
+.quiz-container {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  max-width: 550px;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.quiz-image {
+  font-size: 6rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.quiz-question {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #5D4037;
+  margin-bottom: 24px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-option {
+  background: #E0F7FA;
+  border: 3px solid #4D96FF;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-option:hover {
+  background: #4D96FF;
+  color: white;
+  transform: scale(1.03);
+}
+
+.quiz-option.correct {
+  background: #6BCB77 !important;
+  border-color: #4CAF50;
+  color: white;
+}
+
+.quiz-option.wrong {
+  background: #FF6B6B !important;
+  border-color: #E53935;
+  color: white;
+}
+
+.quiz-feedback {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  min-height: 40px;
+}
+
+.quiz-score {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FF9F45;
+}
+
+/* ===== Раскраски ===== */
+.coloring-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.color-select-btn {
+  background: white;
+  border: 3px solid #FF9F45;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.color-select-btn.active,
+.color-select-btn:hover {
+  background: #FF9F45;
+  color: white;
+}
+
+.coloring-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.palette {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.color-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.color-btn:hover,
+.color-btn.selected {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px #FF6B6B;
+}
+
+#colorCanvas {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  cursor: crosshair;
+  max-width: 100%;
+  border: 4px solid #E0F7FA;
+}
+
+/* ===== Модалка сюрприза ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  max-width: 400px;
+  animation: pop 0.5s ease;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  font-size: 2rem;
+  color: #FF6B6B;
+  margin-bottom: 10px;
+}
+
+.surprise-emoji {
+  font-size: 3rem;
+  margin: 20px 0;
+  animation: bounce 1s infinite;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    padding: 12px;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .world-map {
+    height: 320px;
+  }
+  .map-marker {
+    min-width: 60px;
+    padding: 6px 8px;
+  }
+  .marker-label {
+    font-size: 0.65rem;
+  }
+  .story-card-full {
+    padding: 24px;
+  }
+  .story-full-title {
+    font-size: 1.7rem;
+  }
+}
