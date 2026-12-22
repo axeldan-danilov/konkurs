@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сказки народов мира — Волшебное путешествие</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root{--cream:#FDF8F0;--cream-dark:#F5EDE0;--ink:#2C2640;--ink-soft:#5A5470;--purple:#5C4B8A;--purple-light:#8B7BB5;--pink:#D46A8E;--gold:#C9A227;--gold-light:#E8D48B;--teal:#6BA3B5;--white:#FFF;--shadow:0 12px 40px rgba(44,38,64,.12);--shadow-soft:0 6px 20px rgba(44,38,64,.08);--radius:20px;--radius-sm:12px;--transition:.35s cubic-bezier(.4,0,.2,1);--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Nunito',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}
+.container{width:min(1120px,92%);margin-inline:auto}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:4px;height:4px;background:var(--gold-light);border-radius:50%;opacity:.4;animation:float-up linear infinite}
+@keyframes float-up{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(253,248,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--transition)}
+.nav.scrolled{border-bottom-color:rgba(92,75,138,.1);box-shadow:var(--shadow-soft)}
+.nav-logo{font-family:var(--font-display);font-size:1.45rem;font-weight:700;color:var(--purple)}
+.nav-links{display:flex;gap:1.35rem;flex-wrap:wrap}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--ink-soft);transition:color var(--transition);position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:width var(--transition)}
+.nav-links a:hover{color:var(--purple)}.nav-links a:hover::after{width:100%}
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:6px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:var(--transition)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.75rem;border-radius:50px;font-weight:600;font-size:.95rem;transition:var(--transition)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#7A68A8);color:var(--white);box-shadow:0 8px 24px rgba(92,75,138,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(92,75,138,.4)}
+.btn-ghost{background:transparent;color:var(--purple);border:2px solid var(--purple-light)}
+.btn-ghost:hover{background:rgba(92,75,138,.08);border-color:var(--purple)}
+.btn-sm{padding:.55rem 1.1rem;font-size:.85rem}
+.btn-audio{background:linear-gradient(135deg,#6BA3B5,#5C8A9A);color:#fff;box-shadow:0 4px 14px rgba(107,163,181,.35)}
+.btn-audio.playing{background:linear-gradient(135deg,var(--pink),#B85A7A)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:8rem 5% 4rem;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(212,106,142,.12),transparent),radial-gradient(ellipse 60% 50% at 20% 80%,rgba(107,163,181,.1),transparent),linear-gradient(180deg,var(--cream),var(--cream-dark))}
+.hero-content{position:relative;z-index:2;max-width:640px}
+.hero-eyebrow{font-size:.9rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.hero-title{font-family:var(--font-display);font-size:clamp(3rem,8vw,5.2rem);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:1.5rem}
+.hero-subtitle{font-size:1.15rem;color:var(--ink-soft);max-width:480px;margin-bottom:2.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-decoration{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(420px,40vw);height:min(420px,40vw);pointer-events:none}
+.moon{position:absolute;top:10%;right:15%;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#FFF9E6,#F5E6C8);box-shadow:0 0 60px rgba(232,212,139,.5);animation:pulse-moon 6s ease-in-out infinite}
+@keyframes pulse-moon{0%,100%{box-shadow:0 0 40px rgba(232,212,139,.4)}50%{box-shadow:0 0 80px rgba(232,212,139,.7)}}
+.castle{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:280px;height:220px;background:linear-gradient(180deg,transparent 40%,rgba(92,75,138,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 220'%3E%3Cpath fill='%235C4B8A' fill-opacity='0.15' d='M40 220V120h30v-40h20v40h30V80h20v40h30V60h20v60h30v100H40zm50-140h20v20h-20V80zm80-20h20v20h-20V60z'/%3E%3C/svg%3E") center bottom/contain no-repeat;opacity:.7}
+section{position:relative;padding:5rem 0;z-index:1}
+.section-header{text-align:center;max-width:640px;margin:0 auto 3rem}
+.section-label{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.8rem);font-weight:700;color:var(--ink);margin-bottom:1rem}
+.section-desc{color:var(--ink-soft);font-size:1.05rem}
+.journey{background:linear-gradient(180deg,var(--cream-dark),var(--cream))}
+.regions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.region-card{position:relative;background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-soft);border:1px solid rgba(92,75,138,.06);cursor:pointer;transition:var(--transition);overflow:hidden}
+.region-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,var(--purple));transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.region-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.region-card:hover::before,.region-card.active::before{transform:scaleX(1)}
+.region-card.active{border-color:var(--accent,var(--purple));box-shadow:0 0 0 2px rgba(92,75,138,.15)}
+.region-emoji{font-size:2.2rem;margin-bottom:.75rem;display:block}
+.region-name{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.region-count{font-size:.85rem;color:var(--ink-soft);margin-bottom:.5rem}
+.region-desc{font-size:.88rem;color:var(--ink-soft);line-height:1.45}
+.map-section{background:var(--cream)}
+.map-wrap{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);overflow:hidden}
+.map-svg{width:100%;height:auto;max-height:420px;display:block}
+.map-region{fill:#E8DFD0;stroke:#C9B8A0;stroke-width:1.5;cursor:pointer;transition:fill .25s}
+.map-region:hover,.map-region.active{fill:#D4C4E8;stroke:var(--purple)}
+.map-label{font-family:var(--font-body);font-size:11px;font-weight:600;fill:var(--ink);pointer-events:none}
+.map-info{margin-top:1.25rem;padding:1.25rem;background:var(--cream-dark);border-radius:var(--radius-sm);min-height:80px;display:none}
+.map-info.visible{display:block;animation:fadeIn .35s ease}
+.map-info h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:.4rem}
+.map-info p{color:var(--ink-soft);font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:1.25rem;margin-bottom:2.5rem;padding:1.5rem;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+.filter-group{display:flex;flex-direction:column;gap:.4rem;flex:1;min-width:150px}
+.filter-group label{font-size:.8rem;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.filter-group select,.filter-group input{padding:.7rem 1rem;border:1.5px solid rgba(92,75,138,.15);border-radius:var(--radius-sm);font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--cream);transition:border-color var(--transition)}
+.filter-group select:focus,.filter-group input:focus{outline:none;border-color:var(--purple-light)}
+.search-group{flex:1.5}
+.tales-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.tale-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);border:1px solid rgba(92,75,138,.06);transition:var(--transition);cursor:pointer;display:flex;flex-direction:column}
+.tale-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tale-card-header{padding:1.25rem 1.25rem .75rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.tale-emoji{font-size:2rem;line-height:1}
+.tale-region-badge{font-size:.72rem;font-weight:600;padding:.3rem .7rem;border-radius:50px;background:rgba(92,75,138,.1);color:var(--purple);white-space:nowrap}
+.tale-card-body{padding:0 1.25rem 1.25rem;flex:1;display:flex;flex-direction:column}
+.tale-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;line-height:1.25}
+.tale-preview{font-size:.9rem;color:var(--ink-soft);line-height:1.55;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tale-themes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.theme-tag{font-size:.72rem;font-weight:600;padding:.25rem .6rem;border-radius:50px;background:var(--cream-dark);color:var(--ink-soft)}
+.tale-card-actions{padding:0 1.25rem 1.25rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.random-section{background:linear-gradient(135deg,rgba(92,75,138,.08),rgba(212,106,142,.08))}
+.random-card{text-align:center;background:var(--white);border-radius:var(--radius);padding:3rem 2rem;box-shadow:var(--shadow);max-width:560px;margin:0 auto}
+.random-icon{font-size:2.5rem;color:var(--gold);margin-bottom:1rem}
+.random-card h2{font-family:var(--font-display);font-size:2rem;margin-bottom:.5rem}
+.random-card>p{color:var(--ink-soft);margin-bottom:1.75rem}
+.random-result{margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(92,75,138,.12);text-align:left;animation:fadeIn .5s ease}
+.random-result h3{font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem}
+.random-result .region-badge{display:inline-block;font-size:.8rem;font-weight:600;color:var(--purple);margin-bottom:1rem}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.quiz-card{background:var(--white);border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow);max-width:640px;margin:0 auto}
+.quiz-progress{height:6px;background:var(--cream-dark);border-radius:3px;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:3px;transition:width .4s}
+.quiz-question{font-family:var(--font-display);font-size:1.35rem;font-weight:600;margin-bottom:1.5rem;line-height:1.35}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-option{padding:1rem 1.25rem;border:2px solid rgba(92,75,138,.12);border-radius:var(--radius-sm);text-align:left;font-size:1rem;font-weight:500;transition:var(--transition);background:var(--cream)}
+.quiz-option:hover:not(:disabled){border-color:var(--purple-light);background:rgba(92,75,138,.05)}
+.quiz-option.correct{border-color:#4CAF50;background:rgba(76,175,80,.12);color:#2E7D32}
+.quiz-option.wrong{border-color:#E57373;background:rgba(229,115,115,.12);color:#C62828}
+.quiz-option:disabled{cursor:default}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(92,75,138,.1)}
+.quiz-score{font-weight:600;color:var(--purple)}
+.ending-section{background:var(--cream-dark)}
+.ending-card{background:var(--white);border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow);max-width:700px;margin:0 auto}
+.ending-story{background:var(--cream);border-radius:var(--radius-sm);padding:1.5rem;margin-bottom:1.5rem;border-left:4px solid var(--gold)}
+.ending-story h3{font-family:var(--font-display);font-size:1.4rem;margin-bottom:.75rem}
+.ending-story p{color:var(--ink-soft);margin-bottom:.5rem}
+.ending-options{display:flex;flex-direction:column;gap:.75rem}
+.ending-option{padding:1rem 1.25rem;border:2px solid rgba(92,75,138,.12);border-radius:var(--radius-sm);text-align:left;font-size:.98rem;transition:var(--transition);background:var(--cream);cursor:pointer}
+.ending-option:hover:not(:disabled){border-color:var(--purple-light);background:rgba(92,75,138,.05)}
+.ending-option.correct{border-color:#4CAF50;background:rgba(76,175,80,.12)}
+.ending-option.wrong{border-color:#E57373;background:rgba(229,115,115,.12)}
+.ending-feedback{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:var(--radius-sm);display:none;animation:fadeIn .4s}
+.ending-feedback.show{display:block}
+.ending-feedback.ok{background:rgba(76,175,80,.12);color:#2E7D32}
+.ending-feedback.bad{background:rgba(229,115,115,.12);color:#C62828}
+.puzzle-section{background:linear-gradient(180deg,var(--cream),var(--cream-dark))}
+.puzzle-wrap{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);max-width:520px;margin:0 auto;text-align:center}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:1.5rem auto;max-width:360px;aspect-ratio:1;background:var(--ink);border-radius:8px;padding:4px}
+.puzzle-tile{background:linear-gradient(135deg,#E8D4F0,#D4C4E8);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:transform .15s,background .2s;user-select:none;aspect-ratio:1}
+.puzzle-tile:hover:not(.empty){transform:scale(.96)}
+.puzzle-tile.empty{background:rgba(44,38,64,.3);cursor:default}
+.puzzle-tile.correct-pos{background:linear-gradient(135deg,#C8E6C9,#A5D6A7)}
+.puzzle-status{margin-top:1rem;font-weight:600;color:var(--purple);min-height:1.5em}
+.puzzle-hint{font-size:.9rem;color:var(--ink-soft);margin-top:.5rem}
+.dict-section{background:var(--cream)}
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.dict-card{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-soft);border:1px solid rgba(92,75,138,.06);transition:var(--transition)}
+.dict-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dict-word{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--purple);margin-bottom:.25rem}
+.dict-lang{font-size:.8rem;font-weight:600;color:var(--gold);margin-bottom:.75rem}
+.dict-meaning{color:var(--ink-soft);font-size:.95rem;margin-bottom:.75rem}
+.dict-pronounce{font-size:.85rem;color:var(--teal);font-style:italic;display:flex;align-items:center;gap:.5rem}
+.dict-speak{width:32px;height:32px;border-radius:50%;background:rgba(107,163,181,.15);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--transition)}
+.dict-speak:hover{background:var(--teal);color:#fff}
+.about{background:var(--cream-dark)}
+.about-content{max-width:680px;margin:0 auto;text-align:center}
+.about-content h2{font-family:var(--font-display);font-size:2rem;margin-bottom:1.25rem}
+.about-content p{color:var(--ink-soft);margin-bottom:1rem}
+.about-note{font-size:.9rem;font-style:italic;opacity:.85}
+.footer{padding:2.5rem 0;text-align:center;background:var(--ink);color:rgba(255,255,255,.8)}
+.footer p{font-family:var(--font-display);font-size:1.1rem}
+.footer-small{font-family:var(--font-body);font-size:.85rem;margin-top:.5rem;opacity:.6}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.modal[hidden]{display:none}
+.modal-overlay{position:absolute;inset:0;background:rgba(44,38,64,.55);backdrop-filter:blur(4px);animation:fadeIn .3s}
+.modal-content{position:relative;background:var(--white);border-radius:var(--radius);max-width:640px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:modalIn .35s}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;font-size:1.5rem;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;transition:var(--transition);z-index:2}
+.modal-close:hover{background:var(--cream-dark);color:var(--ink)}
+.modal-body{padding:2.5rem 2rem 2rem}
+.modal-emoji{font-size:3rem;margin-bottom:1rem}
+.modal-region{font-size:.85rem;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.modal-title{font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:1.25rem;line-height:1.2}
+.modal-text{color:var(--ink-soft);line-height:1.7;margin-bottom:1.5rem}
+.modal-text p+p{margin-top:1rem}
+.modal-moral{background:linear-gradient(135deg,rgba(92,75,138,.08),rgba(201,162,39,.1));border-left:4px solid var(--gold);padding:1rem 1.25rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;color:var(--ink)}
+.modal-moral strong{display:block;font-style:normal;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin-bottom:.35rem}
+.modal-audio-bar{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding:.75rem 1rem;background:var(--cream-dark);border-radius:var(--radius-sm)}
+.empty-state{grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-soft)}
+.empty-state span{font-size:2.5rem;display:block;margin-bottom:1rem}
+@media(max-width:900px){.nav-links{gap:1rem}.nav-links a{font-size:.82rem}}
+@media(max-width:768px){
+.nav-links{position:fixed;top:0;right:0;height:100vh;width:280px;background:var(--white);flex-direction:column;padding:5rem 2rem 2rem;gap:1.25rem;box-shadow:-8px 0 30px rgba(0,0,0,.1);transform:translateX(100%);transition:transform var(--transition);overflow-y:auto}
+.nav-links.open{transform:translateX(0)}
+.nav-burger{display:flex;z-index:110}
+.nav-burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.active span:nth-child(2){opacity:0}
+.nav-burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hero{padding-top:7rem;text-align:center}.hero-content{margin:0 auto}.hero-subtitle{margin-inline:auto}.hero-actions{justify-content:center}.hero-decoration{display:none}
+.filters{flex-direction:column}.quiz-footer{flex-direction:column;gap:1rem}
+}
+@media(max-width:480px){.hero-title{font-size:2.6rem}.modal-body{padding:2rem 1.25rem 1.5rem}.puzzle-tile{font-size:1.4rem}}
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="nav" id="nav">
+  <div class="nav-logo">✦ Сказки мира</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Главная</a></li>
+    <li><a href="#journey">Путешествие</a></li>
+    <li><a href="#map">Карта</a></li>
+    <li><a href="#tales">Сказки</a></li>
+    <li><a href="#ending">Концовка</a></li>
+    <li><a href="#puzzle">Пазл</a></li>
+    <li><a href="#dict">Словарь</a></li>
+    <li><a href="#quiz">Викторина</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+<header class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Волшебное путешествие</p>
+    <h1 class="hero-title">Сказки народов<br />мира</h1>
+    <p class="hero-subtitle">Откройте двери в удивительные миры, где живут герои, волшебники и мудрые животные. Выберите страну — и сказка начнётся.</p>
+    <div class="hero-actions">
+      <a href="#journey" class="btn btn-primary">Начать путешествие</a>
+      <button class="btn btn-ghost" id="btn-random-hero">Случайная сказка</button>
+    </div>
+  </div>
+  <div class="hero-decoration"><div class="moon"></div><div class="castle"></div></div>
+</header>
+<section class="journey" id="journey">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Выберите направление</span>
+      <h2 class="section-title">Карта волшебных земель</h2>
+      <p class="section-desc">Каждый народ хранит свои уникальные истории. Кликните, чтобы отправиться в путь.</p>
+    </div>
+    <div class="regions-grid" id="regions-grid"></div>
+  </div>
+</section>
+<section class="map-section" id="map">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Сказочная география</span>
+      <h2 class="section-title">Карта сказочного мира</h2>
+      <p class="section-desc">Кликните на регион — откроется короткая история и факт о культуре народа.</p>
+    </div>
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+        <rect class="map-region" data-region="america" x="40" y="80" width="160" height="200" rx="20"/><text class="map-label" x="120" y="185" text-anchor="middle">Америка</text>
+        <rect class="map-region" data-region="europe" x="240" y="60" width="120" height="100" rx="16"/><text class="map-label" x="300" y="115" text-anchor="middle">Европа</text>
+        <rect class="map-region" data-region="scandinavia" x="250" y="20" width="100" height="45" rx="12"/><text class="map-label" x="300" y="48" text-anchor="middle">Скандинавия</text>
+        <rect class="map-region" data-region="russia" x="370" y="40" width="160" height="110" rx="16"/><text class="map-label" x="450" y="100" text-anchor="middle">Россия</text>
+        <rect class="map-region" data-region="arabia" x="300" y="175" width="110" height="80" rx="14"/><text class="map-label" x="355" y="220" text-anchor="middle">Арабский мир</text>
+        <rect class="map-region" data-region="africa" x="280" y="260" width="120" height="110" rx="16"/><text class="map-label" x="340" y="320" text-anchor="middle">Африка</text>
+        <rect class="map-region" data-region="india" x="430" y="180" width="100" height="90" rx="14"/><text class="map-label" x="480" y="230" text-anchor="middle">Индия</text>
+        <rect class="map-region" data-region="asia" x="540" y="80" width="140" height="130" rx="16"/><text class="map-label" x="610" y="150" text-anchor="middle">Восточная Азия</text>
+        <rect class="map-region" data-region="celtic" x="200" y="90" width="50" height="70" rx="10"/><text class="map-label" x="225" y="130" text-anchor="middle" style="font-size:9px">Кельты</text>
+      </svg>
+      <div class="map-info" id="map-info"><h3 id="map-info-title"></h3><p id="map-info-text"></p></div>
+    </div>
+  </div>
+</section>
+<section class="tales" id="tales">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Библиотека сказок</span>
+      <h2 class="section-title">Собрание историй</h2>
+      <p class="section-desc">Найдите сказку по региону, теме или просто полистайте. Можно включить озвучку.</p>
+    </div>
+    <div class="filters">
+      <div class="filter-group"><label>Голос озвучки</label><select id="voice-select"><option>Загрузка голосов...</option></select></div>
+      <div class="filter-group"><label>Регион</label><select id="filter-region"><option value="all">Все регионы</option></select></div>
+      <div class="filter-group"><label>Тема</label><select id="filter-theme"><option value="all">Все темы</option><option value="magic">Волшебство</option><option value="animals">Животные</option><option value="heroes">Герои</option><option value="wisdom">Мудрость</option><option value="love">Любовь</option></select></div>
+      <div class="filter-group search-group"><label>Поиск</label><input type="text" id="search-input" placeholder="Название или ключевое слово..."/></div>
+    </div>
+    <div class="tales-grid" id="tales-grid"></div>
+  </div>
+</section>
+<section class="ending-section" id="ending">
+  <div class="container">
+    <div class="section-header"><span class="section-label">Мини-игра</span><h2 class="section-title">Подбери концовку</h2><p class="section-desc">Прочитайте начало сказки и выберите правильный финал.</p></div>
+    <div class="ending-card" id="ending-card">
+      <div class="ending-story" id="ending-story"><h3 id="ending-title">Нажмите «Новая загадка»</h3><p id="ending-text">Сейчас появится начало сказки — вам нужно угадать, чем она закончилась.</p></div>
+      <div class="ending-options" id="ending-options"></div>
+      <div class="ending-feedback" id="ending-feedback"></div>
+      <div style="margin-top:1.5rem;text-align:center"><button class="btn btn-primary" id="btn-ending">Новая загадка</button></div>
+    </div>
+  </div>
+</section>
+<section class="puzzle-section" id="puzzle">
+  <div class="container">
+    <div class="section-header"><span class="section-label">Собери картинку</span><h2 class="section-title">Пазл-иллюстрация</h2><p class="section-desc">Соберите картинку — и откроется ключевой момент сказки.</p></div>
+    <div class="puzzle-wrap">
+      <p style="color:var(--ink-soft);margin-bottom:.5rem">Тема: <strong id="puzzle-theme">Волшебный лес</strong></p>
+      <div class="puzzle-board" id="puzzle-board"></div>
+      <p class="puzzle-status" id="puzzle-status">Перемешайте и соберите пазл</p>
+      <p class="puzzle-hint" id="puzzle-hint"></p>
+      <button class="btn btn-ghost btn-sm" id="btn-shuffle" style="margin-top:1rem">Перемешать</button>
+    </div>
+  </div>
+</section>
+<section class="dict-section" id="dict">
+  <div class="container">
+    <div class="section-header"><span class="section-label">Языки волшебства</span><h2 class="section-title">Словарь волшебных слов</h2><p class="section-desc">Необычные слова из сказок разных народов — с переводом и произношением.</p></div>
+    <div class="dict-grid" id="dict-grid"></div>
+  </div>
+</section>
+<section class="random-section" id="random">
+  <div class="container">
+    <div class="random-card">
+      <div class="random-icon">✧</div>
+      <h2>Случайная сказка</h2>
+      <p>Пусть судьба выберет историю для вас</p>
+      <button class="btn btn-primary" id="btn-random">Открыть сказку</button>
+      <div class="random-result" id="random-result" hidden></div>
+    </div>
+  </div>
+</section>
+<section class="quiz" id="quiz">
+  <div class="container">
+    <div class="section-header"><span class="section-label">Проверьте себя</span><h2 class="section-title">Сказочная викторина</h2><p class="section-desc">Узнаете ли вы, из какой страны пришла сказка?</p></div>
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-progress-bar"></div></div>
+      <div class="quiz-content"><p class="quiz-question" id="quiz-question">Нажмите «Начать», чтобы проверить свои знания</p><div class="quiz-options" id="quiz-options"></div></div>
+      <div class="quiz-footer"><span class="quiz-score" id="quiz-score">Счёт: 0</span><button class="btn btn-primary" id="btn-quiz-start">Начать викторину</button></div>
+    </div>
+  </div>
+</section>
+<section class="about"><div class="container"><div class="about-content">
+  <h2>О волшебном путешествии</h2>
+  <p>Сказки — это мост между культурами. Через них мы узнаём, как разные народы видели добро и зло, храбрость и мудрость. Этот сайт — приглашение открыть для себя истории, которые передавались из поколения в поколение по всему миру.</p>
+  <p class="about-note">Все тексты сказок здесь — краткие пересказы для знакомства. Читайте полные версии в книгах!</p>
+</div></div></section>
+<footer class="footer"><div class="container"><p>✦ Сказки народов мира · Волшебное путешествие</p><p class="footer-small">Создано с любовью к историям всех народов</p></div></footer>
+<div class="modal" id="tale-modal" hidden>
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="modal-content"><button class="modal-close" id="modal-close" aria-label="Закрыть">×</button><div class="modal-body" id="modal-body"></div></div>
+</div>
+<script>
+
+const regions=[
+{id:"russia",name:"Русские сказки",emoji:"🐻",accent:"#8B5A2B",desc:"Леса, избушки на курьих ножках и хитроумные герои",mapFact:"В русских сказках часто встречается число три, Баба-яга и волшебные помощники — серый волк, конь, куколка."},
+{id:"europe",name:"Европейские",emoji:"🏰",accent:"#5C4B8A",desc:"Замки, принцессы и волшебные леса братьев Гримм",mapFact:"Братья Гримм собрали более 200 немецких народных сказок. Многие сюжеты встречаются по всей Европе."},
+{id:"scandinavia",name:"Скандинавия",emoji:"🌲",accent:"#3D6B5A",desc:"Тролли, валькирии и северное сияние",mapFact:"Скандинавские сказки полны троллей и героев вроде Аскеладда — младшего сына, который побеждает смекалкой."},
+{id:"celtic",name:"Кельтские",emoji:"🍀",accent:"#4A7C59",desc:"Феи, лепреконы и туманные холмы",mapFact:"В ирландских преданиях сиды (феи) живут под холмами. Не обижайте их — иначе пропадёте на сто лет."},
+{id:"asia",name:"Восточная Азия",emoji:"🏯",accent:"#C45C26",desc:"Драконы, журавли и путь самурая",mapFact:"В японских и китайских сказках часто встречаются превращения, благодарные животные и награда за доброту."},
+{id:"india",name:"Индия",emoji:"🦚",accent:"#B8860B",desc:"Панчатантра, мудрые звери и кармические уроки",mapFact:"Панчатантра — один из древнейших сборников басен. Сюжеты из него путешествовали до Европы через арабские переводы."},
+{id:"arabia",name:"Арабский мир",emoji:"🕌",accent:"#C9A227",desc:"Тысяча и одна ночь, джинны и ковры-самолёты",mapFact:"«Тысяча и одна ночь» сложилась из персидских, индийских и арабских историй. Шахерезада рассказывала сказки, чтобы спасти жизнь."},
+{id:"africa",name:"Африка",emoji:"🦁",accent:"#D46A2E",desc:"Ананси-паук, мудрые черепахи и саванные легенды",mapFact:"Ананси — паук-трикстер из мифологии акан (Гана). Его истории учат уму и показывают, как слабый побеждает сильного."},
+{id:"america",name:"Америка",emoji:"🦅",accent:"#2E7D5B",desc:"Легенды коренных народов и истории первопроходцев",mapFact:"У многих племён Северной Америки есть мифы о происхождении огня, звёзд и «трёх сёстрах» — кукурузе, бобах и тыкве."}
+];
+const tales=[
+{id:"kolobok",title:"Колобок",region:"russia",emoji:"🍪",themes:["animals","wisdom"],preview:"Из муки и масла испекли Колобка. Он укатился от бабушки с дедушкой и встретил по пути разных зверей...",text:["Жили-были старик со старухой. Попросил старик испечь колобок. Старуха намела муки, замесила тесто и испекла колобок. Поставила его на окошко остудить.","Колобок полежал-полежал, да и укатился. По пути ему встретились заяц, волк и медведь — все хотели его съесть. Но Колобок пел свою песенку и укатывался дальше.","А вот хитрая лиса оказалась умнее. Она попросила колобка сесть ей на нос и спеть ещё раз. Когда колобок открыл рот, лиса его съела."],moral:"Не стоит слишком хвастаться и доверять каждому встречному."},
+{id:"baba-yaga",title:"Василиса Прекрасная",region:"russia",emoji:"🔥",themes:["magic","heroes"],preview:"Василиса отправляется к Бабе-яге за огнём. Ей помогает куколка, подаренная матерью...",text:["У одной девочки по имени Василиса умерла мать, оставив ей куколку. Мачеха и сводные сёстры не любили Василису.","Однажды они погасили огонь и отправили Василису к Бабе-яге за огоньком. Куколка помогла девочке выполнить все задания ведьмы.","Баба-яга дала Василисе череп с горящими глазами. Когда девушка вернулась домой, огонь сжёг злую мачеху и сестёр. А Василиса вышла замуж за царя."],moral:"Доброта, трудолюбие и память о родных помогают преодолеть любые испытания."},
+{id:"morozko",title:"Морозко",region:"russia",emoji:"❄️",themes:["wisdom","heroes"],preview:"Мачеха отправляет падчерицу в лес на стужу. Морозко испытывает девушку...",text:["Жила девочка с отцом, мачехой и сводной сестрой. Мачеха приказала отвезти падчерицу в лес на мороз.","Морозко спрашивал: «Тепло ли тебе, девица?» Она вежливо отвечала, что тепло. Морозко одарил её подарками.","Родная дочь мачехи грубила Морозку — и замёрзла. Падчерица вышла замуж и жила счастливо."],moral:"Вежливость и терпение вознаграждаются, а грубость и зависть наказываются."},
+{id:"ryaba",title:"Курочка Ряба",region:"russia",emoji:"🥚",themes:["animals","wisdom"],preview:"Дед и баба нашли золотое яичко, но не смогли его разбить. Прибежала мышка...",text:["Жили-были дед да баба, и была у них курочка Ряба. Снесла курочка яичко — не простое, а золотое.","Дед бил-бил — не разбил. Баба била-била — не разбила. Мышка бежала, хвостиком махнула — яичко упало и разбилось.","Дед плачет, баба плачет, а курочка кудахчет: «Не плачь! Снесу вам яичко другое — не золотое, а простое»."],moral:"Иногда простое счастье дороже золота."},
+{id:"cinderella",title:"Золушка",region:"europe",emoji:"👠",themes:["magic","love"],preview:"Добрая девушка терпит обиды от мачехи, но фея помогает ей попасть на бал...",text:["После смерти матери девушка осталась с мачехой и двумя сёстрами. Её прозвали Золушкой.","Фея-крёстная превратила тыкву в карету, мышей в лошадей, а лохмотья — в прекрасное платье.","На балу принц влюбился в незнакомку. По хрустальной туфельке он нашёл Золушку и женился на ней."],moral:"Доброта и скромность в итоге побеждают зависть и злобу."},
+{id:"hansel",title:"Гензель и Гретель",region:"europe",emoji:"🍬",themes:["heroes","wisdom"],preview:"Брат и сестра теряются в лесу и находят пряничный домик злой ведьмы...",text:["В голодные времена детей оставили в лесу. Гензель оставлял камешки, чтобы найти дорогу.","Они нашли домик из пряников. Хозяйка-ведьма хотела съесть Гензеля.","Гретель перехитрила ведьму и заперла её в печи. Дети нашли сокровища и вернулись домой."],moral:"Смекалка и взаимопомощь помогают даже в самой страшной беде."},
+{id:"red-riding",title:"Красная Шапочка",region:"europe",emoji:"🧺",themes:["animals","wisdom"],preview:"Девочка идёт к бабушке через лес и встречает волка...",text:["Мама отправила Красную Шапочку отнести пирожки бабушке. По дороге девочка встретила волка.","Волк проглотил бабушку и девочку.","Охотник разрезал волку живот и спас их. В живот волку положили камни."],moral:"Не разговаривай с незнакомцами и не сворачивай с безопасного пути."},
+{id:"rapunzel",title:"Рапунцель",region:"europe",emoji:"💇",themes:["magic","love"],preview:"Девушка с длинными волосами заточена в башне. Принц находит способ подняться к ней...",text:["Колдунья спрятала Рапунцель в высокой башне без дверей.","Принц поднимался по косе девушки. Когда колдунья узнала, она обрезала волосы.","Принц ослеп, но нашёл Рапунцель — её слёзы вернули ему зрение."],moral:"Любовь и надежда помогают преодолеть разлуку и зло."},
+{id:"askeladden",title:"Аскеладд и тролль",region:"scandinavia",emoji:"🪓",themes:["heroes","wisdom"],preview:"Младший сын побеждает тролля с помощью смекалки, а не силы...",text:["У крестьянина было три сына. Старшие считали младшего Аскеладда лентяем.","Когда нужно было победить тролля, старшие струсили. Аскеладд хитростью заставил тролля самого себя победить.","Он выиграл сокровища и руку принцессы."],moral:"Ум и смекалка часто сильнее грубой силы и хвастовства."},
+{id:"three-billy",title:"Три козлика",region:"scandinavia",emoji:"🐐",themes:["animals","wisdom"],preview:"Три козлика хотят перейти мост, под которым живёт тролль...",text:["Три козлика решили перейти мост к сочной траве. Под мостом жил тролль.","Маленький уговорил подождать среднего, средний — большого.","Большой козлик забодал тролля. Все трое попаслись."],moral:"Вместе и по очереди можно справиться с любой опасностью."},
+{id:"selkie",title:"Девушка-тюлень",region:"celtic",emoji:"🦭",themes:["love","magic"],preview:"Рыбак находит тюленью шкуру и встречает прекрасную девушку с моря...",text:["Рыбак нашёл тюленью шкуру. Рядом сидела девушка-селки.","Без шкуры она не могла вернуться в море. Рыбак женился на ней.","Дети нашли шкуру. Мать ушла в море, но иногда возвращалась взглянуть на семью."],moral:"Нельзя удерживать чужую свободу — даже из любви."},
+{id:"leprechaun",title:"Лепрекон и горшок золота",region:"celtic",emoji:"🪙",themes:["magic","wisdom"],preview:"Крестьянин ловит лепрекона и требует показать, где спрятано золото...",text:["Крестьянин поймал лепрекона и потребовал горшок с золотом.","Лепрекон указал на куст. Крестьянин повязал красную ленту и побежал за лопатой.","Когда вернулся, на каждом кусте висела такая же лента. Золото так и не нашли."],moral:"Жадность делает человека лёгкой добычей для хитрецов."},
+{id:"momotaro",title:"Момотаро",region:"asia",emoji:"🍑",themes:["heroes","animals"],preview:"Мальчик, рождённый из персика, отправляется на остров демонов с верными друзьями...",text:["Из огромного персика появился мальчик Момотаро.","Он отправился победить демонов вместе с собакой, обезьяной и фазаном.","Вместе они одолели демонов и вернулись с сокровищами."],moral:"Дружба и смелость помогают победить даже самых страшных врагов."},
+{id:"crane",title:"Журавлиные перья",region:"asia",emoji:"🦢",themes:["love","wisdom"],preview:"Бедный юноша спасает журавля. Вскоре к нему приходит прекрасная девушка...",text:["Юноша спас журавля. Вечером пришла девушка и попросилась в жёны.","Она ткала чудесные ткани, но просила не заглядывать в комнату.","Муж увидел, как жена-журавль выдёргивает перья. Журавлиха улетела."],moral:"Иногда лучше не нарушать обещание, даже из любопытства."},
+{id:"magic-brush",title:"Волшебная кисть",region:"asia",emoji:"🖌️",themes:["magic","wisdom"],preview:"Бедный мальчик получает кисть, которая оживляет всё нарисованное...",text:["Мальчику Ма Ляну во сне подарили волшебную кисть. Всё нарисованное становилось настоящим.","Он помогал бедным. Жадный чиновник захотел кисть.","Ма Лян нарисовал море и бурю — чиновник утонул."],moral:"Талант должен служить людям, а не жадности."},
+{id:"monkey-crocodile",title:"Обезьяна и крокодил",region:"india",emoji:"🐒",themes:["animals","wisdom"],preview:"Крокодил хочет съесть сердце обезьяны, но та его перехитривает...",text:["Обезьяна дружила с крокодилом и угощала его плодами.","Жена крокодила захотела сердце обезьяны. Крокодил повёз «подругу» на другой берег.","Обезьяна сказала, что оставила сердце на дереве. Крокодил поверил — она спаслась."],moral:"В трудную минуту ум помогает больше, чем сила."},
+{id:"tiger-brahman",title:"Тигр и брахман",region:"india",emoji:"🐯",themes:["animals","wisdom"],preview:"Брахман освобождает тигра из клетки — и тот хочет его съесть. Кто рассудит спор?",text:["Брахман выпустил тигра. Тигр решил его съесть.","Дерево, буйвол и дорога сказали, что мир несправедлив.","Лиса предложила показать, как было. Тигр залез в клетку — лиса захлопнула дверь."],moral:"Не всякая доброта к злому существу вознаграждается — нужна и осторожность."},
+{id:"aladdin",title:"Аладдин и волшебная лампа",region:"arabia",emoji:"🪔",themes:["magic","heroes"],preview:"Бедный юноша находит лампу с джинном, который исполняет желания...",text:["Аладдин нашёл лампу в пещере. Джинн сделал его богатым и помог жениться на принцессе.","Злой маг украл лампу.","Принцесса и Аладдин перехитрили мага и вернули лампу."],moral:"Ум и смекалка важнее богатства, а жадность губит."},
+{id:"ali-baba",title:"Али-Баба и сорок разбойников",region:"arabia",emoji:"🗝️",themes:["heroes","wisdom"],preview:"Дровосек случайно узнаёт волшебные слова, открывающие пещеру с сокровищами...",text:["Али-Баба услышал «Сезам, откройся!» и взял немного золота.","Брат Касим из жадности забыл слова и был убит.","Служанка Марджана перехитрила атамана и спасла семью."],moral:"Жадность приводит к беде, а ум и преданность спасают."},
+{id:"sinbad",title:"Синдбад-мореход",region:"arabia",emoji:"⛵",themes:["heroes","magic"],preview:"Купец рассказывает о семи удивительных путешествиях по морям...",text:["Синдбад совершил семь морских путешествий.","Он встречал птиц рух, змей и циклопов.","Каждый раз возвращался богаче и мудрее."],moral:"Любопытство открывает мир, но важно вовремя остановиться."},
+{id:"anansi",title:"Ананси и мудрость",region:"africa",emoji:"🕷️",themes:["animals","wisdom"],preview:"Паук Ананси хочет забрать всю мудрость мира себе, но всё идёт не по плану...",text:["Ананси получил горшок со всей мудростью.","Он полез на дерево спрятать горшок.","От злости уронил — мудрость разлетелась по миру."],moral:"Мудрость принадлежит всем. Пытаться удержать её только для себя — глупо."},
+{id:"tortoise",title:"Черепаха и слон",region:"africa",emoji:"🐢",themes:["animals","wisdom"],preview:"Маленькая черепаха бросает вызов огромному слону...",text:["Слон хвастался силой. Черепаха предложила перетягивание каната.","Она привязала канат к слону и к бегемоту.","Оба устали. Черепаха объявила себя победителем."],moral:"Ум побеждает грубую силу."},
+{id:"why-sun",title:"Почему солнце светит днём",region:"africa",emoji:"☀️",themes:["wisdom","magic"],preview:"Древняя история о том, как небо и земля договорились о дне и ночи...",text:["Когда-то солнце и луна светили одновременно.","Мудрая черепаха попросила установить порядок.","Солнцу повелели светить днём, луне — ночью."],moral:"Порядок и мера нужны во всём."},
+{id:"how-fire",title:"Как люди добыли огонь",region:"america",emoji:"🔥",themes:["heroes","animals"],preview:"Легенда о том, как животные помогли людям получить огонь...",text:["Огонь принадлежал только богам. Люди мёрзли.","Койот (или ворон) похитил огонь.","Животные цепочкой донесли огонь до людей."],moral:"Ради общего блага стоит быть смелым и помогать друг другу."},
+{id:"three-sisters",title:"Три сестры",region:"america",emoji:"🌽",themes:["wisdom","love"],preview:"Легенда ирокезов о кукурузе, бобах и тыкве — трёх сёстрах...",text:["Три сестры жили вместе и любили друг друга.","Они стали кукурузой, бобами и тыквой.","Эти культуры сажают вместе — они поддерживают друг друга."],moral:"В единстве и взаимопомощи — сила."},
+{id:"rainbow",title:"Радуга и бабочка",region:"america",emoji:"🌈",themes:["love","magic"],preview:"Прекрасная история о том, откуда взялись цвета радуги...",text:["Мир был серым. Духи собрали краски.","Бабочка разнесла их по цветам и птицам.","На небе осталась радуга."],moral:"Красота мира создаётся общими усилиями и щедростью."}
+];
+const mapFacts=Object.fromEntries(regions.map(r=>[r.id,{title:r.emoji+" "+r.name,text:r.mapFact}]));
+const endingGames=[
+{title:"Колобок",setup:"Колобок укатился от деда и бабы, спел песенку зайцу, волку и медведю. Потом встретил лису. Что произошло дальше?",options:[{text:"Лиса тоже испугалась песенки и убежала",correct:false},{text:"Лиса попросила сесть ей на нос — и съела Колобка",correct:true},{text:"Колобок подружился с лисой и вернулся домой",correct:false},{text:"Медведь вернулся и защитил Колобка",correct:false}],explain:"В классической русской сказке хитрая лиса обманывает Колобка и съедает его."},
+{title:"Золушка",setup:"Золушка попала на бал, танцевала с принцем, но в полночь убежала, потеряв туфельку. Чем закончилась история?",options:[{text:"Принц нашёл туфельку и женился на Золушке",correct:true},{text:"Фея забрала туфельку, и принц забыл Золушку",correct:false},{text:"Сёстры надели туфельку и обманули принца",correct:false},{text:"Золушка сама пришла во дворец на следующий день",correct:false}],explain:"Принц искал девушку по хрустальной туфельке и нашёл Золушку."},
+{title:"Аладдин",setup:"Аладдин получил лампу, женился на принцессе. Злой маг снова появился. Как Аладдин победил?",options:[{text:"Позвал войско султана",correct:false},{text:"Принцесса и Аладдин перехитрили мага и вернули лампу",correct:true},{text:"Джинн сам наказал мага",correct:false},{text:"Аладдин продал лампу и уехал",correct:false}],explain:"В сказке важны смекалка Аладдина и храбрость принцессы."},
+{title:"Момотаро",setup:"Мальчик из персика отправился на остров демонов с собакой, обезьяной и фазаном. Чем всё кончилось?",options:[{text:"Демоны победили героев",correct:false},{text:"Момотаро и друзья победили демонов и вернулись с сокровищами",correct:true},{text:"Они подружились с демонами",correct:false},{text:"Персик снова закрылся",correct:false}],explain:"Классическая японская сказка заканчивается победой добра."},
+{title:"Ананси и мудрость",setup:"Паук Ананси получил горшок со всей мудростью и полез на дерево спрятать его. Что случилось?",options:[{text:"Он успешно спрятал горшок",correct:false},{text:"Горшок упал и разбился — мудрость разлетелась по миру",correct:true},{text:"Бог забрал горшок обратно",correct:false},{text:"Сын Ананси забрал горшок себе",correct:false}],explain:"Ананси уронил горшок, и мудрость стала достоянием всех."}
+];
+const magicWords=[
+{word:"Сезам",lang:"Арабский мир",meaning:"Волшебное слово, открывающее пещеру («Сезам, откройся!»)",pronounce:"се-за́м",speak:"Сезам"},
+{word:"Абракадабра",lang:"Древнее / Европа",meaning:"Заклинание, которое должно исполнять желания или исцелять",pronounce:"а-бра-ка-да́-бра",speak:"Абракадабра"},
+{word:"Баба-яга",lang:"Русские сказки",meaning:"Лесная ведьма, летает в ступе, живёт в избушке на курьих ножках",pronounce:"ба́-ба я-га́",speak:"Баба-яга"},
+{word:"Камикакуси",lang:"Япония",meaning:"«Похищение богами» — когда человек внезапно исчезает",pronounce:"ка-ми-ка-ку́-си",speak:"Камикакуси"},
+{word:"Сиды",lang:"Кельтские",meaning:"Волшебный народ, феи, живущие под холмами",pronounce:"си́-ды",speak:"Сиды"},
+{word:"Ананси",lang:"Африка (акан)",meaning:"Паук-трикстер, герой западноафриканских сказок",pronounce:"а-на́н-си",speak:"Ананси"},
+{word:"Рух",lang:"Арабский мир",meaning:"Гигантская птица, способная унести слона",pronounce:"рух",speak:"Рух"},
+{word:"Кицунэ",lang:"Япония",meaning:"Лис-оборотень, часто мудрый или плутоватый дух",pronounce:"ки-цу́-нэ",speak:"Кицунэ"},
+{word:"Морозко",lang:"Русские сказки",meaning:"Дух зимы, который награждает добрых и наказывает злых",pronounce:"мо-ро́з-ко",speak:"Морозко"},
+{word:"Лепрекон",lang:"Кельтские",meaning:"Маленький человечек, хранитель горшка с золотом",pronounce:"ле-пре-ко́н",speak:"Лепрекон"}
+];
+const puzzleEmojis=["🌲","🏰","🐉","👑","💎","🪄","🦊","⭐","🌙"];
+let quizIndex=0,quizScore=0,quizActive=false,quizQuestions=[],puzzleOrder=[],currentEnding=null,speaking=false;
+const regionsGrid=document.getElementById("regions-grid"),talesGrid=document.getElementById("tales-grid"),filterRegion=document.getElementById("filter-region"),filterTheme=document.getElementById("filter-theme"),searchInput=document.getElementById("search-input"),modal=document.getElementById("tale-modal"),modalBody=document.getElementById("modal-body"),modalClose=document.getElementById("modal-close"),modalOverlay=document.getElementById("modal-overlay"),btnRandom=document.getElementById("btn-random"),btnRandomHero=document.getElementById("btn-random-hero"),randomResult=document.getElementById("random-result"),quizQuestion=document.getElementById("quiz-question"),quizOptions=document.getElementById("quiz-options"),quizScoreEl=document.getElementById("quiz-score"),quizProgressBar=document.getElementById("quiz-progress-bar"),btnQuizStart=document.getElementById("btn-quiz-start"),nav=document.getElementById("nav"),burger=document.getElementById("burger"),navLinks=document.querySelector(".nav-links"),mapInfo=document.getElementById("map-info"),dictGrid=document.getElementById("dict-grid"),puzzleBoard=document.getElementById("puzzle-board"),puzzleStatus=document.getElementById("puzzle-status"),puzzleHint=document.getElementById("puzzle-hint");
+function init(){renderRegions();populateRegionFilter();renderTales();renderDict();initPuzzle();createParticles();bindEvents();startEndingGame();if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}}
+function renderRegions(){regionsGrid.innerHTML=regions.map(r=>{const c=tales.filter(t=>t.region===r.id).length;return`<article class="region-card" data-region="${r.id}" style="--accent:${r.accent}"><span class="region-emoji">${r.emoji}</span><h3 class="region-name">${r.name}</h3><p class="region-count">${c} ${pluralize(c,"сказка","сказки","сказок")}</p><p class="region-desc">${r.desc}</p></article>`}).join("")}
+function populateRegionFilter(){regions.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name;filterRegion.appendChild(o)})}
+function renderTales(){const rv=filterRegion.value,tv=filterTheme.value,sv=searchInput.value.trim().toLowerCase();let f=tales.filter(t=>{if(rv!=="all"&&t.region!==rv)return false;if(tv!=="all"&&!t.themes.includes(tv))return false;if(sv){const h=(t.title+" "+t.preview+" "+t.text.join(" ")).toLowerCase();if(!h.includes(sv))return false}return true});if(!f.length){talesGrid.innerHTML=`<div class="empty-state"><span>📖</span><p>Сказок по вашему запросу не найдено.</p></div>`;return}talesGrid.innerHTML=f.map(t=>{const r=regions.find(x=>x.id===t.region);return`<article class="tale-card" data-id="${t.id}"><div class="tale-card-header"><span class="tale-emoji">${t.emoji}</span><span class="tale-region-badge">${r?r.name:""}</span></div><div class="tale-card-body"><h3 class="tale-title">${t.title}</h3><p class="tale-preview">${t.preview}</p><div class="tale-themes">${t.themes.map(th=>`<span class="theme-tag">${themeLabel(th)}</span>`).join("")}</div></div><div class="tale-card-actions"><button class="btn btn-sm btn-ghost" data-open="${t.id}">Читать</button><button class="btn btn-sm btn-audio" data-speak="${t.id}">🔊 Озвучить</button></div></article>`}).join("")}
+function themeLabel(t){return{magic:"Волшебство",animals:"Животные",heroes:"Герои",wisdom:"Мудрость",love:"Любовь"}[t]||t}
+function pluralize(n,a,b,c){const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return a;if(m10>=2&&m10<=4&&(m100<10||m100>=20))return b;return c}
+let preferredVoice=null;
+function pickBestRussianVoice(){
+  const voices=speechSynthesis.getVoices();
+  if(!voices.length)return null;
+  // Prefer high-quality Russian voices (female first for fairy tales)
+  const prefs=[
+    v=>/irina|milena|katya|elena|tanya|anna|alena|oksana|russian.*female|ru.*female/i.test(v.name+v.lang),
+    v=>/google.*русский|google.*russian|yandex|microsoft.*irina|microsoft.*pavel/i.test(v.name),
+    v=>v.lang.startsWith("ru")&&v.localService,
+    v=>v.lang.startsWith("ru"),
+    v=>/ru/i.test(v.lang)
+  ];
+  for(const test of prefs){
+    const found=voices.find(test);
+    if(found)return found;
+  }
+  return voices.find(v=>v.lang.startsWith("ru"))||voices[0]||null;
+}
+function loadVoices(){
+  preferredVoice=pickBestRussianVoice();
+  const sel=document.getElementById("voice-select");
+  if(!sel)return;
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("ru")||/russian|русск/i.test(v.name));
+  const list=voices.length?voices:speechSynthesis.getVoices().slice(0,8);
+  sel.innerHTML=list.map((v,i)=>`<option value="${i}" ${preferredVoice&&v.name===preferredVoice.name?"selected":""}>${v.name} (${v.lang})</option>`).join("");
+  sel._voiceList=list;
+  if(preferredVoice){
+    const idx=list.findIndex(v=>v.name===preferredVoice.name);
+    if(idx>=0)sel.value=idx;
+  }
+}
+function speakText(text,btn){
+  if(!window.speechSynthesis){alert("Озвучка не поддерживается в этом браузере.");return}
+  if(speaking){
+    speechSynthesis.cancel();
+    speaking=false;
+    document.querySelectorAll(".btn-audio").forEach(b=>{b.classList.remove("playing");b.textContent="🔊 Озвучить"});
+    return;
+  }
+  if(!preferredVoice)preferredVoice=pickBestRussianVoice();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="ru-RU";
+  u.rate=0.92;
+  u.pitch=1.05;
+  u.volume=1;
+  if(preferredVoice)u.voice=preferredVoice;
+  speaking=true;
+  if(btn){btn.classList.add("playing");btn.textContent="⏹ Стоп"}
+  u.onend=u.onerror=()=>{
+    speaking=false;
+    document.querySelectorAll(".btn-audio").forEach(b=>{b.classList.remove("playing");b.textContent="🔊 Озвучить"});
+  };
+  speechSynthesis.speak(u);
+}
+function speakTale(id,btn){
+  const t=tales.find(x=>x.id===id);
+  if(!t)return;
+  const full=t.title+". "+t.text.join(" ")+" Мораль. "+t.moral;
+  speakText(full,btn);
+}
+function openTale(id){const t=tales.find(x=>x.id===id);if(!t)return;const r=regions.find(x=>x.id===t.region);const vName=preferredVoice?preferredVoice.name:"Голос браузера";modalBody.innerHTML=`<div class="modal-emoji">${t.emoji}</div><p class="modal-region">${r?r.name:""}</p><h2 class="modal-title">${t.title}</h2><div class="modal-audio-bar"><button class="btn btn-sm btn-audio" id="modal-speak">🔊 Включить озвучку</button><span style="font-size:.85rem;color:var(--ink-soft)">${vName}</span></div><div class="modal-text">${t.text.map(p=>`<p>${p}</p>`).join("")}</div><div class="modal-moral"><strong>Мораль</strong>${t.moral}</div>`;modalBody.querySelector("#modal-speak").addEventListener("click",function(){speakTale(id,this)});modal.hidden=false;document.body.style.overflow="hidden"}
+function closeModal(){if(speaking){speechSynthesis.cancel();speaking=false}modal.hidden=true;document.body.style.overflow=""}
+function showRandomTale(){const t=tales[Math.floor(Math.random()*tales.length)];const r=regions.find(x=>x.id===t.region);randomResult.hidden=false;randomResult.innerHTML=`<span class="region-badge">${r?r.emoji+" "+r.name:""}</span><h3>${t.emoji} ${t.title}</h3><p>${t.preview}</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-ghost btn-sm" data-open="${t.id}">Читать полностью</button><button class="btn btn-audio btn-sm" data-speak="${t.id}">🔊 Озвучить</button></div>`;randomResult.querySelector("[data-open]").addEventListener("click",()=>openTale(t.id));randomResult.querySelector("[data-speak]").addEventListener("click",function(){speakTale(t.id,this)});document.getElementById("random").scrollIntoView({behavior:"smooth"})}
+function buildQuizQuestions(){const s=[...tales].sort(()=>Math.random()-.5).slice(0,7);return s.map(t=>{const c=regions.find(r=>r.id===t.region);const o=[c,...regions.filter(r=>r.id!==t.region).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{question:`Из какого региона сказка «${t.title}»?`,options:o.map(x=>x.name),correct:c.name,emoji:t.emoji}})}
+function startQuiz(){quizQuestions=buildQuizQuestions();quizIndex=0;quizScore=0;quizActive=true;btnQuizStart.textContent="Заново";quizScoreEl.textContent=`Счёт: 0 / ${quizQuestions.length}`;showQuizQuestion()}
+function showQuizQuestion(){if(quizIndex>=quizQuestions.length){quizQuestion.textContent=`Викторина окончена! Вы набрали ${quizScore} из ${quizQuestions.length}`;quizOptions.innerHTML="";quizProgressBar.style.width="100%";quizActive=false;return}const q=quizQuestions[quizIndex];quizProgressBar.style.width=`${(quizIndex/quizQuestions.length)*100}%`;quizQuestion.textContent=`${q.emoji} ${q.question}`;quizOptions.innerHTML=q.options.map(o=>`<button class="quiz-option" data-answer="${o}">${o}</button>`).join("");quizOptions.querySelectorAll(".quiz-option").forEach(b=>b.addEventListener("click",()=>handleQuizAnswer(b,q.correct)))}
+function handleQuizAnswer(btn,correct){if(!quizActive)return;const a=btn.dataset.answer;quizOptions.querySelectorAll(".quiz-option").forEach(b=>{b.disabled=true;if(b.dataset.answer===correct)b.classList.add("correct");else if(b===btn&&a!==correct)b.classList.add("wrong")});if(a===correct){quizScore++;quizScoreEl.textContent=`Счёт: ${quizScore} / ${quizQuestions.length}`}setTimeout(()=>{quizIndex++;showQuizQuestion()},1000)}
+function startEndingGame(){currentEnding=endingGames[Math.floor(Math.random()*endingGames.length)];document.getElementById("ending-title").textContent=currentEnding.title;document.getElementById("ending-text").textContent=currentEnding.setup;const fb=document.getElementById("ending-feedback");fb.className="ending-feedback";fb.textContent="";const opts=document.getElementById("ending-options");opts.innerHTML=currentEnding.options.map((o,i)=>`<button class="ending-option" data-i="${i}">${o.text}</button>`).join("");opts.querySelectorAll(".ending-option").forEach(btn=>btn.addEventListener("click",()=>{const i=+btn.dataset.i;const opt=currentEnding.options[i];opts.querySelectorAll(".ending-option").forEach(b=>{b.disabled=true;const oi=+b.dataset.i;if(currentEnding.options[oi].correct)b.classList.add("correct");else if(oi===i)b.classList.add("wrong")});fb.textContent=(opt.correct?"✓ Верно! ":"✗ Не совсем. ")+currentEnding.explain;fb.className="ending-feedback show "+(opt.correct?"ok":"bad")}))}
+function initPuzzle(){puzzleOrder=[...Array(9).keys()];shufflePuzzle()}
+function shufflePuzzle(){do{for(let i=puzzleOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[puzzleOrder[i],puzzleOrder[j]]=[puzzleOrder[j],puzzleOrder[i]]}}while(isPuzzleSolved());puzzleStatus.textContent="Соберите картинку — кликайте по соседним с пустой клеткой";puzzleHint.textContent="";renderPuzzle()}
+function isPuzzleSolved(){return puzzleOrder.every((v,i)=>v===i)}
+function renderPuzzle(){puzzleBoard.innerHTML=puzzleOrder.map((val,idx)=>{if(val===8)return`<div class="puzzle-tile empty" data-idx="${idx}"></div>`;return`<div class="puzzle-tile ${val===idx?"correct-pos":""}" data-idx="${idx}" data-val="${val}">${puzzleEmojis[val]}</div>`}).join("");puzzleBoard.querySelectorAll(".puzzle-tile:not(.empty)").forEach(t=>t.addEventListener("click",()=>moveTile(+t.dataset.idx)))}
+function moveTile(idx){const empty=puzzleOrder.indexOf(8);const row=Math.floor(idx/3),col=idx%3,er=Math.floor(empty/3),ec=empty%3;if(Math.abs(row-er)+Math.abs(col-ec)!==1)return;[puzzleOrder[idx],puzzleOrder[empty]]=[puzzleOrder[empty],puzzleOrder[idx]];renderPuzzle();if(isPuzzleSolved()){puzzleStatus.textContent="✨ Пазл собран!";puzzleHint.textContent="Волшебный лес, дворец и дракон — как в настоящей сказке. Герой с волшебной палочкой побеждает тьму!"}}
+function renderDict(){dictGrid.innerHTML=magicWords.map((w,i)=>`<article class="dict-card"><div class="dict-word">${w.word}</div><div class="dict-lang">${w.lang}</div><p class="dict-meaning">${w.meaning}</p><div class="dict-pronounce"><button class="dict-speak" data-speak-word="${i}" title="Произнести">🔊</button>${w.pronounce}</div></article>`).join("")}
+function createParticles(){const c=document.getElementById("particles");for(let i=0;i<22;i++){const p=document.createElement("div");p.className="particle";p.style.left=Math.random()*100+"%";p.style.animationDuration=8+Math.random()*12+"s";p.style.animationDelay=Math.random()*10+"s";p.style.width=p.style.height=2+Math.random()*4+"px";c.appendChild(p)}}
+function bindEvents(){
+regionsGrid.addEventListener("click",e=>{const card=e.target.closest(".region-card");if(!card)return;document.querySelectorAll(".region-card").forEach(c=>c.classList.remove("active"));card.classList.add("active");filterRegion.value=card.dataset.region;renderTales();document.getElementById("tales").scrollIntoView({behavior:"smooth"})});
+talesGrid.addEventListener("click",e=>{const openBtn=e.target.closest("[data-open]"),speakBtn=e.target.closest("[data-speak]"),card=e.target.closest(".tale-card");if(speakBtn){e.stopPropagation();speakTale(speakBtn.dataset.speak,speakBtn);return}if(openBtn){e.stopPropagation();openTale(openBtn.dataset.open);return}if(card)openTale(card.dataset.id)});
+filterRegion.addEventListener("change",()=>{document.querySelectorAll(".region-card").forEach(c=>c.classList.toggle("active",c.dataset.region===filterRegion.value));renderTales()});
+filterTheme.addEventListener("change",renderTales);searchInput.addEventListener("input",renderTales);
+modalClose.addEventListener("click",closeModal);modalOverlay.addEventListener("click",closeModal);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeModal()});
+btnRandom.addEventListener("click",showRandomTale);btnRandomHero.addEventListener("click",showRandomTale);
+btnQuizStart.addEventListener("click",startQuiz);document.getElementById("btn-ending").addEventListener("click",startEndingGame);
+document.getElementById("btn-shuffle").addEventListener("click",shufflePuzzle);
+document.querySelectorAll(".map-region").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".map-region").forEach(r=>r.classList.remove("active"));el.classList.add("active");const id=el.dataset.region;const fact=mapFacts[id];if(fact){document.getElementById("map-info-title").textContent=fact.title;document.getElementById("map-info-text").textContent=fact.text;mapInfo.classList.add("visible")}if(regions.find(r=>r.id===id)){filterRegion.value=id;renderTales()}}));
+dictGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-speak-word]");if(!btn)return;const w=magicWords[+btn.dataset.speakWord];if(w&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.speak);u.lang="ru-RU";u.rate=.85;speechSynthesis.speak(u)}});
+window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",window.scrollY>40));
+burger.addEventListener("click",()=>{burger.classList.toggle("active");navLinks.classList.toggle("open")});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{burger.classList.remove("active");navLinks.classList.remove("open")}));
+const voiceSel=document.getElementById("voice-select");
+if(voiceSel)voiceSel.addEventListener("change",()=>{const list=voiceSel._voiceList||[];const v=list[+voiceSel.value];if(v)preferredVoice=v});
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
