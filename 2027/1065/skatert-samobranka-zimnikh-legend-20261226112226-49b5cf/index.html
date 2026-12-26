@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скатерть-самобранка зимних легенд | Планета Web</title>
+<style>
+  :root {
+    --bg-cream: #fff9f0;
+    --bg-warm: #fdebd0;
+    --card-bg: #ffffff;
+    --ruby: #a93226;
+    --ruby-dark: #78281f;
+    --gold: #d68910;
+    --gold-light: #f8c471;
+    --emerald: #1e8449;
+    --ink: #2c1e16;
+    --muted: #5d4037;
+    --border-ornament: #d4ac0d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: var(--bg-cream);
+    background-image:
+      radial-gradient(circle at 20px 20px, rgba(212, 172, 13, 0.14) 3px, transparent 4px),
+      radial-gradient(circle at 60px 60px, rgba(169, 50, 38, 0.08) 3px, transparent 4px);
+    background-size: 80px 80px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .ornament-bar {
+    height: 14px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ruby) 0px,
+      var(--ruby) 22px,
+      var(--gold) 22px,
+      var(--gold) 34px,
+      var(--emerald) 34px,
+      var(--emerald) 46px,
+      var(--gold) 46px,
+      var(--gold) 58px
+    );
+    margin-bottom: 18px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #fffdf9 0%, #fdebd0 100%);
+    border: 3px solid var(--ruby);
+    border-radius: 26px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(120, 40, 31, 0.12);
+    margin-bottom: 22px;
+  }
+
+  .contest-pill {
+    display: inline-block;
+    background: var(--ruby);
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  header h1 {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    color: var(--ruby-dark);
+    margin-bottom: 10px;
+  }
+
+  header p {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 28px;
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    box-shadow: 0 6px 18px rgba(169, 50, 38, 0.1);
+  }
+
+  .tab-link {
+    font-family: 'Segoe UI', sans-serif;
+    text-decoration: none;
+    background: var(--bg-warm);
+    color: var(--ruby-dark);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-link:hover {
+    background: var(--ruby);
+    color: #fff;
+    border-color: var(--gold-light);
+  }
+
+  section {
+    background: var(--card-bg);
+    border: 2px solid var(--gold-light);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 24px rgba(93, 64, 55, 0.08);
+  }
+
+  .sec-head {
+    font-size: 1.65rem;
+    color: var(--ruby);
+    margin-bottom: 6px;
+  }
+
+  .sec-sub {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--muted);
+    font-size: 1.02rem;
+    margin-bottom: 22px;
+  }
+
+  .btn-ruby {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s, opacity 0.18s;
+  }
+
+  .btn-ruby:hover {
+    transform: scale(1.03);
+    opacity: 0.94;
+  }
+
+  .btn-gold {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-warm);
+    color: var(--ruby-dark);
+    border: 2px solid var(--gold);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+
+  .btn-gold:hover {
+    background: var(--gold-light);
+  }
+
+  /* 1. Театр голосов: герои сказок */
+  .voices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .voice-card {
+    background: #fffaf2;
+    border: 2px solid #f5cba7;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .role-badge {
+    font-family: 'Segoe UI', sans-serif;
+    display: inline-block;
+    background: #fadbd8;
+    color: var(--ruby-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+
+  .voice-card h3 {
+    color: var(--ruby-dark);
+    font-size: 1.38rem;
+    margin-bottom: 10px;
+  }
+
+  .monologue-box {
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  /* 2. Музей волшебных предметов — ровное выравнивание всех 4 карточек и кнопок внизу */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .artifact-card {
+    background: #fffaf2;
+    border: 2px solid #f5cba7;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .artifact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ruby);
+    box-shadow: 0 6px 16px rgba(169, 50, 38, 0.12);
+  }
+
+  .artifact-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .artifact-icon {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .artifact-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ruby-dark);
+    margin-bottom: 4px;
+  }
+
+  .artifact-folk {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--emerald);
+    margin-bottom: 14px;
+  }
+
+  .artifact-detail {
+    margin-top: 18px;
+    background: #fdf2e9;
+    border-left: 6px solid var(--ruby);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  /* 3. Конструктор своего сказочного героя */
+  .hero-builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .hero-builder {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .builder-controls {
+    background: #fffaf2;
+    border: 2px solid #f5cba7;
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .builder-controls label {
+    display: block;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ruby-dark);
+  }
+
+  .builder-controls select, .builder-controls input {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    border: 2px solid #e59866;
+    border-radius: 12px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.98rem;
+    background: #fff;
+  }
+
+  .hero-passport {
+    background: linear-gradient(135deg, #fffdf9 0%, #fdebd0 100%);
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .passport-avatar {
+    font-size: 3.4rem;
+    margin-bottom: 8px;
+  }
+
+  /* 4. Испытание мудрецов: правда или вымысел */
+  .riddle-card {
+    background: #fffaf2;
+    border: 2px solid #f5cba7;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .riddle-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .tf-btn {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tf-btn:hover {
+    background: var(--bg-warm);
+  }
+
+  .tf-btn.right {
+    background: #d4efdf;
+    border-color: var(--emerald);
+    color: #145a32;
+  }
+
+  .tf-btn.wrong {
+    background: #fadbd8;
+    border-color: var(--ruby);
+    color: var(--ruby-dark);
+  }
+
+  /* 5. Новогодняя почта добрых пожеланий */
+  .wish-box {
+    background: #fffaf2;
+    border: 2px dashed var(--ruby);
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .wish-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+
+  .wish-box input, .wish-box textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    border: 2px solid #e59866;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+  }
+
+  .postcard-preview {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #78281f 0%, #a93226 100%);
+    color: #fff9f0;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--muted);
+    padding: 16px;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="ornament-bar"></div>
+
+  <header>
+    <div class="contest-pill">VIII конкурс веб-дизайна «Планета Web» • Сказки народов мира: оживи историю</div>
+    <h1>🫖 Скатерть-самобранка зимних легенд</h1>
+    <p>Интерактивная мастерская фольклора народов России: слушайте голоса сказочных героев, исследуйте музей волшебных артефактов, создайте своего персонажа и отправьте зимнюю открытку!</p>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы сайта">
+    <a href="#sec-voices" class="tab-link">🎭 Голоса героев</a>
+    <a href="#sec-museum" class="tab-link">🏺 Музей артефактов</a>
+    <a href="#sec-hero" class="tab-link">🧙 Создай персонажа</a>
+    <a href="#sec-truth" class="tab-link">⚖️ Правда или вымысел</a>
+    <a href="#sec-post" class="tab-link">✉️ Сказочная почта</a>
+  </nav>
+
+  <!-- 1. Голоса героев -->
+  <section id="sec-voices">
+    <h2 class="sec-head">🎭 Голоса сказочных героев</h2>
+    <p class="sec-sub">Здесь сказки рассказывают сами персонажи от первого лица! Нажмите кнопку, чтобы услышать обращение героя к гостям.</p>
+
+    <div class="voices-grid">
+      <article class="voice-card">
+        <div>
+          <span class="role-badge">Русский фольклор • Хранитель леса</span>
+          <h3>Кот Баюн</h3>
+          <div class="monologue-box" id="voice-1">
+            «Мур-мяу, путник! Забрался я на высокий дуб у заснеженного Лукоморья. Кто моих сказок не испугается да доброе слово скажет — тому я путь к счастью укажу и самую тёплую историю на ночь промурлычу!»
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-ruby" onclick="speakHero('voice-1', 0.85, 0.9)">🔊 Услышать Кота Баюна</button>
+          <button class="btn-gold" onclick="stopVoice()">⏹️ Тише</button>
+        </div>
+      </article>
+
+      <article class="voice-card">
+        <div>
+          <span class="role-badge">Уральские сказы • Хранительница недр</span>
+          <h3>Хозяйка Медной горы</h3>
+          <div class="monologue-box" id="voice-2">
+            «Не каждому я свои подземные кладовые открываю. Только тому, кто ремесло своё любит, честным трудом живёт и чужого не берёт, покажу я каменный цветок, что ярче зимних звёзд светится!»
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-ruby" onclick="speakHero('voice-2', 1.15, 0.98)">🔊 Услышать Хозяйку</button>
+          <button class="btn-gold" onclick="stopVoice()">⏹️ Тише</button>
+        </div>
+      </article>
+
+      <article class="voice-card">
+        <div>
+          <span class="role-badge">Якутский эпос • Повелитель стужи</span>
+          <h3>Бык Зимы Чисхаан</h3>
+          <div class="monologue-box" id="voice-3">
+            «Выхожу я из Ледовитого океана, и дыхание моё превращает туман в серебряный иней. Но не бойся мороза, друг: кто старших уважает и огонь в очаге бережёт, того стужа только закаляет!»
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-ruby" onclick="speakHero('voice-3', 0.78, 0.88)">🔊 Услышать Чисхаана</button>
+          <button class="btn-gold" onclick="stopVoice()">⏹️ Тише</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. Музей волшебных артефактов -->
+  <section id="sec-museum">
+    <h2 class="sec-head">🏺 Музей волшебных артефактов</h2>
+    <p class="sec-sub">Нажмите на любой экспонат из сказок народов России, чтобы узнать его секрет и волшебную силу.</p>
+
+    <div class="items-grid">
+      <div class="artifact-card" onclick="showArtifact(0)">
+        <div class="artifact-top">
+          <div class="artifact-icon">🧶</div>
+          <div class="artifact-name">Путеводный клубок</div>
+          <div class="artifact-folk">Русские народные сказки</div>
+        </div>
+        <span class="btn-gold">Осмотреть</span>
+      </div>
+
+      <div class="artifact-card" onclick="showArtifact(1)">
+        <div class="artifact-top">
+          <div class="artifact-icon">🪈</div>
+          <div class="artifact-name">Тростниковый курай</div>
+          <div class="artifact-folk">Башкирские предания</div>
+        </div>
+        <span class="btn-gold">Осмотреть</span>
+      </div>
+
+      <div class="artifact-card" onclick="showArtifact(2)">
+        <div class="artifact-top">
+          <div class="artifact-icon">⚙️</div>
+          <div class="artifact-name">Мельница Сампо</div>
+          <div class="artifact-folk">Карело-финские руны</div>
+        </div>
+        <span class="btn-gold">Осмотреть</span>
+      </div>
+
+      <div class="artifact-card" onclick="showArtifact(3)">
+        <div class="artifact-top">
+          <div class="artifact-icon">🪶</div>
+          <div class="artifact-name">Бубен шамана Кутха</div>
+          <div class="artifact-folk">Легенды Камчатки и Чукотки</div>
+        </div>
+        <span class="btn-gold">Осмотреть</span>
+      </div>
+    </div>
+
+    <div class="artifact-detail" id="artifactDetail">
+      <h3 style="color: var(--ruby-dark); margin-bottom: 6px;">🧶 Экспонат №1: Путеводный клубок</h3>
+      <p style="margin-bottom: 6px;"><strong>Волшебное свойство:</strong> Сам катится по заснеженным тропам через дремучий лес и приводит героя прямо к избушке Бабы-яги или царскому терему.</p>
+      <p><strong>Символ в культуре:</strong> В славянской традиции нить символизировала связь поколений и семейную мудрость, которая не даёт человеку сбиться с верного жизненного пути.</p>
+    </div>
+  </section>
+
+  <!-- 3. Создай своего сказочного персонажа -->
+  <section id="sec-hero">
+    <h2 class="sec-head">🧙 Создай своего сказочного персонажа</h2>
+    <p class="sec-sub">Соберите собственного героя зимних легенд народов России и получите его именную грамоту!</p>
+
+    <div class="hero-builder">
+      <div class="builder-controls">
+        <label for="heroNameInput">Имя твоего героя:</label>
+        <input type="text" id="heroNameInput" placeholder="Например: Добрыня или Снежана" oninput="updateHeroCard()">
+
+        <label for="heroOriginSelect">Из какого края он родом?</label>
+        <select id="heroOriginSelect" onchange="updateHeroCard()">
+          <option value="из Белокаменного терема (Русский Север)">Белокаменный терем (Русский Север)</option>
+          <option value="с Уральских самоцветных гор (Башкирия)">Уральские самоцветные горы (Башкирия)</option>
+          <option value="с берегов священного Байкала (Бурятия)">Берега священного Байкала (Бурятия)</option>
+          <option value="из страны Полярного сияния (Якутия)">Страна Полярного сияния (Якутия)</option>
+        </select>
+
+        <label for="heroCompanionSelect">Кто его верный спутник?</label>
+        <select id="heroCompanionSelect" onchange="updateHeroCard()">
+          <option value="🐺 Серый Волк-скороход">Серый Волк-скороход</option>
+          <option value="🦉 Мудрая Полярная Сова">Мудрая Полярная Сова</option>
+          <option value="🐎 Крылатый конь Акбузат">Крылатый конь Акбузат</option>
+          <option value="🦊 Хитрая Огненная Лисичка">Хитрая Огненная Лисичка</option>
+        </select>
+
+        <label for="heroGiftSelect">Какой волшебный дар у героя?</label>
+        <select id="heroGiftSelect" onchange="updateHeroCard()">
+          <option value="умеет зажигать тёплые огни в любую вьюгу">Зажигать тёплые огни в любую вьюгу</option>
+          <option value="понимает язык лесных зверей и перелётных птиц">Понимать язык лесных зверей и птиц</option>
+          <option value="превращает грустные мысли в звонкие песни">Превращать грусть в звонкие песни</option>
+        </select>
+      </div>
+
+      <div class="hero-passport" id="heroPassport">
+        <div class="passport-avatar" id="passportAvatar">🐺</div>
+        <div style="font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--ruby); text-transform: uppercase; letter-spacing: 1px;">Грамота сказочного героя</div>
+        <h3 id="passportTitle" style="font-size: 1.55rem; color: var(--ruby-dark); margin: 8px 0;">Юный Богатырь</h3>
+        <p id="passportDesc" style="font-size: 1.05rem; color: var(--ink); margin-bottom: 14px;">
+          Герой родом <strong>из Белокаменного терема (Русский Север)</strong>. Вместе с верным другом (<strong>Серый Волк-скороход</strong>) он путешествует по зимним дорогам и <strong>умеет зажигать тёплые огни в любую вьюгу</strong>.
+        </p>
+        <button class="btn-ruby" onclick="speakPassport()">🔊 Озвучить легенду о герое</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Испытание мудрецов: Правда или вымысел -->
+  <section id="sec-truth">
+    <h2 class="sec-head">⚖️ Испытание мудрецов: Правда или вымысел?</h2>
+    <p class="sec-sub">Проверьте свою смекалку! Определите, какие факты о сказках и зимних традициях народов России правдивы, а какие придуманы.</p>
+
+    <div class="riddle-card">
+      <p style="font-weight: 700; font-size: 1.08rem;">1. В татарских и башкирских сказках лесной дух Шурале любит защекотать путников, но боится воды и переправы через реку.</p>
+      <div class="riddle-btns">
+        <button class="tf-btn" onclick="checkTF(this, true, 'tf-1')">✅ Правда</button>
+        <button class="tf-btn" onclick="checkTF(this, false, 'tf-1')">❌ Вымысел</button>
+      </div>
+      <p id="tf-1" style="font-family: 'Segoe UI', sans-serif; font-weight: 700; margin-top: 8px;"></p>
+    </div>
+
+    <div class="riddle-card">
+      <p style="font-weight: 700; font-size: 1.08rem;">2. В русской сказке «По щучьему велению» Емеля ездил к царю во дворец на летающем ковре-самолёте.</p>
+      <div class="riddle-btns">
+        <button class="tf-btn" onclick="checkTF(this, false, 'tf-2')">✅ Правда</button>
+        <button class="tf-btn" onclick="checkTF(this, true, 'tf-2')">❌ Вымысел</button>
+      </div>
+      <p id="tf-2" style="font-family: 'Segoe UI', sans-serif; font-weight: 700; margin-top: 8px;"></p>
+    </div>
+
+    <div class="riddle-card">
+      <p style="font-weight: 700; font-size: 1.08rem;">3. В якутских преданиях холод на землю приносит сказочный Бык Зимы, у которого с приходом весны постепенно тают рога.</p>
+      <div class="riddle-btns">
+        <button class="tf-btn" onclick="checkTF(this, true, 'tf-3')">✅ Правда</button>
+        <button class="tf-btn" onclick="checkTF(this, false, 'tf-3')">❌ Вымысел</button>
+      </div>
+      <p id="tf-3" style="font-family: 'Segoe UI', sans-serif; font-weight: 700; margin-top: 8px;"></p>
+    </div>
+  </section>
+
+  <!-- 5. Сказочная почта добрых пожеланий -->
+  <section id="sec-post">
+    <h2 class="sec-head">✉️ Сказочная почта добрых пожеланий</h2>
+    <p class="sec-sub">Подпишите волшебную зимнюю открытку для семьи, друзей или жюри конкурса — выберите сказочное напутствие или впишите своё!</p>
+
+    <div class="wish-box">
+      <label for="recipientInput" style="font-family: 'Segoe UI', sans-serif; font-weight: 700;">Кому отправляем открытку?</label>
+      <input type="text" id="recipientInput" placeholder="Например: Любимой бабушке / Моему классу / Жюри «Планеты Web»">
+
+      <div style="font-family: 'Segoe UI', sans-serif; font-weight: 700; margin-bottom: 6px;">Быстрые сказочные пожелания (нажмите, чтобы подставить):</div>
+      <div class="wish-presets">
+        <button class="btn-gold" onclick="setWishPreset('Пусть в доме всегда накрывается скатерть-самобранка, а в душе цветёт вечное лето!')">🫖 Скатерть-самобранка</button>
+        <button class="btn-gold" onclick="setWishPreset('Пусть Жар-птица освещает каждый зимний вечер теплом, радостью и вдохновением!')">🔥 Перо Жар-птицы</button>
+        <button class="btn-gold" onclick="setWishPreset('Пусть по щучьему велению исполняются самые добрые и светлые мечты!')">🐟 По щучьему велению</button>
+      </div>
+
+      <label for="wishTextInput" style="font-family: 'Segoe UI', sans-serif; font-weight: 700;">Текст пожелания:</label>
+      <textarea id="wishTextInput" rows="3" placeholder="Напишите тёплые слова..."></textarea>
+
+      <button class="btn-ruby" onclick="sendPostcard()">📮 Оформить зимнюю открытку</button>
+
+      <div class="postcard-preview" id="postcardPreview"></div>
+    </div>
+  </section>
+
+  <div class="ornament-bar"></div>
+  <footer>
+    VIII дистанционный конкурс веб-дизайна интерактивных страниц «Планета Web» • Проект «Скатерть-самобранка зимних легенд»
+  </footer>
+</div>
+
+<script>
+  // 1. Озвучка героев с разным тембром
+  function speakHero(id, pitch, rate) {
+    if (!('speechSynthesis' in window)) {
+      alert('Озвучка не поддерживается вашим браузером.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const text = document.getElementById(id).innerText;
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'ru-RU';
+    msg.pitch = pitch;
+    msg.rate = rate;
+    window.speechSynthesis.speak(msg);
+  }
+
+  function stopVoice() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  // 2. Музей артефактов
+  const artifacts = [
+    {
+      title: '🧶 Экспонат №1: Путеводный клубок',
+      power: 'Сам катится по заснеженным тропам через дремучий лес и приводит героя прямо к избушке Бабы-яги или царскому терему.',
+      culture: 'В славянской традиции нить символизировала связь поколений и семейную мудрость, которая не даёт человеку сбиться с верного жизненного пути.'
+    },
+    {
+      title: '🪈 Экспонат №2: Тростниковый курай',
+      power: 'Мелодия этого инструмента способна утихомирить снежную бурю, растопить ледяное сердце и вернуть весну в горы.',
+      culture: 'Курай — национальный музыкальный инструмент башкир и татар, который изготавливают из стебля особого уральского растения.'
+    },
+    {
+      title: '⚙️ Экспонат №3: Чудо-мельница Сампо',
+      power: 'Бесконечно мелет муку, соль и золото, обеспечивая благополучие и сытую зиму всему народу.',
+      culture: 'В карело-финском эпосе «Калевала» мельница Сампо выступает символом мастерства кузнецов и гармонии человека с суровой северной природой.'
+    },
+    {
+      title: '🪶 Экспонат №4: Бубен мудрого Ворона Кутха',
+      power: 'Удары в бубен зажигают на небе яркое полярное сияние, освещающее дорогу охотникам в полярную ночь.',
+      culture: 'У ительменов и коряков Камчатки Ворон Кутх почитается как добрый предок и создатель сопок, рек и зимних звёзд.'
+    }
+  ];
+
+  function showArtifact(idx) {
+    const item = artifacts[idx];
+    document.getElementById('artifactDetail').innerHTML = `
+      <h3 style="color: var(--ruby-dark); margin-bottom: 6px;">${item.title}</h3>
+      <p style="margin-bottom: 6px;"><strong>Волшебное свойство:</strong> ${item.power}</p>
+      <p><strong>Символ в культуре:</strong> ${item.culture}</p>
+    `;
+  }
+
+  // 3. Конструктор героя
+  function updateHeroCard() {
+    const name = document.getElementById('heroNameInput').value.trim() || 'Юный Богатырь';
+    const origin = document.getElementById('heroOriginSelect').value;
+    const compFull = document.getElementById('heroCompanionSelect').value;
+    const gift = document.getElementById('heroGiftSelect').value;
+
+    const avatar = compFull.split(' ')[0];
+    const compName = compFull.substring(compFull.indexOf(' ') + 1);
+
+    document.getElementById('passportAvatar').textContent = avatar;
+    document.getElementById('passportTitle').textContent = name;
+    document.getElementById('passportDesc').innerHTML = `
+      Герой родом <strong>${origin}</strong>. Вместе с верным другом (<strong>${compName}</strong>) он путешествует по зимним дорогам и <strong>${gift}</strong>.
+    `;
+  }
+
+  function speakPassport() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const title = document.getElementById('passportTitle').innerText;
+    const desc = document.getElementById('passportDesc').innerText;
+    const msg = new SpeechSynthesisUtterance(title + '. ' + desc);
+    msg.lang = 'ru-RU';
+    msg.rate = 0.95;
+    window.speechSynthesis.speak(msg);
+  }
+
+  // 4. Правда или вымысел
+  function checkTF(btn, isCorrect, feedbackId) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('right', 'wrong'));
+    const fb = document.getElementById(feedbackId);
+
+    const explanations = {
+      'tf-1': 'Верно! В сказке Габдуллы Тукая Шурале действительно боится воды и переправы через реку.',
+      'tf-2': 'Правильно, это вымысел! Емеля ездил к царю не на ковре-самолёте, а на самоходной русской печи.',
+      'tf-3': 'Верно! В якутских легендах Бык Зимы приносит морозы, а с приближением весны его ледяные рога тают.'
+    };
+
+    if (isCorrect) {
+      btn.classList.add('right');
+      fb.style.color = '#1e8449';
+      fb.textContent = '🎉 ' + explanations[feedbackId];
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#a93226';
+      fb.textContent = '❄️ Попробуйте другой ответ — вспомните сказку внимательнее!';
+    }
+  }
+
+  // 5. Сказочная почта
+  function setWishPreset(text) {
+    document.getElementById('wishTextInput').value = text;
+  }
+
+  function sendPostcard() {
+    const to = document.getElementById('recipientInput').value.trim() || 'Дорогим друзьям';
+    const text = document.getElementById('wishTextInput').value.trim();
+    if (!text) {
+      alert('Выберите готовое пожелание или напишите своё!');
+      return;
+    }
+    const card = document.getElementById('postcardPreview');
+    card.style.display = 'block';
+    card.innerHTML = `
+      <div style="font-size: 2rem; margin-bottom: 6px;">✨❄️🫖❄️✨</div>
+      <h3 style="color: #f8c471; margin-bottom: 8px;">Кому: ${escapeStr(to)}</h3>
+      <p style="font-size: 1.15rem; font-style: italic; max-width: 620px; margin: 0 auto 10px;">«${escapeStr(text)}»</p>
+      <div style="font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; opacity: 0.85;">Отправлено из мастерской «Скатерть-самобранка зимних легенд»</div>
+    `;
+  }
+
+  function escapeStr(s) {
+    return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+</script>
+</body>
+</html>
