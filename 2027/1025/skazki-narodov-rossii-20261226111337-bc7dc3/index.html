@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зимний сказочный терем: Сказки народов России | Планета Web</title>
+<style>
+  :root {
+    --bg-sky: #f0f7ff;
+    --bg-snow: #ffffff;
+    --bg-ice: #e3f0fc;
+    --bg-ice-hover: #d2e7fa;
+    --accent-blue: #1f6feb;
+    --accent-blue-dark: #134a9e;
+    --accent-gold: #e68a00;
+    --accent-gold-soft: #fff4db;
+    --accent-green: #1a8f52;
+    --text-main: #162b45;
+    --text-muted: #4a6382;
+    --border-ice: #b8d8f8;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #e1effe 0%, #f4f9ff 45%, #ffffff 100%);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -20px;
+    color: #82bcf5;
+    user-select: none;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.85; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.25; }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  header {
+    text-align: center;
+    padding: 32px 20px 26px;
+    background: linear-gradient(135deg, #ffffff 0%, #e8f3ff 100%);
+    border: 2px solid var(--border-ice);
+    border-radius: 24px;
+    box-shadow: 0 10px 28px rgba(31, 111, 235, 0.1);
+    margin-bottom: 24px;
+  }
+
+  .badge-contest {
+    display: inline-block;
+    background: var(--accent-gold-soft);
+    color: #b36b00;
+    border: 1px solid #f5b041;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    color: var(--accent-blue-dark);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  header h1 .subtitle-line {
+    display: block;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: #b36b00;
+    margin-top: 6px;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 12px;
+    border-radius: 20px;
+    border: 2px solid var(--border-ice);
+    box-shadow: 0 6px 20px rgba(31, 111, 235, 0.08);
+  }
+
+  .nav-btn {
+    background: var(--bg-ice);
+    color: var(--accent-blue-dark);
+    border: 2px solid transparent;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn:hover, .nav-btn:focus {
+    background: var(--accent-blue);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  section {
+    background: var(--bg-snow);
+    border: 2px solid var(--border-ice);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 24px rgba(22, 43, 69, 0.06);
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+    color: var(--accent-blue-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    margin-bottom: 22px;
+    font-size: 1.05rem;
+  }
+
+  /* 1. Карточки-сказки — выравнивание содержимого и кнопок по центру */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .story-card {
+    background: #f7fbff;
+    border: 2px solid #cce3fa;
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .story-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 8px 20px rgba(31, 111, 235, 0.1);
+  }
+
+  .folk-tag {
+    display: inline-block;
+    background: #dceeff;
+    color: var(--accent-blue-dark);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .story-card h3 {
+    font-size: 1.35rem;
+    color: #b36b00;
+    margin-bottom: 10px;
+  }
+
+  .story-text {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 18px;
+  }
+
+  .audio-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #f5a623, #e68a00);
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(230, 138, 0, 0.25);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: scale(1.02);
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: var(--accent-blue-dark);
+    border: 2px solid #9ec8f5;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-secondary:hover {
+    background: #e6f2ff;
+  }
+
+  /* 2. Пазл — выравнивание текста и кнопок инструкции по центру */
+  .puzzle-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .puzzle-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-width: 390px;
+    width: 100%;
+    margin: 0 auto;
+    background: #d8ebff;
+    padding: 10px;
+    border-radius: 16px;
+    border: 2px solid #8fc1f5;
+  }
+
+  .puzzle-tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    transition: transform 0.2s, border-color 0.2s;
+    background-size: 300% 300%;
+  }
+
+  .puzzle-tile.selected {
+    border-color: var(--accent-gold);
+    transform: scale(0.95);
+    box-shadow: 0 0 14px rgba(230, 138, 0, 0.65);
+  }
+
+  .puzzle-info-box {
+    background: #f7fbff;
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 2px solid #cce3fa;
+    text-align: center;
+  }
+
+  .puzzle-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .puzzle-status {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #e3f9ec;
+    border: 2px solid #58d68d;
+    color: var(--accent-green);
+    font-weight: 700;
+    display: none;
+  }
+
+  /* 3. Карта */
+  .map-wrapper {
+    position: relative;
+    background: linear-gradient(180deg, #e7f3ff 0%, #f5faff 100%);
+    border-radius: 20px;
+    border: 2px solid var(--border-ice);
+    padding: 18px;
+    overflow: hidden;
+  }
+
+  .russia-svg {
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(31, 111, 235, 0.12));
+  }
+
+  .map-pin {
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .map-pin:hover .pin-badge {
+    stroke: #e68a00;
+    stroke-width: 3.5;
+  }
+
+  .map-story-panel {
+    margin-top: 18px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 6px solid var(--accent-blue);
+    box-shadow: 0 4px 14px rgba(31, 111, 235, 0.08);
+  }
+
+  /* 4. Мини-игра «Подбери концовку» — карточки вариантов выровнены по центру */
+  .quiz-box {
+    background: #f7fbff;
+    padding: 22px;
+    border-radius: var(--radius);
+    border: 2px solid #cce3fa;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .ending-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .option-btn {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 2px solid #b8d8f8;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover {
+    border-color: var(--accent-blue);
+    background: #ebf4ff;
+  }
+
+  .option-btn.correct {
+    border-color: #2ecc71;
+    background: #e3f9ec;
+    color: #145a32;
+  }
+
+  .option-btn.wrong {
+    border-color: #e74c3c;
+    background: #fdecea;
+    color: #78281f;
+  }
+
+  .write-tale-box {
+    background: #fffcf5;
+    padding: 22px;
+    border-radius: var(--radius);
+    border: 2px dashed #f5b041;
+    text-align: center;
+  }
+
+  .write-tale-box textarea {
+    width: 100%;
+    min-height: 95px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #9ec8f5;
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+
+  .user-tale-result {
+    margin-top: 14px;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent-gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    display: none;
+  }
+
+  /* 5. Словарь волшебных слов */
+  .dict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .word-card {
+    background: #f7fbff;
+    border: 2px solid #cce3fa;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  }
+
+  .word-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-blue);
+    background: #edf6ff;
+  }
+
+  .word-main {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent-blue-dark);
+    margin-bottom: 4px;
+  }
+
+  .word-lang {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #b36b00;
+    margin-bottom: 8px;
+  }
+
+  .word-trans {
+    font-size: 0.98rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="snow-container" id="snowContainer"></div>
+
+<div class="wrapper">
+  <header>
+    <div class="badge-contest">VIII конкурс «Планета Web» • Сказки народов мира: оживи историю</div>
+    <h1>❄️ Зимний сказочный терем<span class="subtitle-line">Сказки народов России</span></h1>
+    <p>Заваривайте горячий чай, устраивайтесь поудобнее у светлого морозного окна и открывайте волшебные истории от русских равнин до северной тундры и снежных гор!</p>
+  </header>
+
+  <nav aria-label="Навигация по странице">
+    <a href="#stories" class="nav-btn">📖 Сказки с озвучкой</a>
+    <a href="#puzzle" class="nav-btn">🧩 Собери пазл</a>
+    <a href="#map" class="nav-btn">🗺️ Карта сказок</a>
+    <a href="#game" class="nav-btn">✨ Финал и твоя сказка</a>
+    <a href="#dictionary" class="nav-btn">🔮 Словарь волшебных слов</a>
+  </nav>
+
+  <section id="stories">
+    <h2 class="section-title">📖 Карточки-сказки с живой озвучкой</h2>
+    <p class="section-desc">Нажмите кнопку «Включить озвучку», чтобы услышать зимнюю легенду вслух, или остановите чтение в любой момент.</p>
+
+    <div class="stories-grid">
+      <article class="story-card">
+        <div>
+          <span class="folk-tag">Русская народная сказка</span>
+          <h3>Морозко и рукодельница</h3>
+          <p class="story-text" id="text-story-1">
+            В трескучий январский мороз привезли добрую падчерицу в дремучий бор под высокую ель. Ходит по лесу Морозко, с ёлки на ёлку попрыгивает, пощёлкивает: «Тепло ли тебе, девица? Тепло ли тебе, красная?» А она ему ласково отвечает: «Тепло, Морозушко, тепло, батюшка!» За доброту и терпение одарил её Морозко шубой собольей да сундуком с самоцветами.
+          </p>
+        </div>
+        <div class="audio-controls">
+          <button class="btn-primary" onclick="speakText('text-story-1', this)">🔊 Включить озвучку</button>
+          <button class="btn-secondary" onclick="stopSpeech()">⏹️ Стоп</button>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div>
+          <span class="folk-tag">Ненецкая сказка (Русский Север)</span>
+          <h3>Кукушка и тёплый чум</h3>
+          <p class="story-text" id="text-story-2">
+            Жила в холодной тундре бедная женщина с четырьмя сыновьями. Не слушались дети мать, целый день на снегу играли. Заболела она от стужи и попросила воды принести, но никто не подал ковша. Превратилась мать в лёгкую птицу-кукушку и улетела в небо, напоминая всем людям: берегите тепло родного дома и заботьтесь о близких.
+          </p>
+        </div>
+        <div class="audio-controls">
+          <button class="btn-primary" onclick="speakText('text-story-2', this)">🔊 Включить озвучку</button>
+          <button class="btn-secondary" onclick="stopSpeech()">⏹️ Стоп</button>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div>
+          <span class="folk-tag">Татарская народная сказка</span>
+          <h3>Шурале и смелый дровосек</h3>
+          <p class="story-text" id="text-story-3">
+            В глубокой лесной чаще, где лунный свет серебрит заснеженные ветви, живёт лесной дух Шурале с длинными пальцами. Любит он защекотать заблудившихся путников. Но смекалистый дровосек Былтыр не испугался: попросил Шурале помочь расколоть толстое бревно, а когда тот засунул пальцы в щель, выбил клин и перехитрил лесного озорника.
+          </p>
+        </div>
+        <div class="audio-controls">
+          <button class="btn-primary" onclick="speakText('text-story-3', this)">🔊 Включить озвучку</button>
+          <button class="btn-secondary" onclick="stopSpeech()">⏹️ Стоп</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="puzzle">
+    <h2 class="section-title">🧩 Пазл-иллюстрация «Ледяной терем Морозко»</h2>
+    <p class="section-desc">Кликните по одной частичке картинки, а затем по другой, чтобы поменять их местами и собрать волшебный терем!</p>
+
+    <div class="puzzle-layout">
+      <div>
+        <div class="puzzle-board" id="puzzleBoard" aria-label="Игровое поле пазла 3 на 3"></div>
+      </div>
+      <div class="puzzle-info-box">
+        <h3 style="color: var(--accent-blue-dark); margin-bottom: 10px;">Как собрать картинку?</h3>
+        <p style="margin-bottom: 12px;">1. Нажмите на любой квадратик — он подсветится золотой рамкой.</p>
+        <p style="margin-bottom: 16px;">2. Нажмите на второй квадратик — они поменяются местами. Соберите светлый ледяной терем под зимним солнцем и голубым небом!</p>
+        <div class="puzzle-actions">
+          <button class="btn-primary" onclick="shufflePuzzle()">🔀 Перемешать заново</button>
+          <button class="btn-secondary" onclick="solvePuzzleDemo()">✨ Показать собранный</button>
+        </div>
+        <div class="puzzle-status" id="puzzleStatus">
+          🎉 Ура! Ледяной терем Морозко собран! В его окнах зажёгся тёплый праздничный свет!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2 class="section-title">🗺️ Интерактивная карта сказочной России</h2>
+    <p class="section-desc">Нажимайте на сказочные медальоны на карте, чтобы узнать, какие народы живут в этих краях и какие сказки рассказывают зимними вечерами.</p>
+
+    <div class="map-wrapper">
+      <svg class="russia-svg" viewBox="0 0 820 360" role="img" aria-label="Иллюстрированная карта сказок народов России">
+        <defs>
+          <linearGradient id="landGradPretty" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d8ecff"/>
+            <stop offset="50%" stop-color="#bce0ff"/>
+            <stop offset="100%" stop-color="#9ccbff"/>
+          </linearGradient>
+          <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#58d68d" stop-opacity="0.1"/>
+            <stop offset="50%" stop-color="#48c9b0" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#5dade2" stop-opacity="0.1"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="65" cy="52" r="24" fill="#ffe082" stroke="#fff8e1" stroke-width="4"/>
+        <text x="155" y="45" font-size="24" opacity="0.75">☁️</text>
+        <text x="690" y="48" font-size="24" opacity="0.75">☁️</text>
+        <text x="755" y="75" font-size="18" opacity="0.7">❄️</text>
+        <text x="35" y="130" font-size="18" opacity="0.7">❄️</text>
+
+        <path d="M55,205 C75,150 110,120 175,105 C235,90 295,72 375,65 C465,58 555,68 645,85 C705,96 755,112 775,130 C760,175 735,215 685,245 C615,280 515,295 415,295 C315,295 215,282 135,260 C85,245 60,228 55,205 Z"
+              fill="url(#landGradPretty)" stroke="#3b82f6" stroke-width="3.5"/>
+
+        <path d="M270,82 Q385,48 510,78 Q420,96 270,82 Z" fill="url(#auroraGrad)"/>
+
+        <path d="M180,220 Q235,195 275,235 T360,260" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <path d="M460,115 Q485,175 465,245" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <path d="M140,185 Q280,145 400,115 Q510,120 605,145" fill="none" stroke="#e68a00" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+
+        <g transform="translate(115, 130)">
+          <polygon points="12,0 0,18 24,18" fill="#2e7d32"/>
+          <polygon points="12,10 -2,30 26,30" fill="#1b5e20"/>
+        </g>
+        <g transform="translate(210, 120)">
+          <polygon points="10,0 0,15 20,15" fill="#388e3c"/>
+          <polygon points="10,8 -2,25 22,25" fill="#2e7d32"/>
+        </g>
+        <g transform="translate(325, 225)">
+          <polygon points="12,0 0,18 24,18" fill="#2e7d32"/>
+          <polygon points="12,10 -2,30 26,30" fill="#1b5e20"/>
+        </g>
+
+        <g transform="translate(665, 185)">
+          <polygon points="22,0 0,36 44,36" fill="#64748b"/>
+          <polygon points="22,0 13,15 22,12 31,15" fill="#ffffff"/>
+          <polygon points="44,8 25,36 63,36" fill="#475569"/>
+          <polygon points="44,8 36,20 44,17 52,20" fill="#ffffff"/>
+        </g>
+
+        <text x="165" y="148" font-size="22">⛄</text>
+        <text x="295" y="135" font-size="22">🦊</text>
+        <text x="368" y="255" font-size="22">🐻</text>
+        <text x="485" y="195" font-size="24">🦌</text>
+        <text x="515" y="102" font-size="22">🦉</text>
+        <text x="645" y="132" font-size="22">🐺</text>
+        <text x="555" y="245" font-size="22">💎</text>
+        <text x="215" y="195" font-size="18">✨</text>
+        <text x="435" y="145" font-size="18">✨</text>
+
+        <g class="map-pin" onclick="showMapRegion(0)">
+          <circle class="pin-badge" cx="135" cy="200" r="18" fill="#ffffff" stroke="#1f6feb" stroke-width="3"/>
+          <text x="135" y="207" font-size="20" text-anchor="middle">🏰</text>
+          <rect x="75" y="223" width="120" height="24" rx="12" fill="#ffffff" stroke="#1f6feb" stroke-width="1.5"/>
+          <text x="135" y="239" fill="#134a9e" font-size="12.5" font-weight="bold" text-anchor="middle">Великий Устюг</text>
+        </g>
+
+        <g class="map-pin" onclick="showMapRegion(1)">
+          <circle class="pin-badge" cx="275" cy="222" r="18" fill="#ffffff" stroke="#1a8f52" stroke-width="3"/>
+          <text x="275" y="229" font-size="20" text-anchor="middle">🐉</text>
+          <rect x="213" y="245" width="124" height="24" rx="12" fill="#ffffff" stroke="#1a8f52" stroke-width="1.5"/>
+          <text x="275" y="261" fill="#145a32" font-size="12.5" font-weight="bold" text-anchor="middle">Казанский край</text>
+        </g>
+
+        <g class="map-pin" onclick="showMapRegion(2)">
+          <circle class="pin-badge" cx="400" cy="118" r="18" fill="#ffffff" stroke="#0088cc" stroke-width="3"/>
+          <text x="400" y="125" font-size="20" text-anchor="middle">🌌</text>
+          <rect x="312" y="72" width="176" height="24" rx="12" fill="#ffffff" stroke="#0088cc" stroke-width="1.5"/>
+          <text x="400" y="88" fill="#0b5394" font-size="12.5" font-weight="bold" text-anchor="middle">Край Полярного сияния</text>
+        </g>
+
+        <g class="map-pin" onclick="showMapRegion(3)">
+          <circle class="pin-badge" cx="605" cy="148" r="18" fill="#ffffff" stroke="#e68a00" stroke-width="3"/>
+          <text x="605" y="155" font-size="20" text-anchor="middle">👑</text>
+          <rect x="545" y="102" width="120" height="24" rx="12" fill="#ffffff" stroke="#e68a00" stroke-width="1.5"/>
+          <text x="605" y="118" fill="#9c5700" font-size="12.5" font-weight="bold" text-anchor="middle">Земля Олонхо</text>
+        </g>
+      </svg>
+
+      <div class="map-story-panel" id="mapStoryPanel">
+        <h3 style="color: var(--accent-blue-dark); margin-bottom: 6px;">🏰 Великий Устюг — Русская народная традиция</h3>
+        <p style="margin-bottom: 8px;"><strong>Сказка края:</strong> «Морозко», «Снегурочка», «По щучьему велению».</p>
+        <p><strong>Факт о культуре:</strong> В русской культуре зима всегда связывалась с гостеприимством: долгими вечерами вся семья собиралась у самовара, пела колядки и загадывала загадки, а главным угощением были горячие пироги и пряники.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <h2 class="section-title">✨ Мини-игра «Подбери концовку» и допиши сказку</h2>
+    <p class="section-desc">Проверьте, хорошо ли вы помните сказки, а потом станьте настоящим сказочником и придумайте своё зимнее чудо!</p>
+
+    <div class="quiz-box">
+      <h3 style="color: var(--accent-blue-dark); margin-bottom: 8px;">Задание 1: Какой финал подходит к сказке «Снегурочка»?</h3>
+      <p style="color: var(--text-muted);">Слепили старик со старухой дочку из чистого белого снега, ожила она и радовала их всю зиму. А что случилось, когда наступило лето?</p>
+      <div class="ending-options" id="endingOptions">
+        <button class="option-btn" onclick="checkEnding(this, false)">1. Она уплыла за тридевять земель на летучем корабле вместе с Василисой Премудрой.</button>
+        <button class="option-btn" onclick="checkEnding(this, true)">2. Прыгнула Снегурочка через костёр вслед за подружками, растаяла и превратилась в лёгкое белое облачко.</button>
+        <button class="option-btn" onclick="checkEnding(this, false)">3. Построила себе терем из малахита и стала хозяйкой Уральских гор.</button>
+      </div>
+      <p id="quizFeedback" style="margin-top: 12px; font-weight: 700;"></p>
+    </div>
+
+    <div class="write-tale-box">
+      <h3 style="color: #b36b00;">Задание 2: Допиши свою волшебную зимнюю сказку!</h3>
+      <p style="color: var(--text-muted); margin-top: 4px;">Начало уже готово: <em>«Однажды в тихий зимний вечер на подоконник опустилась светящаяся снежинка и прошептала...»</em></p>
+      <textarea id="userTaleInput" placeholder="Напишите 1–2 предложения: что сказала снежинка и куда отправился герой?"></textarea>
+      <button class="btn-primary" onclick="publishUserTale()">🪄 Оживить мою сказку</button>
+
+      <div class="user-tale-result" id="userTaleResult"></div>
+    </div>
+  </section>
+
+  <section id="dictionary">
+    <h2 class="section-title">🔮 Словарь волшебных слов народов России</h2>
+    <p class="section-desc">Нажмите на любую карточку, чтобы услышать, как звучит волшебное слово на языке народов нашей страны!</p>
+
+    <div class="dict-grid">
+      <div class="word-card" onclick="speakWord('Терем')">
+        <div class="word-main">Терем</div>
+        <div class="word-lang">Русский язык</div>
+        <div class="word-trans">Высокий резной сказочный дом с башенками</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+
+      <div class="word-card" onclick="speakWord('Акбузат')">
+        <div class="word-main">Акбузат</div>
+        <div class="word-lang">Башкирский язык</div>
+        <div class="word-trans">Крылатый белоснежный конь из древнего эпоса</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+
+      <div class="word-card" onclick="speakWord('Чисхаан')">
+        <div class="word-main">Чисхаан</div>
+        <div class="word-lang">Якутский язык (Саха)</div>
+        <div class="word-trans">Повелитель холода и хранитель зимы</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+
+      <div class="word-card" onclick="speakWord('Зилант')">
+        <div class="word-main">Зилант</div>
+        <div class="word-lang">Татарский язык</div>
+        <div class="word-trans">Мудрый крылатый змей-дракон из легенд</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+
+      <div class="word-card" onclick="speakWord('Калевала')">
+        <div class="word-main">Калевала</div>
+        <div class="word-lang">Карельский язык</div>
+        <div class="word-trans">Сказочная страна северных песен и рун</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+
+      <div class="word-card" onclick="speakWord('Нарты')">
+        <div class="word-main">Нарты</div>
+        <div class="word-lang">Осетинский язык</div>
+        <div class="word-trans">Славные богатыри из кавказских сказаний</div>
+        <span class="btn-secondary">🔊 Послушать</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Создано для VIII дистанционного конкурса веб-дизайна интерактивных страниц «Планета Web» • Тема: «Сказки народов мира: оживи историю» ❄️
+  </footer>
+</div>
+
+<script>
+  const snowContainer = document.getElementById('snowContainer');
+  const flakes = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 26; i++) {
+    const el = document.createElement('div');
+    el.className = 'snowflake';
+    el.textContent = flakes[i % flakes.length];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (Math.random() * 14 + 11) + 'px';
+    el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+    el.style.animationDelay = (Math.random() * 5) + 's';
+    snowContainer.appendChild(el);
+  }
+
+  function speakText(elementId, btn) {
+    if (!('speechSynthesis' in window)) {
+      alert('Ваш браузер не поддерживает голосовую озвучку.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const text = document.getElementById(elementId).innerText;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ru-RU';
+    utterance.rate = 0.95;
+    utterance.pitch = 1.05;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakWord(word) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'ru-RU';
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  const svgIllustration = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+      <defs>
+        <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#87cefa"/>
+          <stop offset="100%" stop-color="#e0f2fe"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="300" fill="url(#skyDay)"/>
+      <circle cx="245" cy="52" r="24" fill="#ffd54f" stroke="#fff8e1" stroke-width="4"/>
+      <ellipse cx="75" cy="48" rx="30" ry="12" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="95" cy="44" rx="22" ry="10" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="150" cy="285" rx="185" ry="45" fill="#ffffff"/>
+      <rect x="85" y="135" width="130" height="125" rx="6" fill="#b3e5fc" stroke="#0288d1" stroke-width="3"/>
+      <polygon points="70,135 150,65 230,135" fill="#4fc3f7" stroke="#0288d1" stroke-width="3"/>
+      <polygon points="125,85 150,40 175,85" fill="#ffb300" stroke="#ffffff" stroke-width="2"/>
+      <rect x="108" y="160" width="28" height="36" rx="14" fill="#ffca28" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="164" y="160" width="28" height="36" rx="14" fill="#ffca28" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="135" y="210" width="30" height="50" rx="8" fill="#e67e22" stroke="#ffffff" stroke-width="2"/>
+      <polygon points="20,255 45,190 70,255" fill="#2e7d32"/>
+      <polygon points="25,215 45,165 65,215" fill="#43a047"/>
+      <polygon points="230,255 255,190 280,255" fill="#2e7d32"/>
+      <polygon points="235,215 255,165 275,215" fill="#43a047"/>
+    </svg>
+  `.trim();
+
+  const puzzleImgUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIllustration);
+  let tileOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  let selectedTileIndex = null;
+
+  function renderPuzzle() {
+    const board = document.getElementById('puzzleBoard');
+    board.innerHTML = '';
+    tileOrder.forEach((pieceId, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'puzzle-tile' + (selectedTileIndex === idx ? ' selected' : '');
+      const row = Math.floor(pieceId / 3);
+      const col = pieceId % 3;
+      tile.style.backgroundImage = `url("${puzzleImgUrl}")`;
+      tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+      tile.title = 'Нажмите, чтобы выбрать часть пазла';
+      tile.onclick = () => handleTileClick(idx);
+      board.appendChild(tile);
+    });
+    checkPuzzleSolved();
+  }
+
+  function handleTileClick(i) {
+    if (selectedTileIndex === null) {
+      selectedTileIndex = i;
+    } else if (selectedTileIndex === i) {
+      selectedTileIndex = null;
+    } else {
+      const temp = tileOrder[selectedTileIndex];
+      tileOrder[selectedTileIndex] = tileOrder[i];
+      tileOrder[i] = temp;
+      selectedTileIndex = null;
+    }
+    renderPuzzle();
+  }
+
+  function shufflePuzzle() {
+    selectedTileIndex = null;
+    for (let i = tileOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tileOrder[i], tileOrder[j]] = [tileOrder[j], tileOrder[i]];
+    }
+    if (tileOrder.every((val, index) => val === index)) {
+      [tileOrder[0], tileOrder[1]] = [tileOrder[1], tileOrder[0]];
+    }
+    renderPuzzle();
+  }
+
+  function solvePuzzleDemo() {
+    selectedTileIndex = null;
+    tileOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    renderPuzzle();
+  }
+
+  function checkPuzzleSolved() {
+    const isSolved = tileOrder.every((val, index) => val === index);
+    document.getElementById('puzzleStatus').style.display = isSolved ? 'block' : 'none';
+  }
+
+  shufflePuzzle();
+
+  const mapRegions = [
+    {
+      title: '🏰 Великий Устюг — Русская народная традиция',
+      tale: '«Морозко», «Снегурочка», «По щучьему велению».',
+      fact: 'В русской культуре зима всегда связывалась с гостеприимством: долгими вечерами вся семья собиралась у самовара, пела колядки и загадывала загадки, а главным угощением были горячие пироги и пряники.'
+    },
+    {
+      title: '🐉 Казанский край — Татарский и башкирский фольклор',
+      tale: '«Шурале», «Су Анасы (Водяная)», «Урал-батыр».',
+      fact: 'В сказках народов Поволжья и Урала природа одушевлена: у каждого леса, озера и горы есть свой хранитель, который помогает честным и смекалистым героям.'
+    },
+    {
+      title: '🌌 Край Полярного сияния — Ненецкие и хантыйские предания',
+      tale: '«Кукушка», «Белый медведь и бурый медведь».',
+      fact: 'Коренные народы Севера называют полярное сияние танцем небесных духов или отблеском огней сказочных охотников, освещающих путь путникам в полярную ночь.'
+    },
+    {
+      title: '👑 Земля Олонхо — Якутская культура (Саха)',
+      tale: 'Сказания о богатырях Олонхо и хранителе холода Чисхаане.',
+      fact: 'Якутский героический эпос Олонхо признан шедевром мирового наследия: сказители-олонхосуты могли петь зимние истории несколько вечеров подряд без перерыва.'
+    }
+  ];
+
+  function showMapRegion(index) {
+    const region = mapRegions[index];
+    const panel = document.getElementById('mapStoryPanel');
+    panel.innerHTML = `
+      <h3 style="color: var(--accent-blue-dark); margin-bottom: 6px;">${region.title}</h3>
+      <p style="margin-bottom: 8px;"><strong>Сказки края:</strong> ${region.tale}</p>
+      <p><strong>Факт о культуре:</strong> ${region.fact}</p>
+    `;
+  }
+
+  function checkEnding(btn, isCorrect) {
+    const buttons = document.querySelectorAll('#endingOptions .option-btn');
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+    const feedback = document.getElementById('quizFeedback');
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      feedback.style.color = '#1a8f52';
+      feedback.textContent = '✅ Верно! Снегурочка превратилась в белое облачко, чтобы следующей зимой снова вернуться снегом.';
+    } else {
+      btn.classList.add('wrong');
+      feedback.style.color = '#c0392b';
+      feedback.textContent = '❄️ Почти! Это финал из другой сказки. Попробуйте выбрать другой вариант.';
+    }
+  }
+
+  function publishUserTale() {
+    const input = document.getElementById('userTaleInput').value.trim();
+    const resultBox = document.getElementById('userTaleResult');
+    if (!input) {
+      alert('Сначала напишите пару слов продолжения сказки!');
+      return;
+    }
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `
+      <strong style="color: #b36b00;">📖 Ваша зимняя сказка ожила:</strong>
+      <p style="margin-top: 6px;">«Однажды в тихий зимний вечер на подоконник опустилась светящаяся снежинка и прошептала: ${escapeHtml(input)}»</p>
+    `;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, function(m) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+</script>
+</body>
+</html>
